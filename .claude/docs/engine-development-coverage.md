@@ -58,7 +58,7 @@ No generative-AI feature or dedicated job title is a universal AAA requirement.
 | Change | Required interaction | Workflow and evidence |
 |---|---|---|
 | New subsystem | owner → lead → chief-engine-architect | module spec + `/architecture-decision` engine mode, `/architecture-review`, stories with acceptance criteria |
-| Implementation | `/dev-story` → module owner through lead | red/green test evidence, configured build, `/code-review`, `/story-done` |
+| Implementation | `/dev-story` → module owner through lead | red/green test evidence, configured build, `/game-code-review`, `/story-done` |
 | Public engine API | engine owner ↔ lead-programmer and game consumer | `/api-review`, deprecation/migration guide, consumer integration test |
 | Tick or frame graph | core ↔ simulation ↔ rendering leads | `/team-frame-pipeline`, `/benchmark-report`, CEA-FRAME-BUDGET |
 | Animation/ragdoll | animation ↔ physics | single step-boundary ownership, spaces/units and velocity transfer tests |

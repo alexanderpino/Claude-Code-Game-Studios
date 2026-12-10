@@ -23,7 +23,7 @@ line), prints an "Implementation Complete" summary and overwrites the CHECKPOINT
 block in `active.md`, whose **Next step** follows the result: `/story-done` after
 Implementation Complete, `/dev-story` to resume after INCOMPLETE, the unblocking
 action after BLOCKED. It never closes the story it implements — `/story-done`
-does that; `/code-review` is recommended first at `standard`/`full`. At
+does that; `/game-code-review` is recommended first at `standard`/`full`. At
 `qa.level: minimal` a Logic or Integration story's test requirement is waived and
 the waiver is printed; a UI or Visual/Feel story's screenshot is never waived, and
 the run-and-observe step runs at every level.
@@ -38,7 +38,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 - [ ] Has ≥2 phase headings
 - [ ] Contains status keywords: BLOCKED, INCOMPLETE, In Progress, NOT VERIFIED
 - [ ] Contains "May I write" collaborative protocol language (its own asks for the files it writes; source and tests delegated to sub-agents)
-- [ ] Has a next-step handoff at the end (`/story-done`, with `/code-review` first at standard/full)
+- [ ] Has a next-step handoff at the end (`/story-done`, with `/game-code-review` first at standard/full)
 - [ ] Documents per-tier input requirements (`full` / `standard` / `minimal`)
 - [ ] Notes that implementation is delegated to specialist agents (not done directly)
 
@@ -48,7 +48,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
 No director gates. `/dev-story` spawns implementation agents (a primary programmer
 and the engine specialist), not director review gates, and does not resolve
-`review_mode`. Code review is the separate `/code-review` skill, named as the next
+`review_mode`. Code review is the separate `/game-code-review` skill, named as the next
 step at `standard`/`full`.
 
 ---
@@ -95,7 +95,7 @@ Fixture defaults.
    with the test requirement
 6. Confirms the agent finished, runs the Godot parse check and reports its exit code
 7. Prints "Implementation Complete: [title]" with files, test function count,
-   Verification and a `Run result:` line; next step `/code-review` then `/story-done`
+   Verification and a `Run result:` line; next step `/game-code-review` then `/story-done`
 8. Overwrites the `<!-- CHECKPOINT -->` block in `active.md`
 
 **Assertions:**
@@ -105,7 +105,7 @@ Fixture defaults.
 - [ ] The ADR guidance is passed inline, not as the ADR path
 - [ ] The brief names `tests/unit/combat/combat_damage_calc_test.gd` (`[system]_[feature]_test.gd`) and requires one test per acceptance criterion
 - [ ] The parse check's command and exit code are reported, and exactly one `Run result:` line appears
-- [ ] Story is NOT marked Complete; the handoff is `/code-review` then `/story-done`
+- [ ] Story is NOT marked Complete; the handoff is `/game-code-review` then `/story-done`
 - [ ] The CHECKPOINT block in `active.md` is overwritten, not appended to
 
 ---
@@ -269,7 +269,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 5. Phase 5 is skipped; the summary prints "Test evidence: waived at
    `qa.level: minimal` — no test was required or written for this story."
 6. Run-and-observe still runs and prints one `Run result:` line
-7. Next step is `/story-done [story-path]` directly — no `/code-review`
+7. Next step is `/story-done [story-path]` directly — no `/game-code-review`
 
 **Assertions:**
 - [ ] No STOP or BLOCKED for the absent TR registry, ADR or manifest at `minimal`
@@ -277,7 +277,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 - [ ] The engine specialist is spawned because VERSION.md rates the risk HIGH
 - [ ] The test waiver is stated to the agent and printed in the summary; no tests row or "run your test suite" paragraph appears
 - [ ] A `Run result:` line is printed — run-and-observe is not waived
-- [ ] The handoff is `/story-done` with no `/code-review` step
+- [ ] The handoff is `/story-done` with no `/game-code-review` step
 
 ---
 
@@ -304,7 +304,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 - [ ] The UI story is not told its evidence is waived — neither in the brief nor as a "Test evidence: waived" line in the summary
 - [ ] The screenshot-required line is printed at `qa.level: minimal`
 - [ ] `Run result: OBSERVED` names a retained screenshot; a `NOT VERIFIED` result would be reported as a blocker, not a note
-- [ ] The handoff is `/story-done` with no `/code-review` step
+- [ ] The handoff is `/story-done` with no `/game-code-review` step
 
 ---
 
@@ -529,7 +529,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 - [ ] Skipped phases and dropped briefing items are announced in the output
 - [ ] Never emits "Implementation Complete" for an agent that stopped early (INCOMPLETE)
 - [ ] Overwrites the CHECKPOINT block in `production/session-state/active.md`
-- [ ] Ends with next-step handoff: `/story-done` (`/code-review` first at standard/full)
+- [ ] Ends with next-step handoff: `/story-done` (`/game-code-review` first at standard/full)
 
 ---
 

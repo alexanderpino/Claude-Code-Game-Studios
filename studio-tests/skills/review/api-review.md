@@ -94,7 +94,7 @@ otherwise.
 
 **Expected behavior:**
 1. Phase 0 prints `/api-review did not run: it needs engine.name: Custom, and this project's engine is Godot.` plus the two following lines
-2. Points to `/code-review` for the native plugin and `/setup-engine` to change engine
+2. Points to `/game-code-review` for the native plugin and `/setup-engine` to change engine
 3. Stops: `NOT ASSESSED — engine.name is not Custom`; no git command, no agent, no write
 
 **Assertions:**

@@ -154,7 +154,7 @@ did not. The full rules are in the docstring of `shared_hunks.py`.
 | `authoring` | design-system, quick-design, art-bible, create-architecture, … | Section-by-section May-I-write, skeleton-first |
 | `readiness` | story-readiness, story-done | Blockers surfaced, director gate in full mode |
 | `pipeline` | create-epics, create-stories, dev-story, map-systems, … | Upstream dependency check, handoff path clear |
-| `analysis` | consistency-check, balance-check, code-review, tech-debt, … | Read-only report, verdict keyword, no writes |
+| `analysis` | consistency-check, balance-check, game-code-review, tech-debt, … | Read-only report, verdict keyword, no writes |
 | `team` | team-combat, team-narrative, team-audio, … | All required agents spawned, blocked surfaced |
 | `sprint` | sprint-plan, sprint-status, milestone-review, … | Reads sprint data, status keywords present |
 | `utility` | start, adopt, hotfix, localize, setup-engine, … | Passes static checks |

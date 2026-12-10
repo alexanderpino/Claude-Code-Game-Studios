@@ -301,6 +301,11 @@
    "class": "departure",
    "ref": "AM41",
    "text": "AM41, the game code review on every engine: /code-review reviews `git diff <fixed-point>...HEAD` (default: the merge-base with main) or named files; builds the project's standards sheet first and applies its old Phase 4-5 checks only as defaults on topics the project sets no rule for, as Suggestions; replaces the SOLID checklist with the hot-path and all-code checks of the added references/game-code.md; takes a story, an OpenSpec change or an issue as the spec; offers /story-done only after a story; drops `model: sonnet` and grants the read-only `git diff`, `git rev-parse` and `git merge-base`. The ADR check, the one engine helper with its lens, verify-before-report and the NOT ASSESSED rules are kept. /dev-story's handoff passes the story path to the review. CHANGELOG 'Also on every engine' and UPGRADING 'Other engines' disclose it."
+  },
+  "game-code-review-rename-am42": {
+   "class": "departure",
+   "ref": "AM42",
+   "text": "AM42, the game code review rename on every engine: the skill folder `.claude/skills/code-review/` is `.claude/skills/game-code-review/` (recorded in RENAMED_SKILL_DIRS, so its base files are pinned under the new folder), its name and title follow, and every skill and agent that named `/code-review` names `/game-code-review`, including the handoff line 'ready for /code-review' of every programmer, engine and specialist agent. No shim keeps the old name: a personal skill named `code-review` takes precedence over a project skill, which is why the toolkit's review could not be reached. A re-pinned hunk of the renamed skill whose text the rename did not change keeps its earlier reason. CHANGELOG 'Also on every engine' and UPGRADING 'Renamed skill' and 'Files: Delete' disclose it."
   }
  },
  "files": {
@@ -393,6 +398,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "97a9d98f73a0d993",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "1671b11069170106",
@@ -679,6 +698,20 @@
      "reason": "agent-model-effort-am38"
     },
     {
+     "id": "c826b024244d5a3f",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "e717d8611a031691",
      "base": [
       110,
@@ -838,6 +871,20 @@
      "reason": "agent-model-effort-am38"
     },
     {
+     "id": "7d6056753f9b9847",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "184cf629e8e25678",
      "base": [
       109,
@@ -933,6 +980,20 @@
      "reason": "agent-model-effort-am38"
     },
     {
+     "id": "6d0cbf4cdffc4cf9",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "94c76c957a901b85",
      "base": [
       116,
@@ -971,6 +1032,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "4d312842ecbeb7e5",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -990,6 +1065,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "2ba9b0b41c372359",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -1006,6 +1095,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "45cbf91210ff13f9",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -1022,6 +1125,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "5b630b1979941c32",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -1041,6 +1158,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "8d83dee38b3f7ea9",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -1060,6 +1191,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "6a5483412491be30",
+     "base": [
+      54,
+      55
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "a87222092eeb4581",
@@ -1221,6 +1366,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "15dd49a53211d3ce",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "584cd62d2c8560f7",
@@ -1685,6 +1844,20 @@
      "reason": "agent-model-effort-am38"
     },
     {
+     "id": "95aabb0d7d353361",
+     "base": [
+      53,
+      54
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "43059a9e43ebeb70",
      "base": [
       267,
@@ -1853,6 +2026,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "579e322660479014",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "2693a37569b080d3",
@@ -2026,6 +2213,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "0761673c8e7bf234",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "6076f655b6a85d87",
@@ -2231,6 +2432,20 @@
      "reason": "agent-model-effort-am38"
     },
     {
+     "id": "cfb8b38eb95c8007",
+     "base": [
+      51,
+      52
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "a00b8149548e8980",
      "base": [
       107,
@@ -2301,6 +2516,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "2d9b9a604f77217a",
+     "base": [
+      49,
+      50
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2317,6 +2546,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "60de9372c42030a7",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2336,6 +2579,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "20c2b69fb3ccb588",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2352,6 +2609,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "84dd2b63ef1f31a1",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2371,6 +2642,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "84655ffff303ef8e",
+     "base": [
+      52,
+      53
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "e9d264d01208b9fa",
@@ -2441,6 +2726,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "ccc3b4fe1732305b",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2460,6 +2759,20 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "00dc475be8afc6e3",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2476,6 +2789,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "3f64fbf8b537f156",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2495,6 +2822,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "ad0075ac7c7c0629",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2511,6 +2852,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "62b25a371771ad10",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -2530,6 +2885,20 @@
       "effort: medium"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "0231197eb642234b",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "   - \"This is ready for /code-review if you'd like validation\""
+     ],
+     "new": [
+      "   - \"This is ready for /game-code-review if you'd like validation\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -3532,854 +3901,6 @@
     }
    ]
   },
-  ".claude/skills/code-review/SKILL.md": {
-   "hunks": [
-    {
-     "id": "ba5d149e5fa472c3",
-     "base": [
-      2,
-      4
-     ],
-     "old": [
-      "description: \"Architectural review of written code: coding standards, SOLID, testability, performance.\"",
-      "argument-hint: \"[path-to-file-or-directory]\""
-     ],
-     "new": [
-      "description: \"Review a change since a fixed point, or named files, against the project's own standards, its ADRs, the spec it implements and game hot-path cost.\"",
-      "argument-hint: \"[fixed-point] [path ...] [spec-path]\""
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "a1e3e5549bca0ca2",
-     "base": [
-      5,
-      7
-     ],
-     "old": [
-      "allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/code-review/../../hooks/yaml-helper.sh\" resolve_config *)",
-      "model: sonnet"
-     ],
-     "new": [
-      "allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/code-review/../../hooks/yaml-helper.sh\" resolve_config *), Bash(bash .claude/scripts/adr-status.sh *), Bash(git diff *), Bash(git rev-parse *), Bash(git merge-base *)"
-     ],
-     "reason": "game-code-review-am41",
-     "supersedes": [
-      "adr-location-am40"
-     ]
-    },
-    {
-     "id": "b7910665917bf69d",
-     "base": [
-      46,
-      46
-     ],
-     "old": [],
-     "new": [
-      "For this skill the source input is the change: an empty range (no file changed",
-      "between the fixed point and `HEAD`), or paths that do not exist, is",
-      "`NOT ASSESSED — NO DATA`, naming the range or the paths.",
-      ""
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "ee355147b107f485",
-     "base": [
-      48,
-      49
-     ],
-     "old": [
-      "## Phase 1: Load Target Files"
-     ],
-     "new": [
-      "## Phase 1: Scope, Spec and Project Standards"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "c8e6075143a1582b",
-     "base": [
-      50,
-      51
-     ],
-     "old": [
-      "Read the target file(s) in full. Read CLAUDE.md for project coding standards."
-     ],
-     "new": [
-      "### 1a. What is reviewed",
-      "",
-      "Sort the arguments, in any order:",
-      "",
-      "- **The spec** — a Markdown file (a story, an issue) or an OpenSpec change",
-      "  folder `openspec/changes/<name>/` (or a file inside one, which stands for its",
-      "  folder). At most one: with two, ask which one the change implements. Markdown",
-      "  files to be reviewed rather than read as the spec are reached through the diff.",
-      "- **Paths** — files or folders that exist on disk.",
-      "- **A fixed point** — any other argument that `git rev-parse --verify --quiet",
-      "  <arg>^{commit}` resolves: a commit, branch or tag. An argument that is neither",
-      "  a path nor a commit is named as not found; stop if nothing else is left to review.",
-      "",
-      "Then pick the mode:",
-      "",
-      "| Arguments | Mode | Reviewed |",
-      "|---|---|---|",
-      "| no fixed point, no paths | **diff** against the default fixed point: `git merge-base HEAD <base>`, `<base>` the first of `main`, `origin/main`, `master`, `origin/master` that resolves (when none does, ask for a fixed point) | `git diff <fixed-point>...HEAD` |",
-      "| a fixed point | **diff** | `git diff <fixed-point>...HEAD`, limited to the paths when some are given (`-- <paths>`) |",
-      "| paths only | **files** | the named files, whole |",
-      "",
-      "In **diff** mode the review covers the changed lines. List the change with",
-      "`git diff --name-status <fixed-point>...HEAD`, read the hunks with `git diff",
-      "<fixed-point>...HEAD -- <file>`, and read whole files only for context: what a",
-      "changed line calls, what calls it, the class it sits in. A finding names a changed",
-      "line, or an unchanged line the change makes wrong (a caller of a changed signature,",
-      "a loop that now runs a changed function per element). Anything else seen in",
-      "passing goes under **Outside the Change**, never under Required Changes. Deleted",
-      "files are listed, and checked only for callers they leave behind. Binary and",
-      "generated files are listed as not reviewed.",
-      "",
-      "Record the mode, the fixed point as given and the commit it resolved to, and the",
-      "changed files. `git diff --stat HEAD` shows uncommitted work: it is not in the",
-      "range, and the report says so by count (`Uncommitted changes not reviewed: N",
-      "files`), so a review of a branch is never mistaken for a review of the working tree.",
-      "",
-      "### 1b. The spec",
-      "",
-      "Read the spec and list what it asks for, each item with its line:",
-      "",
-      "- **Story** — `## Acceptance Criteria`, `## QA Test Cases`, the story type",
-      "  (Logic, Integration, Visual/Feel, UI, Config/Data) and its ADR reference.",
-      "- **OpenSpec change** — `proposal.md` (why and what), every `specs/**/spec.md`",
-      "  (each `### Requirement:` with its `#### Scenario:` WHEN/THEN), `tasks.md` (each",
-      "  task and whether it is checked) and `design.md` when present (its decisions and",
-      "  any ADR it cites).",
-      "- **Issue** — its acceptance criteria, expected behaviour, reproduction steps or",
-      "  checklist, whatever heading it uses.",
-      "",
-      "A spec path that is missing or unreadable, or a spec with no item a check could",
-      "use (no criterion, scenario, task or expected behaviour), makes Spec and",
-      "Testability `NOT ASSESSED — <path>: <reason>`. No spec given is `N/A — no spec",
-      "given`, a different result.",
-      "",
-      "### 1c. The project's standards sheet",
-      "",
-      "Before any check, build the sheet of the project's own rules, each with its",
-      "source as `file:line`. Read, by heading where a file is long:",
-      "",
-      "- the instruction files: `CLAUDE.md` and `AGENTS.md` at the root and in every",
-      "  folder on the way to each reviewed file (a nested one applies to its subtree),",
-      "  and the files they import with `@`, such as `.claude/docs/coding-standards.md`;",
-      "- every `.claude/rules/*.md` whose `paths:` frontmatter matches a reviewed file;",
-      "- `.claude/docs/technical-preferences.md`: Naming Conventions, Performance",
-      "  Budgets, Forbidden Patterns, Allowed Libraries / Addons and Testing;",
-      "- `project.yaml`: the `naming` and `performance` blocks;",
-      "- `docs/architecture/control-manifest.md` when it exists (Required, Forbidden,",
-      "  Guardrails).",
-      "",
-      "A value still reading `[TO BE CONFIGURED]` is not a rule. Where two sources set",
-      "the same topic differently, the more specific wins (a nested file over the root",
-      "one, a path-scoped rule over a general one), and the report names the conflict.",
-      "",
-      "Write down the **topics** the sheet covers (doc comments, function length,",
-      "complexity, dependency style, configuration, module boundaries, separation of",
-      "concerns, naming, allocation, threading, determinism, ...). A topic the project",
-      "sets replaces the matching default in Phase 5, whichever way it leans and however it measures:",
-      "a project that allows 100-line functions and a cognitive complexity of 25 gets no",
-      "finding for a 60-line function, and its complexity is measured its way, not as",
-      "cyclomatic complexity under 10."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "b24f82ffd4a993ad",
-     "base": [
-      58,
-      59
-     ],
-     "old": [
-      "- The **Primary** specialist — `<engine>-specialist` derived from `engine.name` (Godot→`godot-specialist`, Unity→`unity-specialist`, Unreal→`unreal-specialist`, Web→`lead-programmer`); used for architecture and broad engine concerns"
-     ],
-     "new": [
-      "- The **Primary** specialist — `<engine>-specialist` derived from `engine.name` (Godot→`godot-specialist`, Unity→`unity-specialist`, Unreal→`unreal-specialist`, Web→`lead-programmer`); used for architecture and broad engine concerns. **Custom** (a project building its own engine) → by the files under review, resolved through `.claude/docs/custom-engine-layout.md` (including `crates/<module>/`): the Lead of the file's most specific row (the layout's precedence rule), or its Owner where the Lead is `chief-engine-architect` or `none`; `chief-engine-architect` when the files resolve to different helpers; a file with no row is reported as `<path>: NOT ASSESSED — no layout row`, never routed by guess: no helper reviews it, so the review itself writes that line under Engine Specialist Findings, which then read NOT ASSESSED (whether or not a helper runs for the other files). Still one helper (Phase 7)."
-     ],
-     "reason": "custom-clause-in-base-unit"
-    },
-    {
-     "id": "2e9d235fb029f3e0",
-     "base": [
-      73,
-      73
-     ],
-     "old": [],
-     "new": [
-      "\"The files under review\" are the reviewed files of Phase 1a: in diff mode, the",
-      "changed files.",
-      ""
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "e4d6588b1113fa13",
-     "base": [
-      77,
-      79
-     ],
-     "old": [
-      "**Argument:** `/code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/code-review Assets/Scripts/Combat/Attack.cs production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.",
-      ""
-     ],
-     "new": [],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "671c4c807f341679",
-     "base": [
-      80,
-      83
-     ],
-     "old": [
-      "1. The story file (if provided as argument)",
-      "2. Header comments at the top of the implementation files",
-      "3. Commit messages referencing these files (`git log --oneline -- [file]`)"
-     ],
-     "new": [
-      "1. The spec (Phase 1b): the story's ADR reference, an OpenSpec change's",
-      "   `design.md` and `proposal.md`, an issue's text",
-      "2. Header comments at the top of the reviewed files",
-      "3. Commit messages: in diff mode the range's (`git log --oneline",
-      "   <fixed-point>..HEAD`), and per file (`git log --oneline -- [file]`)"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "ce9e78a76490da43",
-     "base": [
-      86,
-      87
-     ],
-     "old": [
-      "If no ADR references found, note: \"No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`.\""
-     ],
-     "new": [
-      "If no ADR references found, note: \"No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/code-review [fixed-point | files] [spec-path]`.\""
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "b169f6fe7157408a",
-     "base": [
-      88,
-      89
-     ],
-     "old": [
-      "For each referenced ADR, load **only the sections this check needs — never an unbounded full read.** A substantial ADR exceeds the 25k-token read cap, and a capped read's only recovery is paging the remainder — the most expensive way to read a file. Use the same pattern as `/dev-story` and `/create-stories`:"
-     ],
-     "new": [
-      "For each referenced ADR (`bash .claude/scripts/adr-status.sh ADR-NNNN` prints its file), load **only the sections this check needs — never an unbounded full read.** A substantial ADR exceeds the 25k-token read cap, and a capped read's only recovery is paging the remainder — the most expensive way to read a file. Use the same pattern as `/dev-story` and `/create-stories`:"
-     ],
-     "reason": "adr-location-am40"
-    },
-    {
-     "id": "5b80b05e9421f7cd",
-     "base": [
-      105,
-      106
-     ],
-     "old": [
-      "## Phase 4: Standards Compliance"
-     ],
-     "new": [
-      "## Phase 4: Project Standards"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "67b0f59e2901fd95",
-     "base": [
-      107,
-      108
-     ],
-     "old": [
-      "Identify the system category (engine, gameplay, AI, networking, UI, tools) and evaluate:"
-     ],
-     "new": [
-      "Check the reviewed code against every rule on the Phase 1c sheet that applies",
-      "to it. A broken rule is a **Required Change** citing the rule's `file:line`",
-      "(a rule the project words as advice, \"prefer\" or \"should\", is a Suggestion).",
-      "Name the method or class for a missing doc comment, and the line for everything else."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "3ca5916118a0c8e9",
-     "base": [
-      109,
-      115
-     ],
-     "old": [
-      "- [ ] Public methods and classes have doc comments",
-      "- [ ] Cyclomatic complexity under 10 per method",
-      "- [ ] No method exceeds 40 lines (excluding data declarations)",
-      "- [ ] Dependencies are injected (no static singletons for game state)",
-      "- [ ] Configuration values loaded from data files",
-      "- [ ] Systems expose interfaces (not concrete class dependencies)"
-     ],
-     "new": [
-      "Separation of concerns is checked only as the sheet defines it (for example",
-      "\"one responsibility per file\"): with no such rule there is no separation-of-concerns",
-      "finding."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "3d271c954ff388b0",
-     "base": [
-      118,
-      119
-     ],
-     "old": [
-      "## Phase 5: Architecture and SOLID"
-     ],
-     "new": [
-      "## Phase 5: Defaults Where the Project Is Silent"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "a678047547705041",
-     "base": [
-      120,
-      126
-     ],
-     "old": [
-      "**Architecture:**",
-      "- [ ] Correct dependency direction (engine <- gameplay, not reverse)",
-      "- [ ] No circular dependencies between modules",
-      "- [ ] Proper layer separation (UI does not own game state)",
-      "- [ ] Events/signals used for cross-system communication",
-      "- [ ] Consistent with established patterns in the codebase"
-     ],
-     "new": [
-      "These checks assume one architecture style. Apply each **only when the sheet",
-      "has no rule on its topic**; when it has one, Phase 4 applied the project's rule",
-      "and the default is skipped, and the report lists it as replaced."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "9a39465fad914553",
-     "base": [
-      127,
-      133
-     ],
-     "old": [
-      "**SOLID:**",
-      "- [ ] Single Responsibility: Each class has one reason to change",
-      "- [ ] Open/Closed: Extendable without modification",
-      "- [ ] Liskov Substitution: Subtypes substitutable for base types",
-      "- [ ] Interface Segregation: No fat interfaces",
-      "- [ ] Dependency Inversion: Depends on abstractions, not concretions"
-     ],
-     "new": [
-      "| Topic | Default |",
-      "|---|---|",
-      "| Doc comments | public methods and classes have doc comments |",
-      "| Function length | no function over 40 lines (data declarations excluded) |",
-      "| Complexity | cyclomatic complexity under 10 per function |",
-      "| Dependencies | injected; no static singletons for game state |",
-      "| Configuration | gameplay values loaded from data files |",
-      "| Module boundaries | systems expose interfaces, not concrete class dependencies |",
-      "| Cross-system communication | events or signals |",
-      "| Dependency direction | engine ← gameplay, never the reverse; no circular dependencies between modules |",
-      "| Layering | the UI does not own game state |",
-      "| Consistency | follows the patterns already established in the codebase |",
-      "",
-      "A finding from a default is a **Suggestion** tagged `[default — the project",
-      "sets no <topic> rule]`: the project never adopted it. It is a Required Change",
-      "only when it also breaks behaviour, such as a circular dependency that stops the build.",
-      "",
-      "On a hot path (Phase 6) the hot-path list wins over these defaults: no interface,",
-      "injected callable, event or extra layer is suggested where it would run per element.",
-      "",
-      "**Every finding needs a basis**: a rule on the sheet, an ADR, the spec, a default",
-      "in the table above, an item of `references/game-code.md`, or a defect shown on an",
-      "input you can name. A design principle the project has not adopted, or a pattern",
-      "preferred for its own sake, is not a basis: abstraction, indirection and splitting",
-      "are not goals in themselves, and in game and engine code they often cost what the",
-      "hot-path list measures."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "e8b5dac3d6ca5cbd",
-     "base": [
-      136,
-      137
-     ],
-     "old": [
-      "## Phase 6: Game-Specific Concerns"
-     ],
-     "new": [
-      "## Phase 6: Game Code — Hot Paths and All Paths"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "171930bdeda3783a",
-     "base": [
-      138,
-      143
-     ],
-     "old": [
-      "- [ ] Frame-rate independence (delta time usage)",
-      "- [ ] No allocations in hot paths (update loops)",
-      "- [ ] Proper null/empty state handling",
-      "- [ ] Thread safety where required",
-      "- [ ] Resource cleanup (no leaks)"
-     ],
-     "new": [
-      "Read this skill's `references/game-code.md` and check the reviewed code against",
-      "it: its hot-path list on every reviewed hot path, its all-code list on every",
-      "reviewed line. It states what makes code hot, the evidence and scale a finding",
-      "carries, and which findings are Required Changes.",
-      "",
-      "The project's sheet and ADRs win here too: what they allow is not a finding, and",
-      "what they forbid is a Required Change citing them. Separation of concerns and the",
-      "other Phase 5 topics are not re-checked here.",
-      "",
-      "Your own findings meet the same bar as the engine helper's (Phase 7): `file:line`,",
-      "the quoted code, and the input, state or call chain that makes it wrong or",
-      "costly. A spot that only looks wrong is checked by enumerating its inputs before",
-      "it is called a defect."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "5089931167ce0b18",
-     "base": [
-      158,
-      158
-     ],
-     "old": [],
-     "new": [
-      "- `range`: in diff mode, the fixed point's commit and `HEAD`, with the changed",
-      "  line ranges per file: the helper reviews the changed lines with `git diff` and",
-      "  reads whole files only for context; in files mode, `none`"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "72fd6160af20c723",
-     "base": [
-      187,
-      188
-     ],
-     "old": [
-      "### Testability (you do this yourself)"
-     ],
-     "new": [
-      "### Spec and testability (you do this yourself)"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "78f5967c8f7e740d",
-     "base": [
-      189,
-      191
-     ],
-     "old": [
-      "For Logic and Integration stories, check the implementation against the story's",
-      "`## QA Test Cases` and `## Acceptance Criteria`:"
-     ],
-     "new": [
-      "With a spec (Phase 1b), go through its items one by one — acceptance criteria",
-      "and QA test cases (story), scenarios and tasks (OpenSpec change), acceptance",
-      "criteria, expected behaviour and reproduction steps (issue) — and record for each:",
-      "the code that implements it (`file:line`, or **missing**) and the test that",
-      "checks it (a test in the change or already in the tree, or **none**). For an",
-      "OpenSpec change, a task checked in `tasks.md` with no code in the change is a",
-      "gap; for an issue that is a bug, a test that reproduces it is expected.",
-      "",
-      "For Logic and Integration work, and for every scenario and criterion of an",
-      "OpenSpec change or issue:"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "3ef6a334cbbe29b6",
-     "base": [
-      192,
-      195
-     ],
-     "old": [
-      "- [ ] Does each QA test case map to a testable code path? Name any that does not.",
-      "- [ ] Are any acceptance criteria untestable as implemented (e.g., hardcoded values, no seam for injection)?",
-      "- [ ] Does the implementation introduce edge cases the QA test cases do not cover?"
-     ],
-     "new": [
-      "- [ ] Does each item (QA test case, scenario, criterion) map to a testable code path? Name any that does not.",
-      "- [ ] Is any item untestable as implemented (e.g., hardcoded values, no seam for injection)?",
-      "- [ ] Does the implementation introduce edge cases the spec's tests or scenarios do not cover?"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "764e5ff99a5e2f0d",
-     "base": [
-      206,
-      207
-     ],
-     "old": [
-      "## Code Review: [File/System Name]"
-     ],
-     "new": [
-      "## Code Review: [System Name or range]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "1b1558c42e5c9686",
-     "base": [
-      208,
-      209
-     ],
-     "old": [
-      "### Engine Specialist Findings: [N/A — no engine configured / CLEAN / ISSUES FOUND]"
-     ],
-     "new": [
-      "Scope: [diff <fixed-point> (<commit>)...HEAD, N files | files: <paths>]",
-      "[Uncommitted changes not reviewed: N files — diff mode, when any]",
-      "Spec: [<path> (story / OpenSpec change / issue) | none given]",
-      "",
-      "### Engine Specialist Findings: [N/A — no engine configured / NOT ASSESSED / CLEAN / ISSUES FOUND]"
-     ],
-     "reason": "game-code-review-am41",
-     "supersedes": [
-      "code-review-not-assessed"
-     ]
-    },
-    {
-     "id": "255d26fa5dd2b008",
-     "base": [
-      210,
-      210
-     ],
-     "old": [],
-     "new": [
-      "[NOT ASSESSED: the helper's `status` was `not_assessed` — each NOT SOURCEABLE or missing-rule-file line it returned, by file]"
-     ],
-     "reason": "code-review-not-assessed"
-    },
-    {
-     "id": "a73a03a10a5fd48b",
-     "base": [
-      211,
-      212
-     ],
-     "old": [
-      "### Testability: [N/A — no story path given / N/A — Visual/Feel or Config story / TESTABLE / GAPS / BLOCKING]"
-     ],
-     "new": [
-      "### Spec and Testability: [N/A — no spec given / N/A — Visual/Feel or Config story / NOT ASSESSED — <path>: <reason> / TESTABLE / GAPS / BLOCKING]",
-      "[Per spec item: implemented at file:line or missing; tested by <test> or none]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "9d379e58382532b6",
-     "base": [
-      213,
-      214
-     ],
-     "old": [
-      "[If BLOCKING: implementation must expose [X] before tests in ## QA Test Cases can run]"
-     ],
-     "new": [
-      "[If BLOCKING: implementation must expose [X] before the spec's tests can run]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "d860f7c405741b56",
-     "base": [
-      218,
-      220
-     ],
-     "old": [
-      "### Standards Compliance: [X/6 passing]",
-      "[List failures with line references; a missing doc comment names the method or class]"
-     ],
-     "new": [
-      "### Project Standards: [NONE FOUND / COMPLIANT / ISSUES FOUND]",
-      "[Sources read. Each broken rule: rule (source file:line) — code file:line — evidence]",
-      "[Conflicts between sources, and which one won]",
-      "",
-      "### Defaults: [NOT APPLIED — the project sets every topic / CLEAN / SUGGESTIONS]",
-      "[Each default applied, with its findings; each default replaced, with the project rule that replaced it]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "20c7b2082c11c305",
-     "base": [
-      222,
-      223
-     ],
-     "old": [
-      "[List specific architectural concerns]"
-     ],
-     "new": [
-      "[Dependency direction, cycles and layering, from the sheet or the defaults]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "b1e898959e2b499d",
-     "base": [
-      224,
-      226
-     ],
-     "old": [
-      "### SOLID: [NOT ASSESSED / COMPLIANT / ISSUES FOUND]",
-      "[List specific violations]"
-     ],
-     "new": [
-      "### Hot Paths: [NO HOT PATH CHANGED / CLEAN / ISSUES FOUND]",
-      "[Each finding: the per-frame entry and call chain, file:line, the per-element cost and what it scales with]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "18d11e356ec31301",
-     "base": [
-      227,
-      229
-     ],
-     "old": [
-      "### Game-Specific Concerns",
-      "[List game development specific issues]"
-     ],
-     "new": [
-      "### Game Code (all paths): [CLEAN / ISSUES FOUND]",
-      "[Each finding: the game-code.md item, file:line, evidence]",
-      "[Determinism: checked against <source> / N/A — the project states no determinism requirement]"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "0e1be30b9d819dad",
-     "base": [
-      239,
-      239
-     ],
-     "old": [],
-     "new": [
-      "### Outside the Change",
-      "[Diff mode: problems seen in unchanged code the change does not affect; not part of the verdict]",
-      ""
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "54986e682a8caef9",
-     "base": [
-      247,
-      248
-     ],
-     "old": [
-      "  Compliance with a referenced ADR that could not be read, Architecture, SOLID);"
-     ],
-     "new": [
-      "  Compliance with a referenced ADR that could not be read, Spec and Testability",
-      "  with a spec that could not be read or has nothing to check, Architecture,",
-      "  Engine Specialist Findings — a helper `status` of `not_assessed`, such as a",
-      "  Custom `NOT SOURCEABLE` claim, a missing rule file or a file with no layout",
-      "  row, `<path>: NOT ASSESSED — no layout row`);"
-     ],
-     "reason": "game-code-review-am41",
-     "supersedes": [
-      "code-review-not-assessed"
-     ]
-    },
-    {
-     "id": "33abcaeaa5e661cf",
-     "base": [
-      251,
-      253
-     ],
-     "old": [
-      "  FOUND` is not NOT ASSESSED: with no ADR to check, it does not stop an",
-      "  approval.)"
-     ],
-     "new": [
-      "  FOUND`, `N/A — no spec given` and Project Standards `NONE FOUND` are not NOT",
-      "  ASSESSED: with nothing to check against, they do not stop an approval.)"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "777633e0e2b44554",
-     "base": [
-      262,
-      263
-     ],
-     "old": [
-      "Ask:"
-     ],
-     "new": [
-      "Offer `/story-done` only when the spec is a story: it closes stories, and",
-      "nothing else. Ask:"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "1fef6d89ddf68681",
-     "base": [
-      264,
-      268
-     ],
-     "old": [
-      "- Options (adjust based on verdict):",
-      "  - If APPROVED:",
-      "    - `[A] Run /story-done to mark the story complete`",
-      "    - `[B] Stop here`"
-     ],
-     "new": [
-      "- Options (adjust based on verdict and spec):",
-      "  - If APPROVED, with a story: `[A] Run /story-done to mark the story complete` · `[B] Stop here`.",
-      "    Without a story there is nothing to choose: print the verdict and stop, without asking."
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "8013c4fe810e5f90",
-     "base": [
-      269,
-      272
-     ],
-     "old": [
-      "    - `[A] Apply the suggestions, then run /story-done`",
-      "    - `[B] Run /story-done now — suggestions noted for later`",
-      "    - `[C] Stop here`"
-     ],
-     "new": [
-      "    - with a story: `[A] Apply the suggestions, then run /story-done` · `[B] Run /story-done now — suggestions noted for later` · `[C] Stop here`",
-      "    - without: `[A] Apply the suggestions, then re-run /code-review` · `[B] Stop here — suggestions noted for later`"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "15c564c9e18d20e7",
-     "base": [
-      273,
-      276
-     ],
-     "old": [
-      "    - `[A] Fix the issues and re-run /code-review`",
-      "    - `[B] Run /story-done anyway with noted exceptions`",
-      "    - `[C] Stop here`"
-     ],
-     "new": [
-      "    - with a story: `[A] Fix the issues and re-run /code-review` · `[B] Run /story-done anyway with noted exceptions` · `[C] Stop here`",
-      "    - without: `[A] Fix the issues and re-run /code-review` · `[B] Stop here`"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "6a336de2b1ef9eae",
-     "base": [
-      277,
-      278
-     ],
-     "old": [
-      "    - `[A] Fix what stopped the review (point me at the code, run /setup-engine, or fix the unreadable ADR reference), then re-run /code-review`"
-     ],
-     "new": [
-      "    - `[A] Fix what stopped the review (point me at the code or a fixed point, run /setup-engine, or fix the unreadable ADR or spec reference), then re-run /code-review`"
-     ],
-     "reason": "game-code-review-am41"
-    },
-    {
-     "id": "7409a21e9be5b75b",
-     "base": [
-      281,
-      282
-     ],
-     "old": [
-      "- If the violation contradicts an **existing ADR**: fix the implementation to comply with `docs/architecture/[adr-file].md`. If the design has legitimately changed, run `/architecture-decision` to formally *revise* the existing ADR — do not create a competing one."
-     ],
-     "new": [
-      "- If the violation contradicts an **existing ADR**: fix the implementation to comply with that ADR's file. If the design has legitimately changed, run `/architecture-decision` to formally *revise* the existing ADR — do not create a competing one."
-     ],
-     "reason": "adr-location-am40"
-    }
-   ]
-  },
-  ".claude/skills/code-review/references/lens-engine.md": {
-   "hunks": [
-    {
-     "id": "d66b2f17f86baa8d",
-     "base": [
-      12,
-      13
-     ],
-     "old": [
-      "## Code files (`specialists.code`: `.gd`, `.cs`, `.cpp`, `.ts`/`.js`)"
-     ],
-     "new": [
-      "## Code files (`specialists.code`: `.gd`, `.cs`, `.cpp`, `.ts`/`.js`; Custom: also `.h`, `.rs`)"
-     ],
-     "reason": "code-files-heading-custom-clause"
-    },
-    {
-     "id": "7b281051751305a3",
-     "base": [
-      62,
-      62
-     ],
-     "old": [],
-     "new": [
-      "## Custom engine (`engine.name: Custom`: C++23 or Rust under `engine/` and `game/`)",
-      "",
-      "The checklist for engine code lives in the path rules, not here. Resolve each",
-      "path under review (including `crates/<module>/`) to the rows that cover it in",
-      "`.claude/docs/custom-engine-layout.md` and read every rule file those rows' Path",
-      "rule column names (the layout's precedence rule: rules are cumulative), plus the engine-wide rule the layout names above its tables,",
-      "by heading; check the code against them. Shader sources outside `engine/shaders/`",
-      "(`*.slang`, `*.hlsl`) take `.claude/rules/shader-code.md`. A path with no row is",
-      "named in the result as `<path>: NOT ASSESSED — no layout row`, and no checklist",
-      "stands in for it.",
-      "",
-      "A rule file that does not exist is named in the result —",
-      "`<path>: NOT ASSESSED — <rule file> not found` — never replaced by a checklist",
-      "from memory. Beyond the rule files, check on every engine file:",
-      "",
-      "- **Ownership**: every heap allocation has one owner type; raw pointers do not",
-      "  own; Rust `unsafe` blocks carry a `// SAFETY:` reason the code upholds.",
-      "- **Hot paths**: no heap allocation, lock or blocking wait inside the tick or a",
-      "  job unless the ADR for that module allows it.",
-      "- **Thread safety**: data written by jobs is not read on another thread without",
-      "  the dependency or primitive that orders it.",
-      "- **ABI/API**: a change to a public header or `pub` item is covered by the",
-      "  module's ADR (its ABI / API Stability section).",
-      "",
-      "Version-qualified claims about the toolchain, graphics API or a dependency are",
-      "checked against `docs/engine-reference/custom/`. What it does not cover is",
-      "written `NOT SOURCEABLE — <claim> is not covered by docs/engine-reference/custom/`",
-      "with the file:line that relies on it — never asserted from memory, and never",
-      "dropped. **Each such line, each `NOT ASSESSED — <rule file> not found` and",
-      "each `<path>: NOT ASSESSED — no layout row` above, makes the result",
-      "`not_assessed` for that file's category** (the engine",
-      "review's `status`, with the lines in `caveats`), so the review's Engine",
-      "Specialist Findings read `NOT ASSESSED`, naming them. A defect found elsewhere",
-      "in the same file is still reported as a finding.",
-      ""
-     ],
-     "reason": "custom-block-wording"
-    }
-   ]
-  },
   ".claude/skills/create-architecture/SKILL.md": {
    "hunks": [
     {
@@ -4888,6 +4409,20 @@
   ".claude/skills/dev-story/CONTRACT.md": {
    "hunks": [
     {
+     "id": "6e7d434ae70a1c71",
+     "base": [
+      3,
+      4
+     ],
+     "old": [
+      "Bridges planning and code by loading the full context for a single story (story file, TR registry, ADR, control manifest, engine prefs), routing to the correct programmer agent, implementing source code and tests, and leaving the story ready for `/story-done` (with `/code-review` first at `standard`/`full`)."
+     ],
+     "new": [
+      "Bridges planning and code by loading the full context for a single story (story file, TR registry, ADR, control manifest, engine prefs), routing to the correct programmer agent, implementing source code and tests, and leaving the story ready for `/story-done` (with `/game-code-review` first at `standard`/`full`)."
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "ecd8189ef8c223f2",
      "base": [
       12,
@@ -4903,6 +4438,20 @@
      "supersedes": [
       "adr-location-am39"
      ]
+    },
+    {
+     "id": "3d97ee9027eeb2ee",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "- Session state records files changed and the next recommended invocation (`/story-done`; `/code-review` first at `standard`/`full`) — on INCOMPLETE, `/dev-story` to resume; on BLOCKED, the unblocking action"
+     ],
+     "new": [
+      "- Session state records files changed and the next recommended invocation (`/story-done`; `/game-code-review` first at `standard`/`full`) — on INCOMPLETE, `/dev-story` to resume; on BLOCKED, the unblocking action"
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "5b6523be1738abb9",
@@ -4943,18 +4492,37 @@
      ]
     },
     {
-     "id": "c499cb8a6dd1d4c9",
+     "id": "cb7a53c6370127d9",
      "base": [
-      30,
+      29,
       31
      ],
      "old": [
+      "**Next:** `/story-done [story-path]`; at `standard` and `full`, `/code-review",
       "[files]` first. `/dev-story` and `/story-done` start only when the person types them, so never offer to start one as an option: print it as a line to type."
      ],
      "new": [
+      "**Next:** `/story-done [story-path]`; at `standard` and `full`, `/game-code-review",
       "[files] [story-path]` first. `/dev-story` and `/story-done` start only when the person types them, so never offer to start one as an option: print it as a line to type."
      ],
-     "reason": "game-code-review-am41"
+     "reason": "game-code-review-rename-am42",
+     "supersedes": [
+      "game-code-review-am41"
+     ]
+    },
+    {
+     "id": "2a7f6a4405919edf",
+     "base": [
+      95,
+      96
+     ],
+     "old": [
+      "`/story-readiness` and `/code-review` are the checks that catch drift later."
+     ],
+     "new": [
+      "`/story-readiness` and `/game-code-review` are the checks that catch drift later."
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "b89eca96cc7a9076",
@@ -5036,7 +4604,7 @@
      "reason": "custom-addition"
     },
     {
-     "id": "648c0a5c4220b252",
+     "id": "80eeddc5acbec156",
      "base": [
       354,
       355
@@ -5045,12 +4613,15 @@
       "`/code-review [files]`, then `/story-done [path]`. INCOMPLETE: `/dev-story [path]`"
      ],
      "new": [
-      "`/code-review [files] [path]`, then `/story-done [path]`. INCOMPLETE: `/dev-story [path]`"
+      "`/game-code-review [files] [path]`, then `/story-done [path]`. INCOMPLETE: `/dev-story [path]`"
      ],
-     "reason": "game-code-review-am41"
+     "reason": "game-code-review-rename-am42",
+     "supersedes": [
+      "game-code-review-am41"
+     ]
     },
     {
-     "id": "ea202ac61fdbe9a2",
+     "id": "f3f981dbed2dab50",
      "base": [
       363,
       364
@@ -5059,9 +4630,857 @@
       "Next step: [Implemented, Tier: workflow minimal → /story-done [path] | Implemented, Tier: workflow standard or full → /code-review [changed files], then /story-done [path] | INCOMPLETE → /dev-story [path] to resume | BLOCKED → the unblocking action]"
      ],
      "new": [
-      "Next step: [Implemented, Tier: workflow minimal → /story-done [path] | Implemented, Tier: workflow standard or full → /code-review [changed files] [path], then /story-done [path] | INCOMPLETE → /dev-story [path] to resume | BLOCKED → the unblocking action]"
+      "Next step: [Implemented, Tier: workflow minimal → /story-done [path] | Implemented, Tier: workflow standard or full → /game-code-review [changed files] [path], then /story-done [path] | INCOMPLETE → /dev-story [path] to resume | BLOCKED → the unblocking action]"
+     ],
+     "reason": "game-code-review-rename-am42",
+     "supersedes": [
+      "game-code-review-am41"
+     ]
+    }
+   ]
+  },
+  ".claude/skills/game-code-review/SKILL.md": {
+   "hunks": [
+    {
+     "id": "9bb3e56db338f555",
+     "base": [
+      1,
+      4
+     ],
+     "old": [
+      "name: code-review",
+      "description: \"Architectural review of written code: coding standards, SOLID, testability, performance.\"",
+      "argument-hint: \"[path-to-file-or-directory]\""
+     ],
+     "new": [
+      "name: game-code-review",
+      "description: \"Review a change since a fixed point, or named files, against the project's own standards, its ADRs, the spec it implements and game hot-path cost.\"",
+      "argument-hint: \"[fixed-point] [path ...] [spec-path]\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "48e8c42d104746a9",
+     "base": [
+      5,
+      7
+     ],
+     "old": [
+      "allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/code-review/../../hooks/yaml-helper.sh\" resolve_config *)",
+      "model: sonnet"
+     ],
+     "new": [
+      "allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash \"*/.claude/skills/game-code-review/../../hooks/yaml-helper.sh\" resolve_config *), Bash(bash .claude/scripts/adr-status.sh *), Bash(git diff *), Bash(git rev-parse *), Bash(git merge-base *)"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "2ffa5076f38b0736",
+     "base": [
+      11,
+      12
+     ],
+     "old": [
+      "# Code Review"
+     ],
+     "new": [
+      "# Game Code Review"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "5791996b79bfd225",
+     "base": [
+      46,
+      46
+     ],
+     "old": [],
+     "new": [
+      "For this skill the source input is the change: an empty range (no file changed",
+      "between the fixed point and `HEAD`), or paths that do not exist, is",
+      "`NOT ASSESSED — NO DATA`, naming the range or the paths.",
+      ""
      ],
      "reason": "game-code-review-am41"
+    },
+    {
+     "id": "afe2941b95428913",
+     "base": [
+      48,
+      49
+     ],
+     "old": [
+      "## Phase 1: Load Target Files"
+     ],
+     "new": [
+      "## Phase 1: Scope, Spec and Project Standards"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "a84eb7382165c55b",
+     "base": [
+      50,
+      51
+     ],
+     "old": [
+      "Read the target file(s) in full. Read CLAUDE.md for project coding standards."
+     ],
+     "new": [
+      "### 1a. What is reviewed",
+      "",
+      "Sort the arguments, in any order:",
+      "",
+      "- **The spec** — a Markdown file (a story, an issue) or an OpenSpec change",
+      "  folder `openspec/changes/<name>/` (or a file inside one, which stands for its",
+      "  folder). At most one: with two, ask which one the change implements. Markdown",
+      "  files to be reviewed rather than read as the spec are reached through the diff.",
+      "- **Paths** — files or folders that exist on disk.",
+      "- **A fixed point** — any other argument that `git rev-parse --verify --quiet",
+      "  <arg>^{commit}` resolves: a commit, branch or tag. An argument that is neither",
+      "  a path nor a commit is named as not found; stop if nothing else is left to review.",
+      "",
+      "Then pick the mode:",
+      "",
+      "| Arguments | Mode | Reviewed |",
+      "|---|---|---|",
+      "| no fixed point, no paths | **diff** against the default fixed point: `git merge-base HEAD <base>`, `<base>` the first of `main`, `origin/main`, `master`, `origin/master` that resolves (when none does, ask for a fixed point) | `git diff <fixed-point>...HEAD` |",
+      "| a fixed point | **diff** | `git diff <fixed-point>...HEAD`, limited to the paths when some are given (`-- <paths>`) |",
+      "| paths only | **files** | the named files, whole |",
+      "",
+      "In **diff** mode the review covers the changed lines. List the change with",
+      "`git diff --name-status <fixed-point>...HEAD`, read the hunks with `git diff",
+      "<fixed-point>...HEAD -- <file>`, and read whole files only for context: what a",
+      "changed line calls, what calls it, the class it sits in. A finding names a changed",
+      "line, or an unchanged line the change makes wrong (a caller of a changed signature,",
+      "a loop that now runs a changed function per element). Anything else seen in",
+      "passing goes under **Outside the Change**, never under Required Changes. Deleted",
+      "files are listed, and checked only for callers they leave behind. Binary and",
+      "generated files are listed as not reviewed.",
+      "",
+      "Record the mode, the fixed point as given and the commit it resolved to, and the",
+      "changed files. `git diff --stat HEAD` shows uncommitted work: it is not in the",
+      "range, and the report says so by count (`Uncommitted changes not reviewed: N",
+      "files`), so a review of a branch is never mistaken for a review of the working tree.",
+      "",
+      "### 1b. The spec",
+      "",
+      "Read the spec and list what it asks for, each item with its line:",
+      "",
+      "- **Story** — `## Acceptance Criteria`, `## QA Test Cases`, the story type",
+      "  (Logic, Integration, Visual/Feel, UI, Config/Data) and its ADR reference.",
+      "- **OpenSpec change** — `proposal.md` (why and what), every `specs/**/spec.md`",
+      "  (each `### Requirement:` with its `#### Scenario:` WHEN/THEN), `tasks.md` (each",
+      "  task and whether it is checked) and `design.md` when present (its decisions and",
+      "  any ADR it cites).",
+      "- **Issue** — its acceptance criteria, expected behaviour, reproduction steps or",
+      "  checklist, whatever heading it uses.",
+      "",
+      "A spec path that is missing or unreadable, or a spec with no item a check could",
+      "use (no criterion, scenario, task or expected behaviour), makes Spec and",
+      "Testability `NOT ASSESSED — <path>: <reason>`. No spec given is `N/A — no spec",
+      "given`, a different result.",
+      "",
+      "### 1c. The project's standards sheet",
+      "",
+      "Before any check, build the sheet of the project's own rules, each with its",
+      "source as `file:line`. Read, by heading where a file is long:",
+      "",
+      "- the instruction files: `CLAUDE.md` and `AGENTS.md` at the root and in every",
+      "  folder on the way to each reviewed file (a nested one applies to its subtree),",
+      "  and the files they import with `@`, such as `.claude/docs/coding-standards.md`;",
+      "- every `.claude/rules/*.md` whose `paths:` frontmatter matches a reviewed file;",
+      "- `.claude/docs/technical-preferences.md`: Naming Conventions, Performance",
+      "  Budgets, Forbidden Patterns, Allowed Libraries / Addons and Testing;",
+      "- `project.yaml`: the `naming` and `performance` blocks;",
+      "- `docs/architecture/control-manifest.md` when it exists (Required, Forbidden,",
+      "  Guardrails).",
+      "",
+      "A value still reading `[TO BE CONFIGURED]` is not a rule. Where two sources set",
+      "the same topic differently, the more specific wins (a nested file over the root",
+      "one, a path-scoped rule over a general one), and the report names the conflict.",
+      "",
+      "Write down the **topics** the sheet covers (doc comments, function length,",
+      "complexity, dependency style, configuration, module boundaries, separation of",
+      "concerns, naming, allocation, threading, determinism, ...). A topic the project",
+      "sets replaces the matching default in Phase 5, whichever way it leans and however it measures:",
+      "a project that allows 100-line functions and a cognitive complexity of 25 gets no",
+      "finding for a 60-line function, and its complexity is measured its way, not as",
+      "cyclomatic complexity under 10."
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "b36993db2933cf5c",
+     "base": [
+      58,
+      59
+     ],
+     "old": [
+      "- The **Primary** specialist — `<engine>-specialist` derived from `engine.name` (Godot→`godot-specialist`, Unity→`unity-specialist`, Unreal→`unreal-specialist`, Web→`lead-programmer`); used for architecture and broad engine concerns"
+     ],
+     "new": [
+      "- The **Primary** specialist — `<engine>-specialist` derived from `engine.name` (Godot→`godot-specialist`, Unity→`unity-specialist`, Unreal→`unreal-specialist`, Web→`lead-programmer`); used for architecture and broad engine concerns. **Custom** (a project building its own engine) → by the files under review, resolved through `.claude/docs/custom-engine-layout.md` (including `crates/<module>/`): the Lead of the file's most specific row (the layout's precedence rule), or its Owner where the Lead is `chief-engine-architect` or `none`; `chief-engine-architect` when the files resolve to different helpers; a file with no row is reported as `<path>: NOT ASSESSED — no layout row`, never routed by guess: no helper reviews it, so the review itself writes that line under Engine Specialist Findings, which then read NOT ASSESSED (whether or not a helper runs for the other files). Still one helper (Phase 7)."
+     ],
+     "reason": "custom-clause-in-base-unit"
+    },
+    {
+     "id": "aa7d48c78add470b",
+     "base": [
+      73,
+      73
+     ],
+     "old": [],
+     "new": [
+      "\"The files under review\" are the reviewed files of Phase 1a: in diff mode, the",
+      "changed files.",
+      ""
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "679a765df969e4b6",
+     "base": [
+      77,
+      79
+     ],
+     "old": [
+      "**Argument:** `/code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/code-review Assets/Scripts/Combat/Attack.cs production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.",
+      ""
+     ],
+     "new": [],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "404d62498e67257d",
+     "base": [
+      80,
+      83
+     ],
+     "old": [
+      "1. The story file (if provided as argument)",
+      "2. Header comments at the top of the implementation files",
+      "3. Commit messages referencing these files (`git log --oneline -- [file]`)"
+     ],
+     "new": [
+      "1. The spec (Phase 1b): the story's ADR reference, an OpenSpec change's",
+      "   `design.md` and `proposal.md`, an issue's text",
+      "2. Header comments at the top of the reviewed files",
+      "3. Commit messages: in diff mode the range's (`git log --oneline",
+      "   <fixed-point>..HEAD`), and per file (`git log --oneline -- [file]`)"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "37b3146881dc6924",
+     "base": [
+      86,
+      87
+     ],
+     "old": [
+      "If no ADR references found, note: \"No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`.\""
+     ],
+     "new": [
+      "If no ADR references found, note: \"No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/game-code-review [fixed-point | files] [spec-path]`.\""
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "2662a066e26d8755",
+     "base": [
+      88,
+      89
+     ],
+     "old": [
+      "For each referenced ADR, load **only the sections this check needs — never an unbounded full read.** A substantial ADR exceeds the 25k-token read cap, and a capped read's only recovery is paging the remainder — the most expensive way to read a file. Use the same pattern as `/dev-story` and `/create-stories`:"
+     ],
+     "new": [
+      "For each referenced ADR (`bash .claude/scripts/adr-status.sh ADR-NNNN` prints its file), load **only the sections this check needs — never an unbounded full read.** A substantial ADR exceeds the 25k-token read cap, and a capped read's only recovery is paging the remainder — the most expensive way to read a file. Use the same pattern as `/dev-story` and `/create-stories`:"
+     ],
+     "reason": "adr-location-am40"
+    },
+    {
+     "id": "410e4bec507319b1",
+     "base": [
+      105,
+      106
+     ],
+     "old": [
+      "## Phase 4: Standards Compliance"
+     ],
+     "new": [
+      "## Phase 4: Project Standards"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "bf3ec1b0ddc9c053",
+     "base": [
+      107,
+      108
+     ],
+     "old": [
+      "Identify the system category (engine, gameplay, AI, networking, UI, tools) and evaluate:"
+     ],
+     "new": [
+      "Check the reviewed code against every rule on the Phase 1c sheet that applies",
+      "to it. A broken rule is a **Required Change** citing the rule's `file:line`",
+      "(a rule the project words as advice, \"prefer\" or \"should\", is a Suggestion).",
+      "Name the method or class for a missing doc comment, and the line for everything else."
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "dfd067f1c077a003",
+     "base": [
+      109,
+      115
+     ],
+     "old": [
+      "- [ ] Public methods and classes have doc comments",
+      "- [ ] Cyclomatic complexity under 10 per method",
+      "- [ ] No method exceeds 40 lines (excluding data declarations)",
+      "- [ ] Dependencies are injected (no static singletons for game state)",
+      "- [ ] Configuration values loaded from data files",
+      "- [ ] Systems expose interfaces (not concrete class dependencies)"
+     ],
+     "new": [
+      "Separation of concerns is checked only as the sheet defines it (for example",
+      "\"one responsibility per file\"): with no such rule there is no separation-of-concerns",
+      "finding."
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "073a5e260d8ea7f2",
+     "base": [
+      118,
+      119
+     ],
+     "old": [
+      "## Phase 5: Architecture and SOLID"
+     ],
+     "new": [
+      "## Phase 5: Defaults Where the Project Is Silent"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "e79528bfac19870e",
+     "base": [
+      120,
+      126
+     ],
+     "old": [
+      "**Architecture:**",
+      "- [ ] Correct dependency direction (engine <- gameplay, not reverse)",
+      "- [ ] No circular dependencies between modules",
+      "- [ ] Proper layer separation (UI does not own game state)",
+      "- [ ] Events/signals used for cross-system communication",
+      "- [ ] Consistent with established patterns in the codebase"
+     ],
+     "new": [
+      "These checks assume one architecture style. Apply each **only when the sheet",
+      "has no rule on its topic**; when it has one, Phase 4 applied the project's rule",
+      "and the default is skipped, and the report lists it as replaced."
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "5bb4c954a92422fa",
+     "base": [
+      127,
+      133
+     ],
+     "old": [
+      "**SOLID:**",
+      "- [ ] Single Responsibility: Each class has one reason to change",
+      "- [ ] Open/Closed: Extendable without modification",
+      "- [ ] Liskov Substitution: Subtypes substitutable for base types",
+      "- [ ] Interface Segregation: No fat interfaces",
+      "- [ ] Dependency Inversion: Depends on abstractions, not concretions"
+     ],
+     "new": [
+      "| Topic | Default |",
+      "|---|---|",
+      "| Doc comments | public methods and classes have doc comments |",
+      "| Function length | no function over 40 lines (data declarations excluded) |",
+      "| Complexity | cyclomatic complexity under 10 per function |",
+      "| Dependencies | injected; no static singletons for game state |",
+      "| Configuration | gameplay values loaded from data files |",
+      "| Module boundaries | systems expose interfaces, not concrete class dependencies |",
+      "| Cross-system communication | events or signals |",
+      "| Dependency direction | engine ← gameplay, never the reverse; no circular dependencies between modules |",
+      "| Layering | the UI does not own game state |",
+      "| Consistency | follows the patterns already established in the codebase |",
+      "",
+      "A finding from a default is a **Suggestion** tagged `[default — the project",
+      "sets no <topic> rule]`: the project never adopted it. It is a Required Change",
+      "only when it also breaks behaviour, such as a circular dependency that stops the build.",
+      "",
+      "On a hot path (Phase 6) the hot-path list wins over these defaults: no interface,",
+      "injected callable, event or extra layer is suggested where it would run per element.",
+      "",
+      "**Every finding needs a basis**: a rule on the sheet, an ADR, the spec, a default",
+      "in the table above, an item of `references/game-code.md`, or a defect shown on an",
+      "input you can name. A design principle the project has not adopted, or a pattern",
+      "preferred for its own sake, is not a basis: abstraction, indirection and splitting",
+      "are not goals in themselves, and in game and engine code they often cost what the",
+      "hot-path list measures."
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "6a93cebba3ee1ddc",
+     "base": [
+      136,
+      137
+     ],
+     "old": [
+      "## Phase 6: Game-Specific Concerns"
+     ],
+     "new": [
+      "## Phase 6: Game Code — Hot Paths and All Paths"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "28fc8b9f98b037b1",
+     "base": [
+      138,
+      143
+     ],
+     "old": [
+      "- [ ] Frame-rate independence (delta time usage)",
+      "- [ ] No allocations in hot paths (update loops)",
+      "- [ ] Proper null/empty state handling",
+      "- [ ] Thread safety where required",
+      "- [ ] Resource cleanup (no leaks)"
+     ],
+     "new": [
+      "Read this skill's `references/game-code.md` and check the reviewed code against",
+      "it: its hot-path list on every reviewed hot path, its all-code list on every",
+      "reviewed line. It states what makes code hot, the evidence and scale a finding",
+      "carries, and which findings are Required Changes.",
+      "",
+      "The project's sheet and ADRs win here too: what they allow is not a finding, and",
+      "what they forbid is a Required Change citing them. Separation of concerns and the",
+      "other Phase 5 topics are not re-checked here.",
+      "",
+      "Your own findings meet the same bar as the engine helper's (Phase 7): `file:line`,",
+      "the quoted code, and the input, state or call chain that makes it wrong or",
+      "costly. A spot that only looks wrong is checked by enumerating its inputs before",
+      "it is called a defect."
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "2af5bb6e22ac4cba",
+     "base": [
+      158,
+      158
+     ],
+     "old": [],
+     "new": [
+      "- `range`: in diff mode, the fixed point's commit and `HEAD`, with the changed",
+      "  line ranges per file: the helper reviews the changed lines with `git diff` and",
+      "  reads whole files only for context; in files mode, `none`"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "9e24b1f63f0e5471",
+     "base": [
+      187,
+      188
+     ],
+     "old": [
+      "### Testability (you do this yourself)"
+     ],
+     "new": [
+      "### Spec and testability (you do this yourself)"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "2e7e9427b86e55eb",
+     "base": [
+      189,
+      191
+     ],
+     "old": [
+      "For Logic and Integration stories, check the implementation against the story's",
+      "`## QA Test Cases` and `## Acceptance Criteria`:"
+     ],
+     "new": [
+      "With a spec (Phase 1b), go through its items one by one — acceptance criteria",
+      "and QA test cases (story), scenarios and tasks (OpenSpec change), acceptance",
+      "criteria, expected behaviour and reproduction steps (issue) — and record for each:",
+      "the code that implements it (`file:line`, or **missing**) and the test that",
+      "checks it (a test in the change or already in the tree, or **none**). For an",
+      "OpenSpec change, a task checked in `tasks.md` with no code in the change is a",
+      "gap; for an issue that is a bug, a test that reproduces it is expected.",
+      "",
+      "For Logic and Integration work, and for every scenario and criterion of an",
+      "OpenSpec change or issue:"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "443fa2b3d27c3a3c",
+     "base": [
+      192,
+      195
+     ],
+     "old": [
+      "- [ ] Does each QA test case map to a testable code path? Name any that does not.",
+      "- [ ] Are any acceptance criteria untestable as implemented (e.g., hardcoded values, no seam for injection)?",
+      "- [ ] Does the implementation introduce edge cases the QA test cases do not cover?"
+     ],
+     "new": [
+      "- [ ] Does each item (QA test case, scenario, criterion) map to a testable code path? Name any that does not.",
+      "- [ ] Is any item untestable as implemented (e.g., hardcoded values, no seam for injection)?",
+      "- [ ] Does the implementation introduce edge cases the spec's tests or scenarios do not cover?"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "a5975a3b52038885",
+     "base": [
+      206,
+      207
+     ],
+     "old": [
+      "## Code Review: [File/System Name]"
+     ],
+     "new": [
+      "## Game Code Review: [System Name or range]"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "0801a435f9569894",
+     "base": [
+      208,
+      209
+     ],
+     "old": [
+      "### Engine Specialist Findings: [N/A — no engine configured / CLEAN / ISSUES FOUND]"
+     ],
+     "new": [
+      "Scope: [diff <fixed-point> (<commit>)...HEAD, N files | files: <paths>]",
+      "[Uncommitted changes not reviewed: N files — diff mode, when any]",
+      "Spec: [<path> (story / OpenSpec change / issue) | none given]",
+      "",
+      "### Engine Specialist Findings: [N/A — no engine configured / NOT ASSESSED / CLEAN / ISSUES FOUND]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "852d1e20db0bde2a",
+     "base": [
+      210,
+      210
+     ],
+     "old": [],
+     "new": [
+      "[NOT ASSESSED: the helper's `status` was `not_assessed` — each NOT SOURCEABLE or missing-rule-file line it returned, by file]"
+     ],
+     "reason": "code-review-not-assessed"
+    },
+    {
+     "id": "32a84386e0119c10",
+     "base": [
+      211,
+      212
+     ],
+     "old": [
+      "### Testability: [N/A — no story path given / N/A — Visual/Feel or Config story / TESTABLE / GAPS / BLOCKING]"
+     ],
+     "new": [
+      "### Spec and Testability: [N/A — no spec given / N/A — Visual/Feel or Config story / NOT ASSESSED — <path>: <reason> / TESTABLE / GAPS / BLOCKING]",
+      "[Per spec item: implemented at file:line or missing; tested by <test> or none]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "49217537817975a7",
+     "base": [
+      213,
+      214
+     ],
+     "old": [
+      "[If BLOCKING: implementation must expose [X] before tests in ## QA Test Cases can run]"
+     ],
+     "new": [
+      "[If BLOCKING: implementation must expose [X] before the spec's tests can run]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "f2d6a48a8b2db263",
+     "base": [
+      218,
+      220
+     ],
+     "old": [
+      "### Standards Compliance: [X/6 passing]",
+      "[List failures with line references; a missing doc comment names the method or class]"
+     ],
+     "new": [
+      "### Project Standards: [NONE FOUND / COMPLIANT / ISSUES FOUND]",
+      "[Sources read. Each broken rule: rule (source file:line) — code file:line — evidence]",
+      "[Conflicts between sources, and which one won]",
+      "",
+      "### Defaults: [NOT APPLIED — the project sets every topic / CLEAN / SUGGESTIONS]",
+      "[Each default applied, with its findings; each default replaced, with the project rule that replaced it]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "632153ff0294198a",
+     "base": [
+      222,
+      223
+     ],
+     "old": [
+      "[List specific architectural concerns]"
+     ],
+     "new": [
+      "[Dependency direction, cycles and layering, from the sheet or the defaults]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "cfc5aede04f77bd5",
+     "base": [
+      224,
+      226
+     ],
+     "old": [
+      "### SOLID: [NOT ASSESSED / COMPLIANT / ISSUES FOUND]",
+      "[List specific violations]"
+     ],
+     "new": [
+      "### Hot Paths: [NO HOT PATH CHANGED / CLEAN / ISSUES FOUND]",
+      "[Each finding: the per-frame entry and call chain, file:line, the per-element cost and what it scales with]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "efae696f1e774d0b",
+     "base": [
+      227,
+      229
+     ],
+     "old": [
+      "### Game-Specific Concerns",
+      "[List game development specific issues]"
+     ],
+     "new": [
+      "### Game Code (all paths): [CLEAN / ISSUES FOUND]",
+      "[Each finding: the game-code.md item, file:line, evidence]",
+      "[Determinism: checked against <source> / N/A — the project states no determinism requirement]"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "6f2a84eb2ae5cd59",
+     "base": [
+      239,
+      239
+     ],
+     "old": [],
+     "new": [
+      "### Outside the Change",
+      "[Diff mode: problems seen in unchanged code the change does not affect; not part of the verdict]",
+      ""
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "a24025ef743cb6b8",
+     "base": [
+      247,
+      248
+     ],
+     "old": [
+      "  Compliance with a referenced ADR that could not be read, Architecture, SOLID);"
+     ],
+     "new": [
+      "  Compliance with a referenced ADR that could not be read, Spec and Testability",
+      "  with a spec that could not be read or has nothing to check, Architecture,",
+      "  Engine Specialist Findings — a helper `status` of `not_assessed`, such as a",
+      "  Custom `NOT SOURCEABLE` claim, a missing rule file or a file with no layout",
+      "  row, `<path>: NOT ASSESSED — no layout row`);"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "217acb5e7c9dd5eb",
+     "base": [
+      251,
+      253
+     ],
+     "old": [
+      "  FOUND` is not NOT ASSESSED: with no ADR to check, it does not stop an",
+      "  approval.)"
+     ],
+     "new": [
+      "  FOUND`, `N/A — no spec given` and Project Standards `NONE FOUND` are not NOT",
+      "  ASSESSED: with nothing to check against, they do not stop an approval.)"
+     ],
+     "reason": "game-code-review-am41"
+    },
+    {
+     "id": "3e170dfba2831e36",
+     "base": [
+      262,
+      268
+     ],
+     "old": [
+      "Ask:",
+      "- Prompt: \"Code review complete — verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED]. How would you like to proceed?\" (the Phase 8 verdict, word for word)",
+      "- Options (adjust based on verdict):",
+      "  - If APPROVED:",
+      "    - `[A] Run /story-done to mark the story complete`",
+      "    - `[B] Stop here`"
+     ],
+     "new": [
+      "Offer `/story-done` only when the spec is a story: it closes stories, and",
+      "nothing else. Ask:",
+      "- Prompt: \"Game code review complete — verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED]. How would you like to proceed?\" (the Phase 8 verdict, word for word)",
+      "- Options (adjust based on verdict and spec):",
+      "  - If APPROVED, with a story: `[A] Run /story-done to mark the story complete` · `[B] Stop here`.",
+      "    Without a story there is nothing to choose: print the verdict and stop, without asking."
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "fce54c0b503f6a82",
+     "base": [
+      269,
+      272
+     ],
+     "old": [
+      "    - `[A] Apply the suggestions, then run /story-done`",
+      "    - `[B] Run /story-done now — suggestions noted for later`",
+      "    - `[C] Stop here`"
+     ],
+     "new": [
+      "    - with a story: `[A] Apply the suggestions, then run /story-done` · `[B] Run /story-done now — suggestions noted for later` · `[C] Stop here`",
+      "    - without: `[A] Apply the suggestions, then re-run /game-code-review` · `[B] Stop here — suggestions noted for later`"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "2ec3ad6d6f9be224",
+     "base": [
+      273,
+      276
+     ],
+     "old": [
+      "    - `[A] Fix the issues and re-run /code-review`",
+      "    - `[B] Run /story-done anyway with noted exceptions`",
+      "    - `[C] Stop here`"
+     ],
+     "new": [
+      "    - with a story: `[A] Fix the issues and re-run /game-code-review` · `[B] Run /story-done anyway with noted exceptions` · `[C] Stop here`",
+      "    - without: `[A] Fix the issues and re-run /game-code-review` · `[B] Stop here`"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "a312365810f317e3",
+     "base": [
+      277,
+      278
+     ],
+     "old": [
+      "    - `[A] Fix what stopped the review (point me at the code, run /setup-engine, or fix the unreadable ADR reference), then re-run /code-review`"
+     ],
+     "new": [
+      "    - `[A] Fix what stopped the review (point me at the code or a fixed point, run /setup-engine, or fix the unreadable ADR or spec reference), then re-run /game-code-review`"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "7f0586ba674a1a11",
+     "base": [
+      281,
+      282
+     ],
+     "old": [
+      "- If the violation contradicts an **existing ADR**: fix the implementation to comply with `docs/architecture/[adr-file].md`. If the design has legitimately changed, run `/architecture-decision` to formally *revise* the existing ADR — do not create a competing one."
+     ],
+     "new": [
+      "- If the violation contradicts an **existing ADR**: fix the implementation to comply with that ADR's file. If the design has legitimately changed, run `/architecture-decision` to formally *revise* the existing ADR — do not create a competing one."
+     ],
+     "reason": "adr-location-am40"
+    }
+   ]
+  },
+  ".claude/skills/game-code-review/references/lens-engine.md": {
+   "hunks": [
+    {
+     "id": "9a324a5834ad3628",
+     "base": [
+      12,
+      13
+     ],
+     "old": [
+      "## Code files (`specialists.code`: `.gd`, `.cs`, `.cpp`, `.ts`/`.js`)"
+     ],
+     "new": [
+      "## Code files (`specialists.code`: `.gd`, `.cs`, `.cpp`, `.ts`/`.js`; Custom: also `.h`, `.rs`)"
+     ],
+     "reason": "code-files-heading-custom-clause"
+    },
+    {
+     "id": "093ba0a3233f6e40",
+     "base": [
+      62,
+      62
+     ],
+     "old": [],
+     "new": [
+      "## Custom engine (`engine.name: Custom`: C++23 or Rust under `engine/` and `game/`)",
+      "",
+      "The checklist for engine code lives in the path rules, not here. Resolve each",
+      "path under review (including `crates/<module>/`) to the rows that cover it in",
+      "`.claude/docs/custom-engine-layout.md` and read every rule file those rows' Path",
+      "rule column names (the layout's precedence rule: rules are cumulative), plus the engine-wide rule the layout names above its tables,",
+      "by heading; check the code against them. Shader sources outside `engine/shaders/`",
+      "(`*.slang`, `*.hlsl`) take `.claude/rules/shader-code.md`. A path with no row is",
+      "named in the result as `<path>: NOT ASSESSED — no layout row`, and no checklist",
+      "stands in for it.",
+      "",
+      "A rule file that does not exist is named in the result —",
+      "`<path>: NOT ASSESSED — <rule file> not found` — never replaced by a checklist",
+      "from memory. Beyond the rule files, check on every engine file:",
+      "",
+      "- **Ownership**: every heap allocation has one owner type; raw pointers do not",
+      "  own; Rust `unsafe` blocks carry a `// SAFETY:` reason the code upholds.",
+      "- **Hot paths**: no heap allocation, lock or blocking wait inside the tick or a",
+      "  job unless the ADR for that module allows it.",
+      "- **Thread safety**: data written by jobs is not read on another thread without",
+      "  the dependency or primitive that orders it.",
+      "- **ABI/API**: a change to a public header or `pub` item is covered by the",
+      "  module's ADR (its ABI / API Stability section).",
+      "",
+      "Version-qualified claims about the toolchain, graphics API or a dependency are",
+      "checked against `docs/engine-reference/custom/`. What it does not cover is",
+      "written `NOT SOURCEABLE — <claim> is not covered by docs/engine-reference/custom/`",
+      "with the file:line that relies on it — never asserted from memory, and never",
+      "dropped. **Each such line, each `NOT ASSESSED — <rule file> not found` and",
+      "each `<path>: NOT ASSESSED — no layout row` above, makes the result",
+      "`not_assessed` for that file's category** (the engine",
+      "review's `status`, with the lines in `caveats`), so the review's Engine",
+      "Specialist Findings read `NOT ASSESSED`, naming them. A defect found elsewhere",
+      "in the same file is still reported as a finding.",
+      ""
+     ],
+     "reason": "custom-block-wording"
     }
    ]
   },
@@ -6061,6 +6480,38 @@
       ""
      ],
      "reason": "custom-addition"
+    }
+   ]
+  },
+  ".claude/skills/qa-plan/SKILL.md": {
+   "hunks": [
+    {
+     "id": "b1939e353ead7ebd",
+     "base": [
+      286,
+      287
+     ],
+     "old": [
+      "- [ ] Code reviewed (via `/code-review` or documented peer review)"
+     ],
+     "new": [
+      "- [ ] Code reviewed (via `/game-code-review` or documented peer review)"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "9443c0fd118fe09f",
+     "base": [
+      306,
+      307
+     ],
+     "old": [
+      "  - \"Also back-fill test case specs into each story file's ## QA Test Cases section (Recommended — enables /dev-story and /code-review traceability)\""
+     ],
+     "new": [
+      "  - \"Also back-fill test case specs into each story file's ## QA Test Cases section (Recommended — enables /dev-story and /game-code-review traceability)\""
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -7178,6 +7629,20 @@
      ]
     },
     {
+     "id": "4f1c2e4575849291",
+     "base": [
+      60,
+      61
+     ],
+     "old": [
+      "- `## Completion Notes` always contains: completion date, criteria pass count, deviation summary, test evidence path (or \"None required\"), code review status, and a Reviewed by line: `lead-programmer`, `/code-review (you said you ran it; not verified here)`, or `self, no independent review` when nobody else reviewed the work"
+     ],
+     "new": [
+      "- `## Completion Notes` always contains: completion date, criteria pass count, deviation summary, test evidence path (or \"None required\"), code review status, and a Reviewed by line: `lead-programmer`, `/game-code-review (you said you ran it; not verified here)`, or `self, no independent review` when nobody else reviewed the work"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
      "id": "d94fce099040597e",
      "base": [
       64,
@@ -7250,6 +7715,34 @@
       "  the verdict at best NOT ASSESSED (Phase 7) and names what would settle it."
      ],
      "reason": "custom-addition"
+    },
+    {
+     "id": "8a4d1a6480c52e92",
+     "base": [
+      253,
+      254
+     ],
+     "old": [
+      "  you run `/code-review` on the implemented files?\" Options: Yes — it passed or was"
+     ],
+     "new": [
+      "  you run `/game-code-review` on the implemented files?\" Options: Yes — it passed or was"
+     ],
+     "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "f70b08f90619f439",
+     "base": [
+      261,
+      262
+     ],
+     "old": [
+      "`/code-review (you said you ran it; not verified here)` for the lean Yes; `self, no"
+     ],
+     "new": [
+      "`/game-code-review (you said you ran it; not verified here)` for the lean Yes; `self, no"
+     ],
+     "reason": "game-code-review-rename-am42"
     },
     {
      "id": "c41351ffd6215261",
@@ -7423,6 +7916,20 @@
       "- **engine specialist** (primary) — Validate architecture and implementation patterns are idiomatic for the engine (the primary specialist is `<engine>-specialist` from `engine.name` — Godot→`godot-specialist`, Unity→`unity-specialist`, Unreal→`unreal-specialist`, Web→`lead-programmer`, Custom→`chief-engine-architect`, who routes to the engine lead for the systems touched; fall back to the Primary line of `## Engine Specialists` in `technical-preferences.md`)"
      ],
      "reason": "engine-list-gains-custom"
+    },
+    {
+     "id": "1bb617a04a8127ee",
+     "base": [
+      263,
+      264
+     ],
+     "old": [
+      "- Run `/code-review` on the implemented combat code before closing stories."
+     ],
+     "new": [
+      "- Run `/game-code-review` on the implemented combat code before closing stories."
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -7471,6 +7978,24 @@
       "!`bash \"${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh\" resolve_config --keys review_mode,automation,team.size,workflow,engine`"
      ],
      "reason": "team-polish-engine-key"
+    }
+   ]
+  },
+  ".claude/skills/team-ui/SKILL.md": {
+   "hunks": [
+    {
+     "id": "c69f919cc727b616",
+     "base": [
+      302,
+      303
+     ],
+     "old": [
+      "- Run `/code-review` on the UI implementation before closing stories."
+     ],
+     "new": [
+      "- Run `/game-code-review` on the UI implementation before closing stories."
+     ],
+     "reason": "game-code-review-rename-am42"
     }
    ]
   },
@@ -7982,8 +8507,8 @@
     "engine-mode-reference"
    ]
   },
-  ".claude/skills/code-review/references/game-code.md": {
-   "id": "99d9cce5b4320559",
+  ".claude/skills/game-code-review/references/game-code.md": {
+   "id": "0a7bbba6101f61db",
    "base": [
     0,
     0

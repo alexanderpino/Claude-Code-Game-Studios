@@ -143,6 +143,24 @@ class SharedFilesMatchApprovedHunks(unittest.TestCase):
             with self.subTest(file=problem.path):
                 self.fail(f"{problem.message}\n({WHERE})")
 
+    def test_a_recorded_skill_rename_keeps_its_files_covered(self):
+        # Fix plan AM42: a renamed base skill folder is covered under its new
+        # name and nothing is read under the old one. An unrecorded rename still
+        # fails twice (test_a_renamed_base_file_fails_twice).
+        self.assertTrue(sh.RENAMED_SKILL_DIRS, "no recorded rename: re-check this test")
+        for old, new in sh.RENAMED_SKILL_DIRS.items():
+            path = f"{sh.SKILLS_DIR}{old}/SKILL.md"
+            with self.subTest(rename=old):
+                self.assertEqual(sh.current_path(path), f"{sh.SKILLS_DIR}{new}/SKILL.md")
+                self.assertEqual(sh.base_path(sh.current_path(path)), path)
+        if not sh.base_present(BASE_REPO):
+            self.skipTest(f"base release {sh.BASE_RELEASE} is not in this clone ({WHERE})")
+        tree = sh.load_state(ROOT, BASE_REPO)
+        for old, new in sh.RENAMED_SKILL_DIRS.items():
+            with self.subTest(rename=old):
+                self.assertTrue(any(p.startswith(f"{sh.SKILLS_DIR}{new}/") for p in tree.base))
+                self.assertFalse(any(p.startswith(f"{sh.SKILLS_DIR}{old}/") for p in tree.base))
+
 
 class GuardControls(unittest.TestCase):
     """Each control from the F12 decision, watched failing on the in-memory tree."""

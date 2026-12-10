@@ -526,7 +526,7 @@ Type `/` in Claude Code to access all 81 skills (plus three old names that point
 `/create-epics` `/create-stories` `/dev-story` `/sprint-plan` `/sprint-status` `/story-readiness` `/story-done` `/estimate`
 
 **Reviews & Analysis**
-`/design-review` `/code-review` `/balance-check` `/content-audit` `/scope-check` `/perf-profile` `/benchmark-report` `/memory-audit` `/perf-regression-triage` `/api-review` `/tech-debt` `/gate-check` `/consistency-check` `/security-audit`
+`/design-review` `/game-code-review` `/balance-check` `/content-audit` `/scope-check` `/perf-profile` `/benchmark-report` `/memory-audit` `/perf-regression-triage` `/api-review` `/tech-debt` `/gate-check` `/consistency-check` `/security-audit`
 
 **QA & Testing**
 `/qa-plan` `/smoke-check` `/soak-test` `/regression-suite` `/test-setup` `/test-helpers` `/test-evidence-review` `/test-flakiness` `/skill-test` `/skill-improve`

@@ -1,14 +1,14 @@
 ---
-name: code-review
+name: game-code-review
 description: "Review a change since a fixed point, or named files, against the project's own standards, its ADRs, the spec it implements and game hot-path cost."
 argument-hint: "[fixed-point] [path ...] [spec-path]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash "*/.claude/skills/code-review/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/adr-status.sh *), Bash(git diff *), Bash(git rev-parse *), Bash(git merge-base *)
+allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash "*/.claude/skills/game-code-review/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/adr-status.sh *), Bash(git diff *), Bash(git rev-parse *), Bash(git merge-base *)
 ---
 
 !`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys automation`
 
-# Code Review
+# Game Code Review
 
 
 
@@ -169,7 +169,7 @@ Search for ADR references in, in priority order:
 
 Look for patterns like `ADR-NNNN` or `docs/architecture/adr-` (either case).
 
-If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/code-review [fixed-point | files] [spec-path]`."
+If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/game-code-review [fixed-point | files] [spec-path]`."
 
 For each referenced ADR (`bash .claude/scripts/adr-status.sh ADR-NNNN` prints its file), load **only the sections this check needs — never an unbounded full read.** A substantial ADR exceeds the 25k-token read cap, and a capped read's only recovery is paging the remainder — the most expensive way to read a file. Use the same pattern as `/dev-story` and `/create-stories`:
 
@@ -325,7 +325,7 @@ step, is the state the manual checker needs to reach actually reachable, and how
 ## Phase 8: Output Review
 
 ```
-## Code Review: [System Name or range]
+## Game Code Review: [System Name or range]
 
 Scope: [diff <fixed-point> (<commit>)...HEAD, N files | files: <paths>]
 [Uncommitted changes not reviewed: N files — diff mode, when any]
@@ -401,18 +401,18 @@ This skill is read-only — no files are written.
 
 Offer `/story-done` only when the spec is a story: it closes stories, and
 nothing else. Ask:
-- Prompt: "Code review complete — verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED]. How would you like to proceed?" (the Phase 8 verdict, word for word)
+- Prompt: "Game code review complete — verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED]. How would you like to proceed?" (the Phase 8 verdict, word for word)
 - Options (adjust based on verdict and spec):
   - If APPROVED, with a story: `[A] Run /story-done to mark the story complete` · `[B] Stop here`.
     Without a story there is nothing to choose: print the verdict and stop, without asking.
   - If APPROVED WITH SUGGESTIONS:
     - with a story: `[A] Apply the suggestions, then run /story-done` · `[B] Run /story-done now — suggestions noted for later` · `[C] Stop here`
-    - without: `[A] Apply the suggestions, then re-run /code-review` · `[B] Stop here — suggestions noted for later`
+    - without: `[A] Apply the suggestions, then re-run /game-code-review` · `[B] Stop here — suggestions noted for later`
   - If CHANGES REQUIRED:
-    - with a story: `[A] Fix the issues and re-run /code-review` · `[B] Run /story-done anyway with noted exceptions` · `[C] Stop here`
-    - without: `[A] Fix the issues and re-run /code-review` · `[B] Stop here`
+    - with a story: `[A] Fix the issues and re-run /game-code-review` · `[B] Run /story-done anyway with noted exceptions` · `[C] Stop here`
+    - without: `[A] Fix the issues and re-run /game-code-review` · `[B] Stop here`
   - If NOT ASSESSED:
-    - `[A] Fix what stopped the review (point me at the code or a fixed point, run /setup-engine, or fix the unreadable ADR or spec reference), then re-run /code-review`
+    - `[A] Fix what stopped the review (point me at the code or a fixed point, run /setup-engine, or fix the unreadable ADR or spec reference), then re-run /game-code-review`
     - `[B] Stop here`
 
 If an ARCHITECTURAL VIOLATION is found:

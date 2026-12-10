@@ -445,8 +445,8 @@ skills:
     priority: low
     category: authoring
 
-  - name: code-review
-    spec: studio-tests/skills/analysis/code-review.md
+  - name: game-code-review
+    spec: studio-tests/skills/analysis/game-code-review.md
     last_static: ""
     last_static_result: ""
     last_spec: ""

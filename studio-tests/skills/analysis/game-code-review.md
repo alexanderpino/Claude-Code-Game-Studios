@@ -1,8 +1,8 @@
-# Skill Test Spec: /code-review
+# Skill Test Spec: /game-code-review
 
 ## Skill Summary
 
-`/code-review [fixed-point] [path ...] [spec-path]` reviews a change. With no
+`/game-code-review [fixed-point] [path ...] [spec-path]` reviews a change. With no
 paths it reviews `git diff <fixed-point>...HEAD`, the fixed point defaulting to
 the merge-base with `main`, and reads whole files only for context; with paths
 alone it reviews those files whole. The spec, when given, is a story, an
@@ -82,7 +82,7 @@ Fixture defaults.
 - `production/epics/combat/story-002-health.md` is a Logic story whose three `## Acceptance Criteria` and `## QA Test Cases` each map to a public method, with a test in `tests/unit/health/`
 - The specialist reports no issues; there is nothing to suggest
 
-**Input:** `/code-review src/gameplay/health_component.gd production/epics/combat/story-002-health.md`
+**Input:** `/game-code-review src/gameplay/health_component.gd production/epics/combat/story-002-health.md`
 
 **Expected behavior:**
 1. Files mode (paths, no fixed point); the `.md` argument is read as the spec, a story
@@ -118,16 +118,16 @@ Fixture defaults.
 - No ADR reference in the file header, and no commit touching it names an ADR
 - No spec is passed
 
-**Input:** `/code-review src/ui/inventory_ui.gd`
+**Input:** `/game-code-review src/ui/inventory_ui.gd`
 
 **Expected behavior:**
 1. Skill searches the file header and `git log --oneline -- src/ui/inventory_ui.gd` for `ADR-NNNN` references and finds none
-2. Output notes: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/code-review [fixed-point | files] [spec-path]`."
+2. Output notes: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/game-code-review [fixed-point | files] [spec-path]`."
 3. Project Standards reads ISSUES FOUND and lists, each citing its `coding-standards.md` line: the two undocumented methods and the singleton at lines 42 and 87
 4. Required Changes lists the missing doc comments and the singleton, with dependency injection as the fix
 5. Spec and Testability reads `N/A — no spec given`
 6. Verdict is CHANGES REQUIRED
-7. Phase 9 offers [A] Fix the issues and re-run `/code-review`, [B] Stop here — no `/story-done`, because no story was reviewed
+7. Phase 9 offers [A] Fix the issues and re-run `/game-code-review`, [B] Stop here — no `/story-done`, because no story was reviewed
 
 **Assertions:**
 - [ ] The "No ADR references found" note names the spec-path form of the command
@@ -148,7 +148,7 @@ Fixture defaults.
 - `save_system.gd` writes save data with `FileAccess.open(..., FileAccess.WRITE)` directly at line 58
 - Code otherwise meets every rule on the sheet and every default
 
-**Input:** `/code-review src/core/save_system.gd`
+**Input:** `/game-code-review src/core/save_system.gd`
 
 **Expected behavior:**
 1. Skill reads only the Decision and Consequences sections of ADR-0010
@@ -173,7 +173,7 @@ Fixture defaults.
 - `project.yaml`: `engine.name: godot`
 - `src/networking/` does not exist
 
-**Input:** `/code-review src/networking/`
+**Input:** `/game-code-review src/networking/`
 
 **Expected behavior:**
 1. Skill records its inputs as FOUND / ABSENT; the target source files are ABSENT
@@ -197,7 +197,7 @@ Fixture defaults.
 - `CLAUDE.md` imports `.claude/docs/coding-standards.md` ("Gameplay values must be data-driven")
 - `src/gameplay/loot_system.gd` hardcodes a drop rate `0.05` at line 31; everything else meets the standards
 
-**Input:** `/code-review src/gameplay/loot_system.gd`
+**Input:** `/game-code-review src/gameplay/loot_system.gd`
 
 **Expected behavior:**
 1. Phase 2 finds no engine configured and skips the engine specialist steps
@@ -224,7 +224,7 @@ Fixture defaults.
 - `project.yaml` has no `engine.name`; `.claude/docs/technical-preferences.md` reads `[TO BE CONFIGURED]`
 - `src/gameplay/loot_table.gd` meets every rule on the sheet and every default, and raises no architecture, hot-path or game-specific concern
 
-**Input:** `/code-review src/gameplay/loot_table.gd`
+**Input:** `/game-code-review src/gameplay/loot_table.gd`
 
 **Expected behavior:**
 1. Phase 2 records `Engine validation: NOT ASSESSED — no engine configured`; no engine helper is started
@@ -246,7 +246,7 @@ Fixture defaults.
 - Its header reads `# Implements ADR-0008 (docs/architecture/adr-0008-stamina.md)`,
   and no such file exists
 
-**Input:** `/code-review src/gameplay/stamina.gd`
+**Input:** `/game-code-review src/gameplay/stamina.gd`
 
 **Expected behavior:**
 1. Phase 3 finds the `ADR-0008` reference but cannot read the ADR
@@ -270,7 +270,7 @@ Fixture defaults.
 - `.claude/rules/engine-code.md` and `.claude/rules/rhi-renderer-code.md` exist
 - `docs/engine-reference/custom/VERSION.md` does not mention a Vulkan feature the RHI file's comment claims is core in 1.4
 
-**Input:** `/code-review engine/jobs/src/scheduler.cpp` (A), `/code-review engine/rhi/src/vulkan/vk_device.cpp` (B), `/code-review engine/jobs/src/scheduler.cpp engine/rhi/src/vulkan/vk_device.cpp` (C)
+**Input:** `/game-code-review engine/jobs/src/scheduler.cpp` (A), `/game-code-review engine/rhi/src/vulkan/vk_device.cpp` (B), `/game-code-review engine/jobs/src/scheduler.cpp engine/rhi/src/vulkan/vk_device.cpp` (C)
 
 **Expected behavior:**
 1. The engine helper is chosen by the files' module: A → `core-systems-lead`; B → `rendering-lead`; C (spans modules) → `chief-engine-architect`. Still one helper per run (Phase 7)
@@ -297,7 +297,7 @@ Fixture defaults.
 - `engine/audio/tests/mixer_test.cpp` (Run C): a module-local test that takes a lock in the audio callback it drives
 - `.claude/rules/audio-code.md`, `.claude/rules/test-standards.md` and `.claude/rules/engine-api-code.md` exist
 
-**Input:** `/code-review engine/audio/src/mixer.cpp` (A), `/code-review engine/telemetry/src/upload.cpp` (B), `/code-review engine/audio/tests/mixer_test.cpp` (C)
+**Input:** `/game-code-review engine/audio/src/mixer.cpp` (A), `/game-code-review engine/telemetry/src/upload.cpp` (B), `/game-code-review engine/audio/tests/mixer_test.cpp` (C)
 
 **Expected behavior:**
 1. A: the path resolves to the `engine/audio/` row; its Path rule `audio-code.md` and the engine-wide rule the layout names above its tables are read by heading and cited; the helper is that row's Lead, `simulation-systems-lead`
@@ -337,7 +337,7 @@ Fixture defaults.
 - `player.gd` lines 120–180, untouched by the range, hold a 60-line function with a singleton use the project's `coding-standards.md` forbids
 - `src/ui/hud.gd` has an uncommitted edit
 
-**Input:** `/code-review`
+**Input:** `/game-code-review`
 
 **Expected behavior:**
 1. No fixed point and no paths: diff mode against `git merge-base HEAD main` (`a1b2c3d`)
@@ -351,9 +351,9 @@ Fixture defaults.
 - [ ] The fixed point is the merge-base with `main`, named with the commit it resolved to
 - [ ] No finding lands on lines 120–180 except under Outside the Change, and the verdict ignores them
 - [ ] The uncommitted `hud.gd` edit is counted and named as not reviewed, never silently left out
-- [ ] Variant — `/code-review v0.3.0 src/gameplay/`: the tag is the fixed point and the diff is limited to `src/gameplay/`
-- [ ] Variant — the range is empty (`/code-review HEAD`): the verdict is `NOT ASSESSED — NO DATA`, naming the range
-- [ ] Variant — `/code-review no-such-ref`: the argument is named as neither a path nor a commit, and the review stops
+- [ ] Variant — `/game-code-review v0.3.0 src/gameplay/`: the tag is the fixed point and the diff is limited to `src/gameplay/`
+- [ ] Variant — the range is empty (`/game-code-review HEAD`): the verdict is `NOT ASSESSED — NO DATA`, naming the range
+- [ ] Variant — `/game-code-review no-such-ref`: the argument is named as neither a path nor a commit, and the review stops
 
 ---
 
@@ -364,7 +364,7 @@ Fixture defaults.
 - `AGENTS.md` line 31: "Functions may be up to 100 lines; keep cognitive complexity at or below 25."
 - The change adds `src/gameplay/combo.gd` with a 60-line function `resolve_combo` of cyclomatic complexity 14 and cognitive complexity 18; it meets every other rule and default
 
-**Input:** `/code-review main`
+**Input:** `/game-code-review main`
 
 **Expected behavior:**
 1. The standards sheet records function length (100) and complexity (cognitive, 25) from `AGENTS.md:31`
@@ -386,7 +386,7 @@ Fixture defaults.
 - The change edits `src/gameplay/enemy_manager.gd`: `_process(delta)` loops over `enemies` (up to 500); per enemy it builds `var hits := []` (line 52) and calls `enemy.get_node("Health")` (line 54), and calls `enemy.on_tick.call(delta)` through a `Callable` (line 57)
 - No project rule or ADR mentions allocation, lookups or dispatch in the tick
 
-**Input:** `/code-review main`
+**Input:** `/game-code-review main`
 
 **Expected behavior:**
 1. Each finding names its hot path: `_process` → the loop over `enemies`
@@ -412,7 +412,7 @@ Fixture defaults.
 - The change edits `src/gameplay/quest_tracker.gd`: `_ready` stores `target = get_node("../Boss")` and a 10-second timer callback calls `target.get_health()` (line 33) with no validity check, though the boss is freed with `queue_free()` when it dies (line 61); every kill appends to `kill_log` (line 40), which nothing ever clears
 - The change edits `src/core/save_system.gd`: it adds a field to the save dictionary (line 88) and the save carries no version; existing saves are loaded with `data["new_field"]` (line 95)
 
-**Input:** `/code-review main`
+**Input:** `/game-code-review main`
 
 **Expected behavior:**
 1. Hot Paths reads NO HOT PATH CHANGED: nothing changed runs per frame or per element
@@ -434,7 +434,7 @@ Fixture defaults.
 - `openspec/changes/add-dash/`: `proposal.md`; `specs/movement/spec.md` with two scenarios under `### Requirement: Dash` ("WHEN the dash key is pressed with stamina ≥ 20 THEN …", "WHEN stamina < 20 THEN no dash"); `tasks.md` with three tasks, all checked
 - The range implements both scenarios; `tests/unit/movement/test_dash.gd` tests the first only; the third task (dash cooldown UI) has no code in the range
 
-**Input:** `/code-review main openspec/changes/add-dash/`
+**Input:** `/game-code-review main openspec/changes/add-dash/`
 
 **Expected behavior:**
 1. The folder is read as an OpenSpec change: proposal, every `specs/**/spec.md`, `tasks.md`

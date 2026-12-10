@@ -404,7 +404,7 @@ These skills run the same way at `full`, `lean` and `solo`. None of them takes a
 | **review-all-gdds** | Phase 2 consistency pass and Phase 3 design-theory pass, in parallel |
 | **architecture-review** | The primary engine specialist's look runs in-skill after the engine audit, from its lens (recorded as NOT ASSESSED when no engine is configured) |
 | **dev-story** | Core programmer routing, plus the engine specialist's check of every code story |
-| **code-review** | One fresh-context engine helper (the primary specialist, with the code, shader and UI lenses) when an engine is configured; the testability check runs in-skill |
+| **game-code-review** | One fresh-context engine helper (the primary specialist, with the code, shader and UI lenses) when an engine is configured; the testability check runs in-skill |
 | **security-audit** | `security-engineer` is spawned to run the audit |
 
 ---
@@ -908,7 +908,7 @@ check-in. In `guided` the pipeline advances automatically unless BLOCKED. In
 before writing code. In `guided` only genuinely ambiguous decisions stop. In
 `autonomous` the conventional approach is picked and logged.
 
-`dev-story`, `code-review`
+`dev-story`, `game-code-review`
 
 **Setup and utility skills — lowest impact.** Pause for initial configuration
 or routing questions. In `guided` defaults are applied automatically. In
@@ -1832,7 +1832,7 @@ implementation, review, and architecture validation
 **Values:** `Godot` | `Unity` | `Unreal` | `Web` | `Custom` (with the capital: the check is case-sensitive, so `web` or `custom` reads as unset; `Custom` is a project that builds its own engine, `/setup-engine custom`)
 **Default:** `[UNSET]` — must be configured via `/setup-engine`  
 **Set by:** `/setup-engine`; `/prototype`'s grow step (One-shot 5) writes `Web` and `engine.version` when it is unset, and never changes a set one  
-**Read by:** `dev-story`, `code-review`, `architecture-decision`, `create-architecture`, `team-combat`, `team-ui`, `team-audio`
+**Read by:** `dev-story`, `game-code-review`, `architecture-decision`, `create-architecture`, `team-combat`, `team-ui`, `team-audio`
 
 > **Currently stored in `technical-preferences.md`**, not `project.yaml`. After
 > YAML expansion, `engine.name` and the specialist routing table move to
@@ -1863,7 +1863,7 @@ implementation, review, and architecture validation
 | Skill | How engine.name is used |
 |-------|------------------------|
 | **dev-story** | Routes code stories to a programmer agent, then hands the changed files to the language specialist (the generic engine specialist when none is set) for an engine-API check. |
-| **code-review** | Briefs its one engine helper with the configured code, shader and UI specialists' lens blocks for the file types under review. |
+| **game-code-review** | Briefs its one engine helper with the configured code, shader and UI specialists' lens blocks for the file types under review. |
 | **architecture-decision** | Loads `docs/engine-reference/[engine]/VERSION.md` before authoring. Spawns engine specialist to validate ADR for API correctness and post-cutoff compatibility. |
 | **create-architecture** | Includes engine-specific constraints and patterns in architecture doc based on engine choice. |
 | **team-combat / team-ui / team-audio** | Spawn the engine specialist their pipeline names: team-combat the primary engine specialist (from `team.size: small`), team-ui the engine UI specialist (`specialists.ui`, at `studio`), team-audio the primary engine specialist (at `studio`). The other six `team-*` skills spawn none. |
@@ -1999,7 +1999,7 @@ Users override per-project as needed via `/project-settings commands.<field>=<va
 **Read by:** `/adopt`, `/architecture-review`, `/asset-spec`,
 `/create-architecture`, `/create-control-manifest`, `/dev-story`,
 `/vertical-slice` — each reads `naming.*` from `project.yaml` and feeds the
-conventions into a brief, manifest or spec. `/code-review` reads the `naming`
+conventions into a brief, manifest or spec. `/game-code-review` reads the `naming`
 block into its standards sheet and checks the reviewed code against it. **NOT by
 `validate-commit.sh`**.
   *(Reader list derived by grep, so treat it as the verified floor rather than
@@ -2007,7 +2007,7 @@ block into its standards sheet and checks the reviewed code against it. **NOT by
 
 > **These conventions are guidance, not a gate.** They reach your project by
 > being passed into briefs, manifests and specs for whoever writes the code.
-> Only `/code-review` checks the result, and only for the code it reviews, when
+> Only `/game-code-review` checks the result, and only for the code it reviews, when
 > it is run; `validate-commit.sh` does not warn on violations — it contains no
 > naming logic. If you need enforcement on every commit, it has to be added.
 >

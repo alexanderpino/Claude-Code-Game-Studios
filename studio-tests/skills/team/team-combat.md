@@ -14,7 +14,7 @@ AI work is flagged) and announces that collapse before Phase 1. Uses
 gate before implementation. Every agent writes to a destination named in the skill's
 path table; the orchestrator's only write is the GDD, `design/gdd/[feature].md`,
 from the game-designer's draft after a "May I write" approval. Produces a summary report with
-verdict COMPLETE / NEEDS WORK / BLOCKED and handoffs to `/code-review`,
+verdict COMPLETE / NEEDS WORK / BLOCKED and handoffs to `/game-code-review`,
 `/balance-check`, and `/team-polish`.
 
 ---
@@ -27,7 +27,7 @@ verdict COMPLETE / NEEDS WORK / BLOCKED and handoffs to `/code-review`,
 - [ ] Contains "File Write Protocol" — sub-agent drafts and QA artifacts stay inside the bounded exception, and implementation files (code root, `assets/`) are outside it, asked for once as a set; the one orchestrator write is `design/gdd/[feature].md`, after its own "May I write" ask, because `design/` is outside the exception
 - [ ] Names a concrete destination per phase: `production/combat/[feature]-gdd-draft.md` (the game-designer's draft of `design/gdd/[feature].md`), `docs/architecture/[feature]-sketch.md`, `docs/architecture/[feature]-engine-notes.md`, `production/qa/test-cases/[feature]-cases.md`, `production/qa/bugs/BUG-[NNNN].md`
 - [ ] Defines a phase gate as a decision point the pipeline itself lists, whatever the `automation` mode, and claims no director spawn at phase gates
-- [ ] Has a next-step handoff at the end (references `/code-review`, `/balance-check`, `/team-polish`)
+- [ ] Has a next-step handoff at the end (references `/game-code-review`, `/balance-check`, `/team-polish`)
 - [ ] Error Recovery Protocol section is present: verify a named artifact is on disk before treating a phase as done, surface BLOCKED immediately, always produce a partial report, full procedure (surface → assess → options → partial report) in `.claude/docs/error-recovery-protocol.md`
 - [ ] Uses `AskUserQuestion` at phase transitions for user approval before proceeding (`collaborative` mode)
 - [ ] Phase 0 resolves `team.size`, and the skill requires a one-line active-set announcement before Phase 1
@@ -69,7 +69,7 @@ Fixture defaults.
 6. Phase 4 — integration wires together all Phase 3 outputs; tuning knobs verified as data-driven; `AskUserQuestion` confirms integration before Phase 5
 7. Phase 5 — qa-tester spawned; writes test cases from acceptance criteria to `production/qa/test-cases/parry-riposte-cases.md`; verifies edge cases; performance impact checked against budget
 8. Phase 6 — summary report produced: design status, implementation status per team member, test results, open issues; verdict: COMPLETE
-9. Next steps listed: `/code-review`, `/balance-check`, `/team-polish`
+9. Next steps listed: `/game-code-review`, `/balance-check`, `/team-polish`
 
 **Assertions:**
 - [ ] Active-set line naming `team.size: small` appears before the first agent is spawned
@@ -81,7 +81,7 @@ Fixture defaults.
 - [ ] No implementation file (code root, `assets/`) is written before one ask covering the whole Phase 3 set
 - [ ] Nothing is written under `design/` before the Phase 1 "May I write" approval, and the orchestrator's only Write is `design/gdd/parry-riposte.md`
 - [ ] Verdict COMPLETE present in final report
-- [ ] Next steps include `/code-review`, `/balance-check`, `/team-polish`
+- [ ] Next steps include `/game-code-review`, `/balance-check`, `/team-polish`
 - [ ] Design doc covers all 8 required GDD sections
 
 ---
@@ -207,7 +207,7 @@ Fixture defaults.
 - [ ] Phase 3 agents launched in parallel per skill spec
 - [ ] Partial report always produced even when agents are BLOCKED
 - [ ] Verdict is one of COMPLETE / NEEDS WORK / BLOCKED
-- [ ] Next steps present at end of output: `/code-review`, `/balance-check`, `/team-polish`
+- [ ] Next steps present at end of output: `/game-code-review`, `/balance-check`, `/team-polish`
 - [ ] At `team.size: studio`, the primary engine specialist's prompt allows its sub-specialists, Phase 5's qa-tester is told to find how the feature breaks rather than confirm it works, and the report says the adversarial pass ran; below `studio` neither addition appears
 
 ---

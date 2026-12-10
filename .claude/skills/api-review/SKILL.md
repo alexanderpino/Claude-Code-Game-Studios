@@ -38,7 +38,7 @@ ADR's status, and runs only read-only `git` commands.
 
   > `/api-review did not run: it needs engine.name: Custom, and this project's engine is <value | unset>.`
   > `It reviews the public surface of an engine this project builds itself (engine/<module>/include/, the engine's crates). <engine> ships its own API, which this project does not version.`
-  > `For a native plugin or engine module on <engine> (a GDExtension, a Unity native plugin, an Unreal module), run /code-review on the change; to change the engine, run /setup-engine.`
+  > `For a native plugin or engine module on <engine> (a GDExtension, a Unity native plugin, an Unreal module), run /game-code-review on the change; to change the engine, run /setup-engine.`
 
   Then stop. Verdict: **NOT ASSESSED — engine.name is not Custom**.
 

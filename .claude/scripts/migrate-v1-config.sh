@@ -475,7 +475,7 @@ manual "Decide \`modes.rigor\`: leave unset for the lighter v1.1 default, or pin
 #
 # It matters because `get_yaml_key` returns the four-character STRING "null" for
 # such a key. That is not empty, so a caller testing `[ -z ... ]` reads it as
-# CONFIGURED, and nothing in the framework tests for the string -- /code-review
+# CONFIGURED, and nothing in the framework tests for the string -- /game-code-review
 # reads `specialists.shader` to choose which agent to spawn.
 #
 # The value written is deliberately NOT changed here. `null` is the record that
