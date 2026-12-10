@@ -306,6 +306,135 @@ class Sync(unittest.TestCase):
         self.assertEqual(run_script(self.tree.root, "check").returncode, 0)
 
 
+PROJECT = "project.yaml"
+
+PROJECT_YAML = """schema_version: 1
+framework:
+  version: 1.3.0
+agent_models:   # fix plan AM45
+  overrides:
+    alpha: high-tier
+  max_turns:
+    with-bash: 400
+    without-bash: 120
+engine:
+  name: Custom
+"""
+
+PROJECT_REJECTED = {
+    "unknown agent in overrides": PROJECT_YAML.replace("    alpha: high-tier", "    gamma: high-tier"),
+    "unknown tier in overrides": PROJECT_YAML.replace("    alpha: high-tier", "    alpha: mid-tier"),
+    "unknown agent in max_turns": PROJECT_YAML.replace("    without-bash: 120", "    without-bash: 120\n    gamma: 5"),
+    "max_turns not a positive integer": PROJECT_YAML.replace("with-bash: 400", "with-bash: lots"),
+    "max_turns zero": PROJECT_YAML.replace("with-bash: 400", "with-bash: 0"),
+    "unknown key under agent_models": PROJECT_YAML.replace("  max_turns:", "  turns:"),
+    "duplicate key": PROJECT_YAML.replace("    with-bash: 400", "    with-bash: 400\n    with-bash: 300"),
+    "tab": PROJECT_YAML.replace("    alpha: high-tier", "\talpha: high-tier"),
+    "flow form": PROJECT_YAML.replace("  overrides:\n    alpha: high-tier", "  overrides: {alpha: high-tier}"),
+}
+
+
+def max_turns(text):
+    head = text.replace("\r", "").split("---", 2)[1]
+    found = re.search(r"^maxTurns:\s*(\S+)", head, re.M)
+    return found[1] if found else None
+
+
+class ProjectOverrides(unittest.TestCase):
+    """project.yaml's agent_models block (fix plan AM45): the project's own overrides, which a copy of the
+    toolkit never overwrites, win over the table, and set maxTurns."""
+
+    def setUp(self):
+        self.tree = FixtureTree(VALID_TABLE + "  alpha: low-tier\n", crlf=("beta",))
+        beta = self.tree.root / AGENTS_DIR / "beta.md"
+        beta.write_bytes(beta.read_bytes().replace(b"tools: Read", b"tools: Read, Bash"))
+
+    def tearDown(self):
+        self.tree.close()
+
+    def write_project(self, text):
+        (self.tree.root / PROJECT).write_bytes(text.encode("utf-8"))
+
+    def sync(self):
+        result = run_script(self.tree.root, "sync")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_without_the_block_max_turns_is_left_alone(self):
+        self.write_project("schema_version: 1\nengine:\n  name: Custom\n")
+        self.sync()
+        self.assertEqual(max_turns(self.tree.agent("alpha")), "10")
+        self.assertEqual(max_turns(self.tree.agent("beta")), "10")
+        self.assertEqual(frontmatter_fields(self.tree.agent("alpha")), ("sonnet", "medium"))
+
+    def test_project_override_wins_over_the_table(self):
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        self.assertEqual(frontmatter_fields(self.tree.agent("alpha")), ("opus", "high"))
+        self.assertEqual(frontmatter_fields(self.tree.agent("beta")), ("opus", "high"))
+
+    def test_max_turns_follows_whether_the_role_has_bash(self):
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        self.assertEqual(max_turns(self.tree.agent("alpha")), "120")
+        self.assertEqual(max_turns(self.tree.agent("beta")), "400")
+        self.assertEqual(run_script(self.tree.root, "check").returncode, 0)
+
+    def test_a_role_that_disallows_bash_has_no_bash(self):
+        beta = self.tree.root / AGENTS_DIR / "beta.md"
+        beta.write_bytes(beta.read_bytes().replace(b"tools: Read, Bash", b"disallowedTools: Bash"))
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        self.assertEqual(max_turns(self.tree.agent("beta")), "120")
+
+    def test_a_role_without_a_tools_line_has_bash(self):
+        beta = self.tree.root / AGENTS_DIR / "beta.md"
+        beta.write_bytes(beta.read_bytes().replace(b"tools: Read, Bash\r\n", b""))
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        self.assertEqual(max_turns(self.tree.agent("beta")), "400")
+
+    def test_a_named_role_wins_over_its_class(self):
+        self.write_project(PROJECT_YAML.replace("    without-bash: 120", "    without-bash: 120\n    alpha: 77"))
+        self.sync()
+        self.assertEqual(max_turns(self.tree.agent("alpha")), "77")
+        self.assertEqual(max_turns(self.tree.agent("beta")), "400")
+
+    def test_the_max_turns_line_keeps_its_place_and_line_ending(self):
+        beta = self.tree.root / AGENTS_DIR / "beta.md"
+        text = beta.read_bytes().replace(b"maxTurns: 10\r\n", b"")
+        beta.write_bytes(text.replace(b"---\r\n", b"---\r\nmaxTurns: 10\r\n", 1))
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        self.assertEqual(self.tree.agent("beta").split("\n")[1], "maxTurns: 400\r")
+        text = self.tree.agent("beta")
+        self.assertEqual(text.count("\r\n"), text.count("\n"))
+
+    def test_a_missing_max_turns_line_is_added_to_the_frontmatter(self):
+        alpha = self.tree.root / AGENTS_DIR / "alpha.md"
+        alpha.write_bytes(alpha.read_bytes().replace(b"maxTurns: 10\n", b""))
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        self.assertEqual(max_turns(self.tree.agent("alpha")), "120")
+        self.assertIn("model: body line", self.tree.agent("alpha"))
+
+    def test_check_names_a_max_turns_difference(self):
+        self.write_project(PROJECT_YAML)
+        self.sync()
+        alpha = self.tree.root / AGENTS_DIR / "alpha.md"
+        alpha.write_bytes(alpha.read_bytes().replace(b"maxTurns: 120", b"maxTurns: 20"))
+        result = run_script(self.tree.root, "check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("alpha\tmaxTurns\t120\t20", result.stdout)
+
+    def test_each_rejected_form_fails(self):
+        for name, text in PROJECT_REJECTED.items():
+            with self.subTest(name):
+                self.write_project(text)
+                result = run_script(self.tree.root, "check")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("project\terror", result.stdout)
+
+
 class ScriptArguments(unittest.TestCase):
     def test_root_without_a_value_is_a_usage_error(self):
         # `timeout` runs inside bash so that a hang ends as exit 124 and fails

@@ -344,7 +344,9 @@ Start a new Claude Code session in the project's root folder.
   you to merge, and keeps yours. After merging `agent-models.yaml`, run
   `bash .claude/scripts/agent-models.sh sync`: the run overwrote the agent
   files with the new release's, so your `overrides:` are back in them only
-  after the sync. If you edited another framework file, such as an agent's
+  after the sync. Overrides and `maxTurns:` caps kept in `project.yaml` under
+  `agent_models:` (fix plan AM45) need no merge: the run never touches that
+  file, and the sync writes them back. If you edited another framework file, such as an agent's
   text, the run overwrites it: review the diff and restore what you keep, as
   UPGRADING.md's Strategy A2 says. Without git, keep a copy of such edits
   before you run it.

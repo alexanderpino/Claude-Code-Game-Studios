@@ -146,6 +146,7 @@ The rule for deciding which side a setting belongs on:
 | `modes.story_granularity` | Affects how big stories are in repo — team must be consistent |
 | `docs.density` | Affects how deep authored docs are — team must produce consistent docs |
 | `docs.adr_dir`, `docs.adr_glob` | Where the ADRs are on disk — every skill and hook must find the same ones |
+| `agent_models.*` | Which tier and turn cap each agent runs with — written into the agent files the whole team shares |
 | `qa.level` | Affects what test evidence stories must include on disk |
 | `qa.coverage_minimum` | Project quality bar |
 | `strict_gate_checks` | Affects whether `project.stage` advances — a project-wide write |
@@ -2344,6 +2345,33 @@ or `tests/` gets an `AGENT_WRITE` warning, the subagent exception of
 runs the rest. It is for a project whose own process approves a subagent's
 writes before they happen, such as a plan the user reviewed that agents then
 build. The warning never blocks a write either way.
+
+---
+
+## agent_models
+
+**Controls:** The project's own agent overrides: a tier per agent, and the `maxTurns:` cap  
+**Values:** `agent_models.overrides.<agent>`: a tier of `.claude/agent-models.yaml` or `session`; `agent_models.max_turns.with-bash`, `.without-bash` and `.<agent>`: a positive integer  
+**Default:** absent: the table's tiers, and every agent keeps its own `maxTurns:` line  
+**Set by:** editing `project.yaml`, then `bash .claude/scripts/agent-models.sh sync`  
+**Read by:** `.claude/scripts/agent-models.sh` (`check` and `sync`) only, from `project.yaml`; `project.local.yaml` is not read
+
+```yaml
+agent_models:
+  overrides:
+    sound-designer: session   # wins over the table's agents: and overrides:
+  max_turns:
+    with-bash: 400            # roles that may run Bash
+    without-bash: 120         # the others
+    lead-programmer: 600      # one role; wins over its class
+```
+
+A copy of the framework overwrites `.claude/agent-models.yaml` and the agent
+files, never `project.yaml`, so the overrides kept here survive an update:
+run `sync` after it. A role may run Bash when its `tools:` line names Bash, or
+it has no `tools:` line, and its `disallowedTools:` does not name Bash. `check`
+reports an error in the block as `project<TAB>error<TAB><message>` and a
+differing cap as `<agent><TAB>maxTurns<TAB><want><TAB><have>` (fix plan AM45).
 
 ---
 
