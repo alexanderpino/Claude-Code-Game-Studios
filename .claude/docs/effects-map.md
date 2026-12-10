@@ -1999,16 +1999,17 @@ Users override per-project as needed via `/project-settings commands.<field>=<va
 **Read by:** `/adopt`, `/architecture-review`, `/asset-spec`,
 `/create-architecture`, `/create-control-manifest`, `/dev-story`,
 `/vertical-slice` — each reads `naming.*` from `project.yaml` and feeds the
-conventions into a brief, manifest or spec. **NOT by `/code-review` and NOT by
+conventions into a brief, manifest or spec. `/code-review` reads the `naming`
+block into its standards sheet and checks the reviewed code against it. **NOT by
 `validate-commit.sh`**.
   *(Reader list derived by grep, so treat it as the verified floor rather than
   a ceiling — a skill reading the value through a helper would not show up.)*
 
 > **These conventions are guidance, not a gate.** They reach your project by
 > being passed into briefs, manifests and specs for whoever writes the code.
-> Nothing checks the result: `/code-review` does not validate files against them
-> and `validate-commit.sh` does not warn on violations — neither contains any
-> naming logic. If you need enforcement, it has to be added.
+> Only `/code-review` checks the result, and only for the code it reviews, when
+> it is run; `validate-commit.sh` does not warn on violations — it contains no
+> naming logic. If you need enforcement on every commit, it has to be added.
 >
 > **Asset filenames.** `validate-assets.sh` warns when a file under Godot's
 > `assets/` has an uppercase letter, a space or a hyphen in its name (it expects

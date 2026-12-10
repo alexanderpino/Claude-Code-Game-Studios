@@ -153,7 +153,7 @@ Ask yourself: "What department would handle this in a real studio?"
 | `/story-done` | End-of-story completion review — verifies acceptance criteria |
 | `/estimate` | Produces structured effort estimates |
 | `/design-review` | Reviews a design document |
-| `/code-review` | Reviews code for quality and architecture |
+| `/code-review` | Reviews a change (or files) against the project's standards, ADRs and spec |
 | `/balance-check` | Analyzes game balance data |
 | `/asset-audit` | Audits assets for compliance |
 | `/content-audit` | GDD-specified content vs. implemented — find gaps |

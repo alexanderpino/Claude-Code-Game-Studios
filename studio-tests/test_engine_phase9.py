@@ -282,7 +282,11 @@ SHARED_SKILL_TOOL_ADDITIONS = {
                    ADR_FILES: "the gate files count and read the ADRs adr-files.sh lists"},
     "next-step": {ADR_FILES: "Step 2's ladder asks whether adr-files.sh lists an ADR"},
     "project-stage-detect": {ADR_FILES: "the Architecture Docs scan counts the ADRs adr-files.sh lists"},
-    "code-review": {ADR_STATUS: "finds a referenced ADR's file wherever docs.adr_dir keeps it"},
+    # AM41(a): the review of a range; each a read-only git form (test_engine_phase8).
+    "code-review": {ADR_STATUS: "finds a referenced ADR's file wherever docs.adr_dir keeps it",
+                    "Bash(git diff *)": "lists the range's files and reads its hunks (Phase 1a)",
+                    "Bash(git rev-parse *)": "resolves the fixed point to a commit (Phase 1a)",
+                    "Bash(git merge-base *)": "finds the default fixed point, the merge-base with main (Phase 1a)"},
 }
 # P3: the allocator agent pads with the concurrency agent's per-target constant.
 ALLOCATOR_AGENT = ".claude/agents/memory-allocator-specialist.md"

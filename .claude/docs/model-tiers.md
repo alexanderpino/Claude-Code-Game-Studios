@@ -66,8 +66,9 @@ Skills with `model: opus` (3): `/architecture-review`, `/gate-check`, `/review-a
 All other skills are Sonnet. When creating a new skill, assign Haiku if it only
 reads and formats; assign Opus if it must synthesize 5+ documents with
 high-stakes output; otherwise write `model: sonnet` explicitly. Every skill
-declares a tier except `/prototype`, which has no `model:` line, so it runs on
-the session's model. Whether the tier takes effect depends on how the skill starts
+declares a tier except `/prototype` and `/code-review`, which have no `model:`
+line, so they run on the session's model: a review's findings are only as good
+as the model reading the diff. Whether the tier takes effect depends on how the skill starts
 (see the table at the top of this file).
 
 **Agent model tiers.** Every agent's model and effort come from one table,

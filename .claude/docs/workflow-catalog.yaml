@@ -463,7 +463,7 @@ phases:
         command: /code-review
         required: false
         repeatable: true
-        description: "Architectural code review after each story implementation. Run after /dev-story, before /story-done."
+        description: "Review the story's change against the project's standards, ADRs and the story itself. Run /code-review [story-path] after /dev-story, before /story-done."
 
       - id: story-done
         name: "Story Done Review"

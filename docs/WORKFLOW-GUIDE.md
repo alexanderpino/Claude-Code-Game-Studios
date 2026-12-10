@@ -1768,7 +1768,7 @@ whole project goes to `technical-director`.
 | Command | Purpose | Phase |
 |---------|---------|-------|
 | `/design-review` | Validate GDD against 8-section standard | 1-2 |
-| `/code-review` | Architectural code review | 5+ |
+| `/code-review` | Review a change against the project's standards, ADRs and spec | 5+ |
 | `/balance-check` | Game balance formula analysis | 5-6 |
 | `/asset-audit` | Asset naming, format, size verification | 6 |
 | `/asset-spec` | Per-asset visual specs and AI generation prompts | 5-6 |

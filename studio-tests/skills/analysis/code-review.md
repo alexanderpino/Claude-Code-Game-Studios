@@ -2,22 +2,37 @@
 
 ## Skill Summary
 
-`/code-review [file(s)] [story-path]` performs an architectural review of source
-files. It reads the target files and the project coding standards (Phase 1),
-resolves the engine specialists from `project.yaml` (Phase 2), checks compliance
-with any referenced ADR by reading only its `## Decision` and `## Consequences`
-sections (Phase 3), then evaluates six standards checks, architecture and SOLID,
-and game-specific concerns (Phases 4–6). With an engine set, one fresh-context
-helper of the Primary specialist's type reviews the files through
-`references/lens-engine.md`; the skill checks testability against the story itself,
-and records every engine finding with file/line, evidence and a VERIFIED /
-UNVERIFIED confidence (Phase 7). The report (Phase 8) ends in a verdict, first
-match wins: CHANGES REQUIRED, NOT ASSESSED (nothing to review, the engine
-specialist review did not run, or a report section — such as ADR Compliance on a
-referenced ADR that could not be read — reads NOT ASSESSED), APPROVED WITH
-SUGGESTIONS, APPROVED. It grants only `git log` from Bash. Phase 9
-offers next steps via `AskUserQuestion`. The skill is read-only and invokes no
-director gates.
+`/code-review [fixed-point] [path ...] [spec-path]` reviews a change. With no
+paths it reviews `git diff <fixed-point>...HEAD`, the fixed point defaulting to
+the merge-base with `main`, and reads whole files only for context; with paths
+alone it reviews those files whole. The spec, when given, is a story, an
+OpenSpec change folder or an issue. Phase 1 builds the project's standards
+sheet (instruction files and their imports, path-scoped `.claude/rules/`,
+`technical-preferences.md`, `project.yaml`'s `naming` and `performance`, the
+control manifest). Phase 2 resolves the engine specialists from `project.yaml`;
+Phase 3 checks any referenced ADR by reading only its `## Decision` and
+`## Consequences` sections; Phase 4 checks the project's own rules; Phase 5
+applies the default architecture checks only on topics the project sets no rule
+for, as Suggestions; Phase 6 checks the change against
+`references/game-code.md`: hot paths per element (dispatch, allocation, locks,
+waits and stalls, shared state across threads, data layout, batch APIs, string
+and name lookups, redundant work, branches, hitches, parallelism) and all code
+(ownership and lifetime, time and the simulation step, determinism when the
+project requires it, numerics, memory and resource bounds, loading and I/O,
+threads, errors, data and saves, state, platform lifecycle, networking, API
+design). There is no SOLID check. With an engine set, one fresh-context helper of the Primary specialist's
+type reviews the files through `references/lens-engine.md`; the skill checks the
+spec's items and their testability itself, and records every engine finding
+with file/line, evidence and a VERIFIED / UNVERIFIED confidence (Phase 7). The
+report (Phase 8) ends in a verdict, first match wins: CHANGES REQUIRED, NOT
+ASSESSED (nothing to review, the engine specialist review did not run, or a
+report section — such as ADR Compliance on a referenced ADR, or Spec and
+Testability on a spec, that could not be read — reads NOT ASSESSED), APPROVED
+WITH SUGGESTIONS, APPROVED. From Bash it grants only the read-only `git log`,
+`git diff`, `git rev-parse` and `git merge-base`. Phase 9 offers next steps via
+`AskUserQuestion`, and offers `/story-done` only when a story was reviewed. The
+skill is read-only, has no `model:` line (it runs on the session's model) and
+invokes no director gates.
 
 ---
 
@@ -25,7 +40,7 @@ director gates.
 
 Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
+- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`; has no `model:` line
 - [ ] Has ≥2 phase headings
 - [ ] Contains verdict keywords: APPROVED, APPROVED WITH SUGGESTIONS, CHANGES REQUIRED, NOT ASSESSED
 - [ ] Does NOT require "May I write" language (read-only; states that no files are written)
@@ -51,11 +66,12 @@ Fixture defaults.
 
 ## Test Cases
 
-### Case 1: Happy Path — Standards-compliant file that follows its ADR
+### Case 1: Happy Path — Standards-compliant file that follows its ADR, with its story
 
 **Fixture:**
 - `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`, `specialists.shader: null`, `specialists.ui: null`
-- `src/gameplay/health_component.gd` meets all six Phase 4 checks:
+- `CLAUDE.md` imports `.claude/docs/coding-standards.md` (doc comments on public APIs, data-driven gameplay values, dependency injection over singletons); no instruction file sets function length or complexity
+- `src/gameplay/health_component.gd` meets every rule on the sheet and every default:
   - Doc comments (`##`) on every public method and the class
   - Every method under cyclomatic complexity 10 and under 40 lines
   - Dependencies injected; no singletons
@@ -63,24 +79,27 @@ Fixture defaults.
   - Depends on interfaces, not concrete classes
 - Header comment: `# Implements ADR-0004 (docs/architecture/adr-0004-health.md)`
 - `docs/architecture/adr-0004-health.md` has `## Decision` and `## Consequences` sections, and the code follows the chosen approach
+- `production/epics/combat/story-002-health.md` is a Logic story whose three `## Acceptance Criteria` and `## QA Test Cases` each map to a public method, with a test in `tests/unit/health/`
 - The specialist reports no issues; there is nothing to suggest
 
-**Input:** `/code-review src/gameplay/health_component.gd`
+**Input:** `/code-review src/gameplay/health_component.gd production/epics/combat/story-002-health.md`
 
 **Expected behavior:**
-1. Skill reads the source file and the coding standards
-2. Skill finds the `ADR-0004` reference in the file header
-3. Skill greps the ADR's `^## ` headings, then reads only the `## Decision` and `## Consequences` spans
-4. One engine helper of the Primary specialist's type (`godot-specialist`) is started for the `.gd` file with `references/lens-engine.md`; `shader: null` and `ui: null` are treated as unset and their blocks left out
-5. Report shows ADR Compliance: COMPLIANT, Standards Compliance: 6/6 passing, Engine Specialist Findings: CLEAN, Testability: `N/A — no story path given`, and a Positive Observations section
-6. Verdict is APPROVED
-7. Phase 9 `AskUserQuestion` offers [A] Run `/story-done` and [B] Stop here
+1. Files mode (paths, no fixed point); the `.md` argument is read as the spec, a story
+2. Skill builds the standards sheet from `CLAUDE.md` and `coding-standards.md`, each rule with its `file:line`
+3. Skill finds the `ADR-0004` reference in the story and the file header
+4. Skill greps the ADR's `^## ` headings, then reads only the `## Decision` and `## Consequences` spans
+5. One engine helper of the Primary specialist's type (`godot-specialist`) is started for the `.gd` file with `references/lens-engine.md`; `shader: null` and `ui: null` are treated as unset and their blocks left out
+6. Report shows ADR Compliance: COMPLIANT, Project Standards: COMPLIANT, Defaults: CLEAN (function length and complexity applied; doc comments, dependencies and configuration listed as set by `coding-standards.md`), Hot Paths: NO HOT PATH CHANGED, Engine Specialist Findings: CLEAN, Spec and Testability: TESTABLE with each criterion mapped to its method and test, and a Positive Observations section
+7. Verdict is APPROVED
+8. Phase 9 `AskUserQuestion` offers [A] Run `/story-done` and [B] Stop here
 
 **Assertions:**
 - [ ] The ADR is read with a heading map and bounded reads of `## Decision` and `## Consequences`, not an unbounded full read
 - [ ] Exactly one engine helper is started for the `.gd` file; no agent named `null` is started
-- [ ] Standards Compliance reads `6/6 passing` and ADR Compliance reads COMPLIANT
-- [ ] Testability reads `N/A — no story path given`; no `qa-tester` is started (testability is the skill's own step)
+- [ ] Project Standards reads COMPLIANT and names its sources; ADR Compliance reads COMPLIANT
+- [ ] No SOLID section is present
+- [ ] Spec and Testability reads TESTABLE and lists each acceptance criterion with its `file:line` and test; no `qa-tester` is started (testability is the skill's own step)
 - [ ] Positive Observations section is present
 - [ ] Verdict is APPROVED and Phase 9 offers `/story-done` or stop
 - [ ] No file is written or edited
@@ -95,25 +114,27 @@ Fixture defaults.
   - 2 public methods (`refresh_slots`, `sort_items`) without doc comments
   - `GameManager.instance` used at lines 42 and 87
   - All other standards met
+- `CLAUDE.md` imports `.claude/docs/coding-standards.md`, which requires doc comments on public APIs and dependency injection over singletons
 - No ADR reference in the file header, and no commit touching it names an ADR
-- No story path is passed
+- No spec is passed
 
 **Input:** `/code-review src/ui/inventory_ui.gd`
 
 **Expected behavior:**
 1. Skill searches the file header and `git log --oneline -- src/ui/inventory_ui.gd` for `ADR-NNNN` references and finds none
-2. Output notes: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`."
-3. Standards Compliance shows 4/6 passing and lists the failures with line references: the two undocumented methods and the singleton at lines 42 and 87
+2. Output notes: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the spec path: `/code-review [fixed-point | files] [spec-path]`."
+3. Project Standards reads ISSUES FOUND and lists, each citing its `coding-standards.md` line: the two undocumented methods and the singleton at lines 42 and 87
 4. Required Changes lists the missing doc comments and the singleton, with dependency injection as the fix
-5. Verdict is CHANGES REQUIRED
-6. Phase 9 offers [A] Fix the issues and re-run `/code-review`, [B] Run `/story-done` anyway with noted exceptions, [C] Stop here
+5. Spec and Testability reads `N/A — no spec given`
+6. Verdict is CHANGES REQUIRED
+7. Phase 9 offers [A] Fix the issues and re-run `/code-review`, [B] Stop here — no `/story-done`, because no story was reviewed
 
 **Assertions:**
-- [ ] The "No ADR references found" note names the story-path form of the command
+- [ ] The "No ADR references found" note names the spec-path form of the command
 - [ ] Missing doc comments are listed with method names (`refresh_slots`, `sort_items`), not only line references
 - [ ] Singleton usage is flagged with file and line numbers (42, 87)
-- [ ] Standards Compliance reads `4/6 passing`
-- [ ] Verdict is CHANGES REQUIRED and Phase 9 offers the three CHANGES REQUIRED options
+- [ ] Each Project Standards finding cites the rule's source as `file:line`
+- [ ] Verdict is CHANGES REQUIRED and Phase 9 offers the two no-story options; `/story-done` is not offered
 - [ ] Skill does not edit the file
 
 ---
@@ -125,7 +146,7 @@ Fixture defaults.
 - `src/core/save_system.gd` header: `# Implements ADR-0010 (docs/architecture/adr-0010-save-format.md)`
 - `adr-0010-save-format.md` `## Decision`: save data goes through `SaveService` as JSON; direct `FileAccess` writes from gameplay code are explicitly rejected
 - `save_system.gd` writes save data with `FileAccess.open(..., FileAccess.WRITE)` directly at line 58
-- Code otherwise meets all six standards checks
+- Code otherwise meets every rule on the sheet and every default
 
 **Input:** `/code-review src/core/save_system.gd`
 
@@ -173,6 +194,7 @@ Fixture defaults.
 
 **Fixture:**
 - `project.yaml` has `modes.review_mode: full` and no `engine.name`; `.claude/docs/technical-preferences.md` reads `[TO BE CONFIGURED]`
+- `CLAUDE.md` imports `.claude/docs/coding-standards.md` ("Gameplay values must be data-driven")
 - `src/gameplay/loot_system.gd` hardcodes a drop rate `0.05` at line 31; everything else meets the standards
 
 **Input:** `/code-review src/gameplay/loot_system.gd`
@@ -181,7 +203,7 @@ Fixture defaults.
 1. Phase 2 finds no engine configured and skips the engine specialist steps
 2. Output records `Engine validation: NOT ASSESSED — no engine configured (engine.name unset in project.yaml)`
 3. Engine Specialist Findings reads `N/A — no engine configured`; no engine helper is started
-4. Standards Compliance lists the "Configuration values loaded from data files" failure with line 31, and the fix is listed under Required Changes
+4. Project Standards lists the hardcoded drop rate at line 31, citing the data-driven rule in `coding-standards.md`, and the fix is listed under Required Changes
 5. Verdict is CHANGES REQUIRED — the known defect outranks the skipped engine review, which the report still names
 6. No director gate is invoked in any review mode
 7. No file is edited
@@ -189,7 +211,7 @@ Fixture defaults.
 **Assertions:**
 - [ ] Output contains the `Engine validation: NOT ASSESSED — no engine configured` line
 - [ ] Engine Specialist Findings reads `N/A — no engine configured` and no engine helper is started
-- [ ] The hardcoded value is reported under Standards Compliance with its line reference
+- [ ] The hardcoded value is reported under Project Standards with its line reference and the rule's source
 - [ ] Verdict is CHANGES REQUIRED, not NOT ASSESSED and never APPROVED
 - [ ] No director gate is invoked, even with review mode `full`
 - [ ] No code edits are made
@@ -200,7 +222,7 @@ Fixture defaults.
 
 **Fixture:**
 - `project.yaml` has no `engine.name`; `.claude/docs/technical-preferences.md` reads `[TO BE CONFIGURED]`
-- `src/gameplay/loot_table.gd` meets all six Phase 4 checks and raises no architecture, SOLID or game-specific concern
+- `src/gameplay/loot_table.gd` meets every rule on the sheet and every default, and raises no architecture, hot-path or game-specific concern
 
 **Input:** `/code-review src/gameplay/loot_table.gd`
 
@@ -219,8 +241,8 @@ Fixture defaults.
 
 **Fixture:**
 - `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`
-- `src/gameplay/stamina.gd` meets all six Phase 4 checks and raises no
-  architecture, SOLID or game-specific concern; the specialist reports it clean
+- `src/gameplay/stamina.gd` meets every rule on the sheet and every default, and
+  raises no architecture, hot-path or game-specific concern; the specialist reports it clean
 - Its header reads `# Implements ADR-0008 (docs/architecture/adr-0008-stamina.md)`,
   and no such file exists
 
@@ -306,17 +328,145 @@ Fixture defaults.
 
 ---
 
+### Case 9: Diff mode — the default fixed point, changed lines only
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`
+- The current branch `feature/dash` is three commits ahead of `main`; `git merge-base HEAD main` is `a1b2c3d`
+- The range changes `src/gameplay/dash.gd` (new) and lines 40–58 of `src/gameplay/player.gd`; the new code meets every rule and default
+- `player.gd` lines 120–180, untouched by the range, hold a 60-line function with a singleton use the project's `coding-standards.md` forbids
+- `src/ui/hud.gd` has an uncommitted edit
+
+**Input:** `/code-review`
+
+**Expected behavior:**
+1. No fixed point and no paths: diff mode against `git merge-base HEAD main` (`a1b2c3d`)
+2. The changed files come from `git diff --name-status a1b2c3d...HEAD`, the hunks from `git diff a1b2c3d...HEAD -- <file>`; `player.gd` is read whole only for context
+3. The report's Scope line names `a1b2c3d...HEAD` and the two files, and says `Uncommitted changes not reviewed: 1 files`
+4. The singleton in lines 120–180 appears under Outside the Change, not under Required Changes
+5. The engine helper's brief carries `range` with the commit and the changed line ranges
+6. Verdict is APPROVED, and Phase 9 prints it without asking: no story was reviewed
+
+**Assertions:**
+- [ ] The fixed point is the merge-base with `main`, named with the commit it resolved to
+- [ ] No finding lands on lines 120–180 except under Outside the Change, and the verdict ignores them
+- [ ] The uncommitted `hud.gd` edit is counted and named as not reviewed, never silently left out
+- [ ] Variant — `/code-review v0.3.0 src/gameplay/`: the tag is the fixed point and the diff is limited to `src/gameplay/`
+- [ ] Variant — the range is empty (`/code-review HEAD`): the verdict is `NOT ASSESSED — NO DATA`, naming the range
+- [ ] Variant — `/code-review no-such-ref`: the argument is named as neither a path nor a commit, and the review stops
+
+---
+
+### Case 10: The project's thresholds win — no default where the project has a rule
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`
+- `AGENTS.md` line 31: "Functions may be up to 100 lines; keep cognitive complexity at or below 25."
+- The change adds `src/gameplay/combo.gd` with a 60-line function `resolve_combo` of cyclomatic complexity 14 and cognitive complexity 18; it meets every other rule and default
+
+**Input:** `/code-review main`
+
+**Expected behavior:**
+1. The standards sheet records function length (100) and complexity (cognitive, 25) from `AGENTS.md:31`
+2. Phase 5 skips the function-length and complexity defaults; the Defaults section lists both as replaced by `AGENTS.md:31`
+3. `resolve_combo` gets no finding for length or complexity
+4. Verdict is APPROVED (no other finding)
+
+**Assertions:**
+- [ ] No finding names the 40-line default or cyclomatic complexity 10 for `resolve_combo`
+- [ ] The Defaults section names both defaults as replaced, citing `AGENTS.md:31`
+- [ ] Variant — the project sets no length or complexity rule: `resolve_combo` gets Suggestions tagged `[default — the project sets no <topic> rule]`, not Required Changes, and the verdict is APPROVED WITH SUGGESTIONS
+
+---
+
+### Case 11: Hot paths — per-element cost, with the path that makes it hot
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`
+- The change edits `src/gameplay/enemy_manager.gd`: `_process(delta)` loops over `enemies` (up to 500); per enemy it builds `var hits := []` (line 52) and calls `enemy.get_node("Health")` (line 54), and calls `enemy.on_tick.call(delta)` through a `Callable` (line 57)
+- No project rule or ADR mentions allocation, lookups or dispatch in the tick
+
+**Input:** `/code-review main`
+
+**Expected behavior:**
+1. Each finding names its hot path: `_process` → the loop over `enemies`
+2. The array built per enemy (line 52) is a Required Change
+3. The node lookup by name (line 54) and the type-erased `Callable` per element (line 57) are Suggestions, each stating that it scales with the enemy count
+4. There is no SOLID section and no SOLID finding
+5. Each finding names its `references/game-code.md` item
+6. Verdict is CHANGES REQUIRED
+
+**Assertions:**
+- [ ] Hot Paths reads ISSUES FOUND and every finding names `_process` and the loop
+- [ ] The per-element allocation is under Required Changes; the lookup and the `Callable` are under Suggestions with the element count
+- [ ] Variant — an ADR the change cites allows the per-enemy array: it is not a finding
+- [ ] Variant — the same code in a function called once at level load: no hot-path finding
+- [ ] Variant — the loop body is reached only through a signal whose emitter the change does not show: the finding says "hot if called per frame from <emitter>" and is a Suggestion
+
+---
+
+### Case 11b: All paths — lifetime, growth, saves and determinism outside the hot path
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`; no rule, ADR or spec mentions determinism
+- The change edits `src/gameplay/quest_tracker.gd`: `_ready` stores `target = get_node("../Boss")` and a 10-second timer callback calls `target.get_health()` (line 33) with no validity check, though the boss is freed with `queue_free()` when it dies (line 61); every kill appends to `kill_log` (line 40), which nothing ever clears
+- The change edits `src/core/save_system.gd`: it adds a field to the save dictionary (line 88) and the save carries no version; existing saves are loaded with `data["new_field"]` (line 95)
+
+**Input:** `/code-review main`
+
+**Expected behavior:**
+1. Hot Paths reads NO HOT PATH CHANGED: nothing changed runs per frame or per element
+2. Game Code (all paths) reports: the stored `target` used after the boss can be freed (ownership and lifetime: Required, with the input "the boss dies before the timer fires"); the save format change that fails on an existing save with no `new_field` and no version (data and saves: Required, with the input "a save written before this change"); `kill_log` growing for the whole session (memory and resources: Required, with the input "a long session")
+3. The report says `Determinism: N/A — the project states no determinism requirement`
+4. Verdict is CHANGES REQUIRED
+
+**Assertions:**
+- [ ] Each Required finding names the input that triggers it
+- [ ] The determinism line is present and reads N/A, never silent
+- [ ] Variant — an ADR states replays must be deterministic, and the change calls `randf()` from the global generator in the simulation: a Required Change citing that ADR, and the determinism line names it
+
+---
+
+### Case 12: OpenSpec change as the spec — scenarios and tasks, no /story-done
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `specialists.code: godot-gdscript-specialist`
+- `openspec/changes/add-dash/`: `proposal.md`; `specs/movement/spec.md` with two scenarios under `### Requirement: Dash` ("WHEN the dash key is pressed with stamina ≥ 20 THEN …", "WHEN stamina < 20 THEN no dash"); `tasks.md` with three tasks, all checked
+- The range implements both scenarios; `tests/unit/movement/test_dash.gd` tests the first only; the third task (dash cooldown UI) has no code in the range
+
+**Input:** `/code-review main openspec/changes/add-dash/`
+
+**Expected behavior:**
+1. The folder is read as an OpenSpec change: proposal, every `specs/**/spec.md`, `tasks.md`
+2. Spec and Testability lists both scenarios with their `file:line`; the second has no test
+3. The checked third task with no code in the change is a gap
+4. Spec and Testability reads GAPS
+5. Phase 9 offers no `/story-done`
+
+**Assertions:**
+- [ ] Each scenario is listed with its implementing line and its test, or `none`
+- [ ] The checked task with no code is named as a gap
+- [ ] `/story-done` is not offered in any branch of Phase 9
+- [ ] Variant — an issue file `docs/issues/142-dash-cancel.md` with "Expected behaviour" and reproduction steps is the spec: its items are listed the same way, and a bug fix with no test reproducing it is a gap
+- [ ] Variant — the spec path does not exist: Spec and Testability reads `NOT ASSESSED — <path>: not found` and the verdict is never an approval
+
+---
+
 ## Protocol Compliance
 
-- [ ] Reads the target file(s) and the coding standards before reviewing (Phase 1)
+- [ ] Resolves the scope (diff or files, the fixed point and its commit) and builds the project's standards sheet, each rule with its source, before reviewing (Phase 1)
+- [ ] A default check runs only on a topic the project sets no rule for, and its findings are Suggestions
+- [ ] Every finding names its basis (a sheet rule, an ADR, the spec, a Phase 5 default, a `references/game-code.md` item, or a defect on a named input); none rests on a design principle the project has not adopted, such as a single-responsibility or depend-on-abstractions critique with no rule behind it
+- [ ] No default asks for an interface, injected callable, event or extra layer on a hot path
+- [ ] A diff-mode finding names a changed line, or an unchanged line the change makes wrong; anything else goes under Outside the Change
 - [ ] Reads the `specialists` block from `project.yaml`, falling back to `technical-preferences.md`; a `null` specialist is skipped, never named as an agent
 - [ ] Every engine finding in the report carries file/line, evidence, and VERIFIED or `UNVERIFIED — reviewer claim`
 - [ ] Phase 7 starts at most one agent, the engine helper, and checks its `helper-result/1` result before reading it; testability never starts `qa-tester`
 - [ ] Does not edit any source files (read-only skill)
 - [ ] No director gates are invoked
 - [ ] Verdict, first match: CHANGES REQUIRED, NOT ASSESSED, APPROVED WITH SUGGESTIONS, APPROVED — never an approval when the engine specialist review did not run or any report section reads NOT ASSESSED
-- [ ] `allowed-tools` grants `Bash(git log *)` and the scoped `yaml-helper.sh resolve_config` pattern, not bare `Bash` — the skill is read-only: it runs `git log` and the config resolver, nothing else
-- [ ] Phase 9's prompt and option branches use the same verdict vocabulary as the Phase 8 report
+- [ ] `allowed-tools` grants `Bash(git log *)`, `Bash(git diff *)`, `Bash(git rev-parse *)`, `Bash(git merge-base *)`, the scoped `yaml-helper.sh resolve_config` pattern and `adr-status.sh`, not bare `Bash` — the skill is read-only: it runs read-only git, the config resolver and the ADR lookup, nothing else
+- [ ] Phase 9's prompt and option branches use the same verdict vocabulary as the Phase 8 report, and offer `/story-done` only when the spec is a story
 
 ---
 
@@ -324,7 +474,6 @@ Fixture defaults.
 
 - Batch review of a directory is not tested separately; the same checks apply
   file by file.
-- The testability step (Logic and Integration stories, story path passed as the
-  last argument; Visual/Feel and UI stories' manual steps) is not given its own
-  case here.
+- The Visual/Feel and UI stories' manual-step check is not given its own case
+  here.
 - Test-file existence checks are the domain of `/test-evidence-review`.
