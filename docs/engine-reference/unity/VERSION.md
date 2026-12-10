@@ -98,14 +98,12 @@ October 2026, 6.3 LTS until December 2027).
 - **DOTS**: Production-ready Entity Component System (Entities 1.3+)
 - **Graphics**: Enhanced URP/HDRP pipelines, GPU Resident Drawer
 - **Multiplayer**: Netcode for GameObjects improvements
-- **UI Toolkit**: Production-ready for runtime UI (replaces UGUI for new projects)
+- **UI Toolkit**: Production-ready for runtime UI
 - **Async Asset Loading**: Improved Addressables performance
 - **Web**: WebGPU support
 
 ### Deprecated Systems
 - **Legacy Input Manager**: Use new Input System package
-- **Legacy Particle System**: Use Visual Effect Graph
-- **UGUI**: Still supported, but UI Toolkit recommended for new projects
 - **Old ECS (GameObjectEntity)**: Replaced by modern DOTS/Entities
 
 ## Verified Sources

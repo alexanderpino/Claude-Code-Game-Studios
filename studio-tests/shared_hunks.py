@@ -35,6 +35,12 @@ behaviour unchanged" is not mechanically crisp. Five amendments (AM22-AM26)
 each derived a text rule and each time a critic found the next hole. The duty
 to extend the list is enforced: an unrecorded hunk fails.
 
+A base skill folder renamed since the base release is recorded in
+RENAMED_SKILL_DIRS (fix plan AM42). Its base files are read under the current
+folder name, so the renamed skill stays covered: its files are base plus pinned
+hunks, like any other. An unrecorded rename fails twice: base files gone and
+new files added.
+
 Outside this guard: files outside base skill directories (new Custom agents and
 skills; the catalog and Acceptance-2 tests cover those) and file modes.
 
@@ -67,6 +73,9 @@ BASE_RELEASE = "abc0de7"
 SHARED_DIRS = (".claude/agents/", ".claude/skills/")
 SKILLS_DIR = ".claude/skills/"
 SKILL_DIR_DEPTH = 3     # .claude / skills / <name>
+# Fix plan AM42: base skill folders renamed since the base release, base name ->
+# current name. A renamed skill is the base skill in a new folder, not a new one.
+RENAMED_SKILL_DIRS = {"code-review": "game-code-review"}
 PLAN = "docs/research/aaa-engine-support-2026/fix-plan.md"
 MANIFEST_NAME = "shared-file-hunks.json"
 MANIFEST_VERSION = 1
@@ -218,8 +227,37 @@ def base_present(repo, base=BASE_RELEASE):
                           capture_output=True).returncode == 0
 
 
+def current_path(path):
+    """A base-release path under the folder name it has now (RENAMED_SKILL_DIRS)."""
+    for old, new in RENAMED_SKILL_DIRS.items():
+        prefix = f"{SKILLS_DIR}{old}/"
+        if path.startswith(prefix):
+            return f"{SKILLS_DIR}{new}/{path[len(prefix):]}"
+    return path
+
+
+def base_path(path):
+    """The base-release path of a file the tree holds under a renamed folder."""
+    for old, new in RENAMED_SKILL_DIRS.items():
+        prefix = f"{SKILLS_DIR}{new}/"
+        if path.startswith(prefix):
+            return f"{SKILLS_DIR}{old}/{path[len(prefix):]}"
+    return path
+
+
+def renamed_skill_text(text):
+    """Base-release text with each recorded skill rename applied, and nothing
+    else (fix plan AM42(c)): `/old` reads as `/new`, so a command, a skill path
+    or a handoff line may differ from base by the rename alone. `/lp-code-review`
+    and other longer names are untouched."""
+    for old, new in RENAMED_SKILL_DIRS.items():
+        text = re.sub(rf"/{re.escape(old)}(?![\w-])", f"/{new}", text)
+    return text
+
+
 def base_texts(repo, base=BASE_RELEASE):
-    """{path: text} of every agent and skill file in the base commit."""
+    """{path: text} of every agent and skill file in the base commit, keyed by
+    its current path (a renamed skill folder under its new name)."""
     listing = git(repo, "ls-tree", "-r", "--name-only", "-z", base, "--", *SHARED_DIRS).decode(ENCODING)
     paths = sorted(p for p in listing.split("\0") if p)
     out = git(repo, "cat-file", "--batch", data="".join(f"{base}:{p}\n" for p in paths).encode(ENCODING))
@@ -227,7 +265,7 @@ def base_texts(repo, base=BASE_RELEASE):
     for path in paths:
         header_end = out.index(b"\n", pos)
         size = int(out[pos:header_end].split()[2])
-        texts[path] = fold_crlf(out[header_end + 1:header_end + 1 + size])
+        texts[current_path(path)] = fold_crlf(out[header_end + 1:header_end + 1 + size])
         pos = header_end + 1 + size + 1
     return texts
 

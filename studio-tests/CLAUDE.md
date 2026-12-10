@@ -35,7 +35,7 @@ authoring   → design-system, quick-design, architecture-decision, art-bible,
 readiness   → story-readiness, story-done
 pipeline    → create-epics, create-stories, dev-story, create-control-manifest,
               propagate-design-change, map-systems, vertical-slice
-analysis    → consistency-check, balance-check, content-audit, code-review,
+analysis    → consistency-check, balance-check, content-audit, game-code-review,
               tech-debt, scope-check, estimate, perf-profile, asset-audit,
               security-audit, test-evidence-review, test-flakiness,
               benchmark-report, memory-audit, perf-regression-triage

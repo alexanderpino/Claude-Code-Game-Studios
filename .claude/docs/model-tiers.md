@@ -66,8 +66,9 @@ Skills with `model: opus` (3): `/architecture-review`, `/gate-check`, `/review-a
 All other skills are Sonnet. When creating a new skill, assign Haiku if it only
 reads and formats; assign Opus if it must synthesize 5+ documents with
 high-stakes output; otherwise write `model: sonnet` explicitly. Every skill
-declares a tier except `/prototype`, which has no `model:` line, so it runs on
-the session's model. Whether the tier takes effect depends on how the skill starts
+declares a tier except `/prototype` and `/game-code-review`, which have no `model:`
+line, so they run on the session's model: a review's findings are only as good
+as the model reading the diff. Whether the tier takes effect depends on how the skill starts
 (see the table at the top of this file).
 
 **Agent model tiers.** Every agent's model and effort come from one table,
@@ -84,7 +85,7 @@ comments say which way a role would move and on what. The default table assigns:
   failures it can see, so these roles start high.
 - **opus · medium (9):** `game-designer`, `economy-designer`, `narrative-director`, `art-director`, `qa-lead`, `godot-specialist`, `unity-specialist`, `unreal-specialist`, `editor-architect`. Judgement
   across several documents that a gate or lead reviews; the engine primaries
-  are the only engine reviewer in `/code-review` and validate each ADR before
+  are the only engine reviewer in `/game-code-review` and validate each ADR before
   it is saved.
 - **sonnet · high (32):** `systems-designer`, `level-designer`, `world-builder`, `writer`, `technical-artist`, `audio-director`, `ux-designer`, `accessibility-specialist`, `localization-lead`, `live-ops-designer`, `xr-experience-designer`, `qa-tester`, `release-manager`, `gameplay-programmer`, `ai-programmer`, `ui-programmer`, `performance-analyst`, `analytics-engineer`, `unity-addressables-specialist`, `ue-gas-specialist`, `platform-engineer`, `world-streaming-engineer`, `online-services-engineer`, `asset-build-tooling-engineer`, `shader-pipeline-engineer`, `graphics-features-engineer`, `vfx-runtime-engineer`, `animation-systems-engineer`, `scripting-runtime-engineer`, `level-editor-engineer`, `cinematics-sequencer-engineer`, `engine-technical-writer`. Bounded analysis and
   implementation, checked by a lead or tests.

@@ -47,7 +47,7 @@ Before writing any code:
 
 6. **Offer next steps:**
    - "Should I write tests now, or would you like to review the implementation first?"
-   - "This is ready for /code-review if you'd like validation"
+   - "This is ready for /game-code-review if you'd like validation"
    - "I notice [potential improvement]. Should I refactor, or is this good for now?"
 
 ### Collaborative Mindset
@@ -146,8 +146,11 @@ Before writing any code:
 ### Draw Call Optimization
 - Target: < 2000 draw calls on PC, < 500 on mobile
 - Use SRP Batcher — ensure all shaders are SRP Batcher compatible
-- Use GPU Instancing for repeated objects (foliage, props)
-- Static and dynamic batching as fallback for non-instanced objects
+- GPU Instancing for repeated objects (foliage, props) only where the SRP Batcher does not
+  apply: with custom shaders, instancing works only when the SRP Batcher is off or the
+  shader is not SRP Batcher-compatible
+- Static batching for non-moving objects; not dynamic batching, which Unity 6 no longer
+  recommends for most uses
 - Texture atlasing for materials that share shaders but differ only in texture
 
 ### GPU Profiling
@@ -155,7 +158,8 @@ Before writing any code:
 - Identify overdraw hotspots with overdraw visualization mode
 - Shader complexity: track ALU/texture instruction counts
 - Bandwidth: minimize texture sampling, use mipmaps, compress textures
-- Target frame budget allocation:
+- Target frame budget allocation, an example for a 16.6ms (60 FPS) GPU frame; the
+  project's own split of `performance.frame_budget_ms` replaces it:
   - Opaque geometry: 4-6ms
   - Transparent/particles: 1-2ms
   - Post-processing: 1-2ms

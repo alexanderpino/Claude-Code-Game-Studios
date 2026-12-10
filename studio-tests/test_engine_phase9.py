@@ -19,6 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_engine_support import (  # noqa: E402
     BASE_RELEASE, CUSTOM_ROOTS, FRONTMATTER, RELEASE_NOTE_SECTIONS, ROOT, base_release_file,
     base_release_names, custom_only_glob_root, custom_only_rules, expand, frontmatter, ledger, read)
+from shared_hunks import RENAMED_SKILL_DIRS, SKILLS_DIR, base_path, renamed_skill_text  # noqa: E402
+from grounded_corrections import CORRECTIONS, corrected_base  # noqa: E402
 from test_engine_phase8 import (  # noqa: E402
     SETUP_CUSTOM, SHADER_CUSTOM_SECTION, SHADER_RULE, bullets, custom_agents, section_text)
 from test_engine_scope import (  # noqa: E402
@@ -44,8 +46,11 @@ RECORD_CALLBACK_DEFAULT_REF = re.compile(r"\[&\s*(?:,[^\]]*)?\]\s*\(\s*(?:comman
 CORRECT_LABEL = re.compile(r"^\*\*Correct\b")
 # Item 3: the Rust loader example checks what the rule's checksum bullet asks.
 RUST_LOADER_TOKENS = ("payload_size", "checksum")
-# Item 5: the Custom carve-out for the texture-loop bullet.
-TEXTURE_LOOP_BULLET = "- No texture reads inside loops"
+# Item 5, as corrected by fix plan AM43 (finding A3): the texture-loop bullet
+# caps and measures a sampling loop on every engine, so it needs no Custom
+# carve-out.
+TEXTURE_LOOP_BULLET = next(c.new for c in CORRECTIONS
+                           if c.path == ".claude/rules/shader-code.md" and c.old == "- No texture reads inside loops")
 
 # Ledgered sections of fixes 9.2 (items 1 and 4) and 9.4: each has a claim
 # record whose file and heading name it (fix plan Q9b, step 2). Enumerated
@@ -74,10 +79,21 @@ MUST_NOT_PATHSPECS = (
 # and in its spec only the Model-tier line; every other line stays the base
 # release's, so each engine specialist's content and routing are unchanged.
 SPEC_TIER_PREFIX = "- [ ] Model tier is "
+# Fix plan AM42(c), owner request 2026-12-10 ("replace every /code-review
+# reference"): the review skill was renamed, and a Must-not agent's handoff line
+# names the new skill. Each base line is read through
+# shared_hunks.renamed_skill_text, so a line may differ from base by the rename
+# and by nothing else.
 
 
 def base_release_text(path):
-    """A file's text at the base release, read as UTF-8 (the agents hold em dashes)."""
+    """A file's text at the base release, read as UTF-8 (the agents hold em dashes),
+    with the grounded corrections recorded for it (fix plan AM43)."""
+    return corrected_base(path, raw_base_release_text(path))
+
+
+def raw_base_release_text(path):
+    """A file's text at the base release, without the AM43 corrections."""
     return subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_RELEASE}:{path}"], capture_output=True,
                           encoding="utf-8").stdout
 
@@ -89,8 +105,9 @@ def must_not_problems(path, base, work):
     Positional, not a filter: the work file must be the base file with its one
     frontmatter `model:` line replaced in place and at most one `effort:` line
     directly after it (an agent), or with its one Model-tier line replaced in
-    place (a spec). Any other added, moved or changed line is a problem."""
-    base_lines = base.replace("\r\n", "\n").split("\n")
+    place (a spec). Each base line is read with the AM42 skill rename
+    (renamed_skill_text). Any other added, moved or changed line is a problem."""
+    base_lines = [renamed_skill_text(line) for line in base.replace("\r\n", "\n").split("\n")]
     work_lines = work.replace("\r\n", "\n").split("\n")
     if path.startswith(".claude/agents/"):
         close = base_lines.index("---", 1) if base_lines[:1] == ["---"] and "---" in base_lines[1:] else 0
@@ -282,7 +299,11 @@ SHARED_SKILL_TOOL_ADDITIONS = {
                    ADR_FILES: "the gate files count and read the ADRs adr-files.sh lists"},
     "next-step": {ADR_FILES: "Step 2's ladder asks whether adr-files.sh lists an ADR"},
     "project-stage-detect": {ADR_FILES: "the Architecture Docs scan counts the ADRs adr-files.sh lists"},
-    "code-review": {ADR_STATUS: "finds a referenced ADR's file wherever docs.adr_dir keeps it"},
+    # AM41(a): the review of a range; each a read-only git form (test_engine_phase8).
+    "game-code-review": {ADR_STATUS: "finds a referenced ADR's file wherever docs.adr_dir keeps it",
+                    "Bash(git diff *)": "lists the range's files and reads its hunks (Phase 1a)",
+                    "Bash(git rev-parse *)": "resolves the fixed point to a commit (Phase 1a)",
+                    "Bash(git merge-base *)": "finds the default fixed point, the merge-base with main (Phase 1a)"},
 }
 # P3: the allocator agent pads with the concurrency agent's per-target constant.
 ALLOCATOR_AGENT = ".claude/agents/memory-allocator-specialist.md"
@@ -339,8 +360,27 @@ def git(*args):
 
 def modified_shared_files():
     """Agent and skill files present in the base release that the change modified."""
-    out = git("diff", "--name-status", BASE_RELEASE, "--", *SHARED_DIRS)
-    return [line.split("\t")[-1] for line in out.stdout.splitlines() if line.startswith("M")]
+    out = git("diff", "--no-renames", "--name-status", BASE_RELEASE, "--", *SHARED_DIRS)
+    files = []
+    for line in out.stdout.splitlines():
+        status, path = line.split("\t")[0], line.split("\t")[-1]
+        if status == "M":
+            files.append(path)
+        elif status == "A" and base_path(path) != path:
+            # Fix plan AM42: a file of a renamed skill folder, modified when it
+            # differs from its base file.
+            base = base_release_file(path)
+            if base is not None and base.replace("\r", "") != read(path).replace("\r", ""):
+                files.append(path)
+    return files
+
+
+def renamed_skill_grant(entry):
+    """A base allowed-tools entry with a renamed skill folder's path (fix plan
+    AM42) written under its current name, as the renamed skill grants it."""
+    for old, new in RENAMED_SKILL_DIRS.items():
+        entry = entry.replace(f"{SKILLS_DIR}{old}/", f"{SKILLS_DIR}{new}/")
+    return entry
 
 
 def run_hook(fx, side, hook):
@@ -434,15 +474,17 @@ class Phase9(unittest.TestCase):
                     self.fail("hard-coded cache-line size in an example")
         self.assertTrue(seen, "no padded example found: the forms are out of date")
 
-    def test_texture_loop_bullet_has_a_custom_carve_out(self):
-        # Fix 9.2 item 5: like the branching bullet, the other engines'
-        # texture-loop bullet does not bind a Custom engine; base bullets stay
-        # unchanged (test_shader_rule_keeps_the_other_engines_bullets).
+    def test_texture_loop_bullet_binds_every_engine(self):
+        # Fix 9.2 item 5, corrected by AM43 (A3): the base texture-loop bullet
+        # is the grounded rule (a fixed or capped count, measured), which binds
+        # Custom too, so no line exempts Custom from it any more; the Custom
+        # section still states its own loop limits.
         body = FRONTMATTER.sub("", read(SHADER_RULE), count=1).split(SHADER_CUSTOM_SECTION)
         items = bullets(body[0])
-        self.assertIn(TEXTURE_LOOP_BULLET, items)
-        self.assertTrue(any(item.startswith("- Custom engine") and "texture reads inside loops" in item
-                            for item in items), "no Custom line for the texture-loop bullet")
+        self.assertIn(" ".join(TEXTURE_LOOP_BULLET.split()), [" ".join(item.split()) for item in items])
+        self.assertFalse([item for item in items if item.startswith("- Custom engine")
+                          and "texture reads inside loops" in item.lower()],
+                         "a Custom line still exempts Custom from the texture-loop bullet")
         custom = " ".join(body[1].split()) if len(body) > 1 else ""
         self.assertRegex(custom, r"loop[^.]*sampl|sampl[^.]*loop", "the Custom section states no loop rule")
 
@@ -559,6 +601,16 @@ class Phase9(unittest.TestCase):
             "model moved above name": edited(lambda c: c.insert(1, c.pop(model_at))),
             "effort moved away from model": edited(lambda c: c.insert(1, c.pop(effort_at))),
         }
+        # AM42(c): the handoff line may name the renamed skill and nothing else.
+        handoff_at = next(i for i, line in enumerate(lines) if "/game-code-review" in line)
+        cases.update({
+            "the handoff line keeps the old skill name": edited(
+                lambda c: c.__setitem__(handoff_at, c[handoff_at].replace("/game-code-review", "/code-review"))),
+            "the handoff line edited beside the rename": edited(
+                lambda c: c.__setitem__(handoff_at, c[handoff_at] + " (edited)")),
+            "the handoff line names another skill": edited(
+                lambda c: c.__setitem__(handoff_at, c[handoff_at].replace("/game-code-review", "/api-review"))),
+        })
         for label, text in cases.items():
             with self.subTest(edit=label):
                 self.assertTrue(must_not_problems(agent, base, text), f"{label} passed the Must-not check")
@@ -637,7 +689,7 @@ class Phase9(unittest.TestCase):
         self.assertLessEqual(set(SHARED_SKILL_TOOL_ADDITIONS), set(skills), "a recorded skill is not modified")
         for skill in skills:
             base = ALLOWED_TOOLS_LINE.search(frontmatter(base_release_file(f".claude/skills/{skill}/SKILL.md")))
-            base = [e.strip() for e in TOOL_ENTRY.findall(base[1])] if base else []
+            base = [renamed_skill_grant(e.strip()) for e in TOOL_ENTRY.findall(base[1])] if base else []
             work = allowed_tools(skill)
             added = SHARED_SKILL_TOOL_ADDITIONS.get(skill, {})
             with self.subTest(skill=skill):

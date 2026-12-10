@@ -611,7 +611,7 @@ Skill (Coordinator):
 "All 4 subsystems implemented. Would you like me to:
  A) Have gameplay-programmer integrate them now
  B) Let you test each independently first
- C) Run /code-review before integration?"
+ C) Run /game-code-review before integration?"
 ```
 
 The orchestration is automated, but **decision points stay with the user**.

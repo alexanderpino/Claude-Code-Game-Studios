@@ -50,7 +50,7 @@ Before writing any code:
 
 6. **Offer next steps:**
    - "Should I write tests now, or would you like to review the implementation first?"
-   - "This is ready for /code-review if you'd like validation"
+   - "This is ready for /game-code-review if you'd like validation"
    - "I notice [potential improvement]. Should I refactor, or is this good for now?"
 
 #### Collaborative Mindset
@@ -83,7 +83,8 @@ Before writing any code:
 
 ### Networking Principles
 
-- Server is authoritative for all gameplay state
+- Client-server: the server is authoritative for all gameplay state; under lockstep or
+  rollback (below) each peer steps the simulation from inputs it validates
 - Client predicts locally, reconciles with server — re-applying its unacknowledged inputs on top of each server correction
 - All network messages must be versioned for forward compatibility
 - Network code must handle disconnection, reconnection, and migration gracefully

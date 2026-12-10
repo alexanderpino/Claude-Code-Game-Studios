@@ -104,7 +104,7 @@ PHASE 5: PRODUCTION (repeating sprint loop)
   /dev-story [story] ──────────────────────────────────────────► routes to correct programmer agent
         │
         ▼ (during implementation, as needed)
-  /code-review ────────────────────────────────────────────────► code review report
+  /game-code-review ───────────────────────────────────────────► code review report
   /scope-check ────────────────────────────────────────────────► scope creep detected / clear
   /content-audit ──────────────────────────────────────────────► GDD content gaps identified
   /bug-report ─────────────────────────────────────────────────► production/qa/bugs/BUG-NNNN.md
@@ -252,7 +252,7 @@ How a story moves from backlog to closed:
                 └── Implementation begins
                         │
                         ▼ (optional, during/after implementation)
-                /code-review          → architectural review of changeset
+                /game-code-review     → review of the changeset against standards, ADRs and spec
                 /scope-check          → verify no scope creep vs. original story criteria
                 /test-evidence-review → validate test files and manual evidence quality
                         │

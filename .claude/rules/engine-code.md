@@ -91,12 +91,17 @@ Owned by `platform-engineer`; accessibility requirements come from
 **Correct** (zero-alloc hot path) — Godot:
 
 ```gdscript
-# Pre-allocated array reused each frame
+# Sized once and refilled in place each frame. clear() would free the buffer when
+# this array is its only owner (CowData::clear), so the next fill would reallocate.
+const MAX_NEARBY := 64
 var _nearby_cache: Array[Node3D] = []
+var _nearby_count := 0
 
-func _physics_process(delta: float) -> void:
-    _nearby_cache.clear()  # Reuse, don't reallocate
-    _spatial_grid.query_radius(position, radius, _nearby_cache)
+func _ready() -> void:
+    _nearby_cache.resize(MAX_NEARBY)
+
+func _physics_process(_delta: float) -> void:
+    _nearby_count = _spatial_grid.query_radius(position, radius, _nearby_cache)
 ```
 
 Unity:

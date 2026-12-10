@@ -215,7 +215,7 @@ agents not spawned at this `team.size`. For example:
 
 ## Next Steps
 
-- Run `/code-review` on the changed engine code before closing stories.
+- Run `/game-code-review` on the changed engine code before closing stories.
 - Run `/memory-audit` with a sanitizer run when the change touched allocators, job lifetimes or ownership.
 - Keep the `/benchmark-report` written in Phase 5 as the baseline for the next frame change.
 - If an ADR was drafted: `/architecture-decision accept ADR-NNNN` once it is settled, then `/architecture-review` in a fresh session.

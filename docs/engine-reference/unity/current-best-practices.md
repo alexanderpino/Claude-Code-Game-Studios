@@ -132,7 +132,7 @@ Create Input Actions asset in editor, generate C# class via inspector.
 ### Use UI Toolkit for Runtime UI (Production-Ready in Unity 6)
 
 ```csharp
-// ✅ UI Toolkit (replaces UGUI for new projects)
+// ✅ UI Toolkit
 using UnityEngine.UIElements;
 
 public class MainMenu : MonoBehaviour {
@@ -360,7 +360,7 @@ Debug.Log($"Player {playerName} scored {score} points");
 | Feature | Use This (2026) | Avoid This (Legacy) |
 |---------|------------------|----------------------|
 | **Input** | Input System package | `Input` class |
-| **UI** | UI Toolkit | UGUI (Canvas) |
+| **UI** | UI Toolkit, or UGUI where Unity's UI system comparison recommends it | — |
 | **ECS** | ISystem + IJobEntity | ComponentSystem |
 | **Rendering** | URP + RenderGraph | Built-in pipeline |
 | **Assets** | Addressables | Resources |

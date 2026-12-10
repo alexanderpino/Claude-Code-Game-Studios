@@ -458,12 +458,12 @@ phases:
           note: "Check the code root (src/, Assets/ or Source/ by engine) for active code and production/epics/**/*.md for In Progress stories"
         description: "Pick the next ready story and implement it with /dev-story [story-path]. Routes to the correct programmer agent."
 
-      - id: code-review
+      - id: game-code-review
         name: "Code Review"
-        command: /code-review
+        command: /game-code-review
         required: false
         repeatable: true
-        description: "Architectural code review after each story implementation. Run after /dev-story, before /story-done."
+        description: "Review the story's change against the project's standards, ADRs and the story itself. Run /game-code-review [story-path] after /dev-story, before /story-done."
 
       - id: story-done
         name: "Story Done Review"

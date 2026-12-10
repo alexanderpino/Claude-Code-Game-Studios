@@ -80,13 +80,15 @@ Before drafting anything:
 ```
 ## Performance Report -- [Build/Date]
 ### Frame Time Budget: [Target]ms
-| Category | Budget | Actual | Status |
-|----------|--------|--------|--------|
-| Gameplay Logic | Xms | Xms | OK/OVER |
-| Rendering | Xms | Xms | OK/OVER |
-| Physics | Xms | Xms | OK/OVER |
-| AI | Xms | Xms | OK/OVER |
-| Audio | Xms | Xms | OK/OVER |
+| Category | Budget | P50 / P95 / P99 (capture) | Status |
+|----------|--------|---------------------------|--------|
+| Gameplay Logic | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |
+| Rendering | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |
+| Physics | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |
+| AI | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |
+| Audio | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |
+
+A category with no capture is NOT ASSESSED; an average alone hides hitches.
 
 ### Memory Budget: [Target]MB
 | Category | Budget | Actual | Status |

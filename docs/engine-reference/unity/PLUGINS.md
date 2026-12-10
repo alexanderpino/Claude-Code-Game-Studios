@@ -199,18 +199,6 @@ These are NOT part of the core engine but are commonly used for specific game ty
 
 ## Deprecated Packages (Avoid for New Projects)
 
-### ❌ UGUI (Canvas UI)
-- **Deprecated:** Still supported, but UI Toolkit recommended
-- **Use Instead:** UI Toolkit
-
----
-
-### ❌ Legacy Particle System
-- **Deprecated:** Use Visual Effect Graph (VFX Graph)
-- **Use Instead:** VFX Graph
-
----
-
 ### ❌ Legacy Animation
 - **Deprecated:** Use Animator (Mecanim)
 - **Use Instead:** Animator Controller

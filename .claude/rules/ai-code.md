@@ -10,19 +10,22 @@ paths:
 
 # AI Code Rules
 
-- AI update budget: 2ms per frame maximum — profile to verify
+- AI update budget: a slice of `performance.frame_budget_ms` set in config — profile to
+  verify; with no frame budget set, the AI cost is reported, not judged
 - All AI parameters must be tunable from data files (behavior tree weights, perception ranges, timers)
 - AI must be debuggable: implement visualization hooks for all AI state (paths, perception cones, decision trees)
 - AI should telegraph intentions — players need time to read and react
 - Prefer utility-based or behavior tree approaches over hard-coded if/else chains
-- Group AI must support formation, flanking, and role assignment from data
-- All AI state machines must log transitions for debugging
+- Group behaviours the design specifies (formation, flanking, role assignment) are driven
+  from data
+- AI state machines record their transitions for debugging, through a channel that is
+  off or compiled out in shipping builds
 - Never trust AI input from the network without validation
 
 ## On a Custom engine (`engine/ai/`, `game/src/ai/`)
 
-Owned by `ai-programmer`. The 2 ms budget above is the default; the project's
-value comes from config and is measured against `performance.frame_budget_ms`.
+Owned by `ai-programmer`. The budget above comes from config and is measured
+against `performance.frame_budget_ms`.
 
 - AI runs as ECS systems or jobs that declare what they read and write
   (`ecs-math-code.md`); pathfinding and perception queries run on the job

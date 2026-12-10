@@ -24,6 +24,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_engine_support import BASE_RELEASE, custom_scoped_catalog_steps, read  # noqa: E402
+from shared_hunks import RENAMED_SKILL_DIRS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 GIT_BASH = Path("C:/Program Files/Git/bin/bash.exe")
@@ -138,7 +139,8 @@ STEP_ROW = re.compile(r"^  STEP: ([\w-]+) ")
 
 
 def artifact_check_residue(lines, custom_steps, side):
-    """Lines left after the allowlisted ones are removed."""
+    """Lines left after the allowlisted ones are removed. A base STEP row of a
+    renamed skill (fix plan AM42) is read under the skill's current id."""
     kept = []
     for line in lines:
         if line.startswith(ARTIFACT_CHECK_ALLOWED_HEADERS):
@@ -146,6 +148,8 @@ def artifact_check_residue(lines, custom_steps, side):
         step = STEP_ROW.match(line)
         if side == "work" and step and step[1] in custom_steps:
             continue
+        if side == "base" and step and step[1] in RENAMED_SKILL_DIRS:
+            line = line.replace(f"STEP: {step[1]} ", f"STEP: {RENAMED_SKILL_DIRS[step[1]]} ", 1)
         kept.append(line)
     return kept
 

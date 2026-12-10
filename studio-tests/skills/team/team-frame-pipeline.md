@@ -44,7 +44,7 @@ COMPLETE (a known failure outranks a blocker, which the verdict line still names
 - [ ] Requires a one-line active-set announcement before Phase 1
 - [ ] Team Composition and Phase 2 name `simulation-systems-lead` (physics, animation, scripting, audio inside the fixed step); `physics-simulation-engineer` appears only as a Phase 4 specialist reached through it
 - [ ] Phase 5 reads the `test-run.sh custom` rule row, not the exit code, and lists every `custom:*` rule in its verdict mapping
-- [ ] Has a Next Steps section (`/code-review`, `/memory-audit`, `/benchmark-report`, `/architecture-decision accept`)
+- [ ] Has a Next Steps section (`/game-code-review`, `/memory-audit`, `/benchmark-report`, `/architecture-decision accept`)
 
 ---
 

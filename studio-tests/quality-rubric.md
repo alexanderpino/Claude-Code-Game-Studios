@@ -109,7 +109,7 @@ with correct schema, respect layer/priority ordering, and gate before writing.
 
 ### `analysis`
 
-**Skills**: consistency-check, balance-check, content-audit, code-review, tech-debt,
+**Skills**: consistency-check, balance-check, content-audit, game-code-review, tech-debt,
 scope-check, estimate, perf-profile, benchmark-report, memory-audit, perf-regression-triage, asset-audit, security-audit,
 test-evidence-review, test-flakiness
 

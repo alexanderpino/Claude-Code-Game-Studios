@@ -220,7 +220,10 @@ implement without asking questions.]
 |------|---------|-------|----------|-----------|
 | [name] | [value] | [min–max] | [feel/curve/gate] | [why this default] |
 
-All values must live in `assets/data/[appropriate-file].json`, not hardcoded.
+All values must live in the engine's data files, not hardcoded: the location
+`.claude/rules/data-files.md` gives for the engine (`assets/data/[appropriate-file].json`
+on Godot; on Unreal a Data Asset or DataTable under `Content/`, since a loose file outside
+it is not packaged).
 
 ## Acceptance Criteria
 

@@ -71,7 +71,7 @@
 | Command | Purpose |
 |---------|---------|
 | `/design-review` | Review a game design document for completeness and consistency |
-| `/code-review` | Architectural code review for a file or changeset |
+| `/game-code-review` | Review the change since a fixed point (default: the merge-base with `main`), or named files, against the project's own standards, its ADRs, the spec it implements and hot-path cost |
 | `/balance-check` | Analyze game balance data, formulas, and config — flag outliers |
 | `/content-audit` | Audit GDD-specified content counts against implemented content |
 | `/scope-check` | Analyze feature or sprint scope against original plan, flag scope creep |
@@ -152,12 +152,15 @@ Coordinate multiple agents on a single feature area:
 
 ## Overlap with Claude Code's bundled skills
 
-Claude Code ships its own skills, and one name collides with Claude Code Game Studios'.
+No Claude Code Game Studios skill shares a name with a Claude Code skill. The
+review is named `/game-code-review` for that reason: a personal skill of the
+same name (in `~/.claude/skills/`) takes precedence over a project skill, so a
+project skill called `/code-review` cannot be reached on a machine that has one.
 
 | You type | You get | Use it for |
 |---------|---------|-----------|
-| `/code-review` | **Claude Code Game Studios'** — project skills take the bare name | Architectural review against this project's coding standards, SOLID, testability and the control manifest. Knows about ADRs, stories and `docs/architecture/`. |
-| `/review` | **Claude Code's bundled** review — the alias of its `/code-review`, which Claude Code Game Studios' skill shadows | Reviewing a pull request or a plain diff for correctness bugs, with no knowledge of Claude Code Game Studios' design documents or gates. |
+| `/game-code-review` | **Claude Code Game Studios'** review | Review of a diff or files against this project's own standards (instruction files, path rules, technical preferences, the control manifest), its ADRs, the spec it implements (a story, an OpenSpec change or an issue) and per-element hot-path cost. Knows about ADRs, stories and `docs/architecture/`. |
+| `/review` or `/code-review` | **Claude Code's bundled** review (`/review` is the alias of its `/code-review`), or your own personal skill called `code-review` | Reviewing a pull request or a plain diff for correctness bugs, with no knowledge of Claude Code Game Studios' design documents or gates. |
 
 Both are useful; they answer different questions. Reach for the Claude Code Game Studios one during
 `/dev-story` and before `/story-done`, because it checks the things the gates

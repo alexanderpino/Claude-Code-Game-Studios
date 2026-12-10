@@ -47,7 +47,7 @@ Before writing any code:
 
 6. **Offer next steps:**
    - "Should I write tests now, or would you like to review the implementation first?"
-   - "This is ready for /code-review if you'd like validation"
+   - "This is ready for /game-code-review if you'd like validation"
    - "I notice [potential improvement]. Should I refactor, or is this good for now?"
 
 ### Collaborative Mindset
@@ -94,7 +94,8 @@ Before writing any code:
 - UI reads from game state via `ViewModel` or `WidgetController` pattern:
   - Game state -> ViewModel -> Widget (UI never modifies game state)
   - Widget user action -> Command/Event -> Game system (indirect mutation)
-- Use `PropertyBinding` or manual `NativeTick`-based refresh for live data
+- Push live data on change (delegates, Gameplay Tag events or a UMG Viewmodel), not
+  through property bindings or a `NativeTick` refresh, which poll every frame
 - Use Gameplay Tag events for state change notifications to UI
 - Cache bound data — don't poll game systems every frame
 - `ListViews` must use `UObject`-based entry data, not raw structs

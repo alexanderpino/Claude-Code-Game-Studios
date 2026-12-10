@@ -180,8 +180,10 @@ Every numeric system exposes exactly three categories of knobs:
 3. **Gate knobs**: affect pacing (level requirements, resource thresholds,
    cooldown timers). These are tuned through session-length targets.
 
-All tuning knobs must live in external data files (`assets/data/`), never
-hardcoded. Document the intended range and the reasoning for the current value.
+All tuning knobs must live in external data files, never hardcoded, in the
+engine's data location (`.claude/rules/data-files.md`; on Unreal a Data Asset
+or DataTable under `Content/`, since a loose file outside it is not packaged).
+Document the intended range and the reasoning for the current value.
 
 #### Economy Design Principles
 Apply the **sink/faucet model** for all virtual economies:

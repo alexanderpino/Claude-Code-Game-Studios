@@ -9,9 +9,13 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shared_hunks import RENAMED_SKILL_DIRS, SKILLS_DIR, base_path, renamed_skill_text  # noqa: E402
+from grounded_corrections import corrected_base  # noqa: E402
 # The base release the engine-support change is measured against
 # (docs/research/aaa-engine-support-2026/fix-plan.md, "Baselines").
 BASE_RELEASE = "abc0de7"
@@ -48,10 +52,13 @@ def lf_sha256(data):
 
 
 def base_release_file(path):
-    """The file's text at BASE_RELEASE, or None when the commit is absent."""
-    result = subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_RELEASE}:{path}"],
+    """The file's text at BASE_RELEASE, or None when the commit is absent. A
+    file in a renamed skill folder (shared_hunks.RENAMED_SKILL_DIRS, fix plan
+    AM42) is read from the folder's base name. The text carries the grounded
+    corrections recorded for the path (grounded_corrections, fix plan AM43)."""
+    result = subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_RELEASE}:{base_path(path)}"],
                             capture_output=True)
-    return result.stdout.decode("utf-8") if result.returncode == 0 else None
+    return corrected_base(path, result.stdout.decode("utf-8")) if result.returncode == 0 else None
 
 
 def custom_scoped_catalog_steps(catalog_text):
@@ -484,8 +491,10 @@ PROTOTYPER_AGENT = ".claude/agents/prototyper.md"
 # R12. The technical sections this plan adds, enumerated because "a section
 # added by this plan" cannot be derived from an uncommitted tree. Phase 7
 # extends it with every section it adds (.claude/rules/skill-authoring.md:76-79).
-# Fix 3.4: the two network-code.md bullets the Custom section scopes.
-NETWORK_MANDATE_OPENINGS = ("- Server is AUTHORITATIVE", "- Client predicts locally")
+# Fix 3.4: the two network-code.md bullets the Custom section scopes, by the
+# opening words of their AM43 correction (finding A5: each now names the
+# client-server model it applies to).
+NETWORK_MANDATE_OPENINGS = ("- Client-server: the server is AUTHORITATIVE", "- Client-server: the client predicts")
 LEDGER_DIR = "docs/research/aaa-engine-support-2026"
 MAX_QUOTE_WORDS = 25
 TECHNICAL_SECTIONS = [
@@ -968,10 +977,17 @@ def frontmatter(text):
 
 
 def base_release_names(directory):
-    """Entry names (file stems) under a directory at BASE_RELEASE, or None."""
+    """Entry names (file stems) under a directory at BASE_RELEASE, or None. A
+    renamed skill folder (fix plan AM42) is listed under its current name: it is
+    a base skill, not a new one."""
     listing = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only", BASE_RELEASE, directory + "/"],
                              capture_output=True, text=True)
-    return {Path(p).stem for p in listing.stdout.split()} if listing.returncode == 0 else None
+    if listing.returncode != 0:
+        return None
+    names = {Path(p).stem for p in listing.stdout.split()}
+    if directory.rstrip("/") == SKILLS_DIR.rstrip("/"):
+        names = {RENAMED_SKILL_DIRS.get(name, name) for name in names}
+    return names
 
 
 def custom_hierarchy():
@@ -2078,7 +2094,7 @@ class EngineSupportContracts(unittest.TestCase):
     def test_code_review_lens_derives_rules_from_layout(self):
         # R5: no static path -> rule table; rules come from the layout, and an
         # unmapped path is reported, never reviewed from memory.
-        text = read(".claude/skills/code-review/references/lens-engine.md")
+        text = read(".claude/skills/game-code-review/references/lens-engine.md")
         custom = re.search(r"^## Custom engine.*?(?=^## |\Z)", text, re.M | re.S)
         self.assertIsNotNone(custom)
         self.assertIn("custom-engine-layout.md", custom[0])
@@ -2115,8 +2131,8 @@ class EngineSupportContracts(unittest.TestCase):
                 self.assertEqual({r["line"] for rank, r in ranks if rank == top}, {row["line"]},
                                  "two rows tie for the owner: table order decides")
                 self.assertEqual({r for hit in layout_rows_for(path, rows) for r in row_rules(hit)}, rules)
-        for reader in (".claude/skills/code-review/references/lens-engine.md",
-                       ".claude/skills/code-review/SKILL.md",
+        for reader in (".claude/skills/game-code-review/references/lens-engine.md",
+                       ".claude/skills/game-code-review/SKILL.md",
                        ".claude/skills/perf-regression-triage/references/bisect-and-bug.md"):
             with self.subTest(reader=reader):
                 self.assertIn("precedence rule", " ".join(read(reader).split()), "the reader does not cite the layout precedence rule")
@@ -2173,11 +2189,13 @@ class EngineSupportContracts(unittest.TestCase):
     def assert_only_custom_blocks_added(self, path):
         """The file differs from the base release only by added blocks that
         name Custom (the plan's "Baselines": these files are untouched by the
-        reviewed change, so base is their baseline)."""
+        reviewed change, so base is their baseline). Base is read with the
+        AM42 skill rename (renamed_skill_text): a line naming the renamed skill
+        may differ by that and nothing else."""
         base = base_release_file(path)
         if base is None:
             self.skipTest(f"base release {BASE_RELEASE} is not in this clone")
-        self.assertEqual(added_block_violations(base, read(path)), [])
+        self.assertEqual(added_block_violations(renamed_skill_text(base), read(path)), [])
 
     def test_start_names_custom_engine(self):
         # Fix 4.9 (B9): /start offers web unless another engine is named, and
@@ -2257,12 +2275,12 @@ class EngineSupportContracts(unittest.TestCase):
         # verdict's NOT ASSESSED reasons, so a review with one unmapped path
         # cannot be APPROVED.
         token = "no layout row"
-        lens = read(".claude/skills/code-review/references/lens-engine.md")
+        lens = read(".claude/skills/game-code-review/references/lens-engine.md")
         trigger = next((p for p in re.split(r"\n\s*\n", lens)
                         if "makes the result `not_assessed`" in " ".join(p.split())), "")
         self.assertTrue(trigger, "the lens has no not_assessed trigger paragraph")
         self.assertIn(token, " ".join(trigger.split()))
-        skill = read(".claude/skills/code-review/SKILL.md")
+        skill = read(".claude/skills/game-code-review/SKILL.md")
         reasons = re.search(r"^- \*\*NOT ASSESSED\*\*.*?(?=^- \*\*|^\S)", skill, re.M | re.S)
         self.assertIsNotNone(reasons, "the verdict list has no NOT ASSESSED entry")
         self.assertIn(token, " ".join(reasons[0].split()))
@@ -2312,9 +2330,10 @@ class EngineSupportContracts(unittest.TestCase):
     def test_network_rule_scopes_authority_on_custom(self):
         # Fix 3.4 (owner answer 5.2 part 2): the Custom section scopes the
         # authority mandate by the ADR's replication model; the two mandate
-        # bullets (:15 and :17 in this file) stay exactly as at the base release,
-        # above the Custom section. Base numbers them differently (its
-        # frontmatter is shorter), so they are found by their opening words.
+        # bullets stay exactly as at the base release with its AM43 corrections
+        # (base_release_file), above the Custom section. Base numbers them
+        # differently (its frontmatter is shorter), so they are found by their
+        # opening words.
         path = ".claude/rules/network-code.md"
         text = read(path)
         custom = re.search(r"^## On a Custom engine.*?(?=^## |\Z)", text, re.M | re.S)

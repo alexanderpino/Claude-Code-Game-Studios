@@ -39,15 +39,17 @@ visual quality, performance, and cross-platform compatibility.
 - Document the target platform and complexity budget for each shader
 - Use appropriate precision: `half`/`mediump` on mobile where full precision isn't needed
 - Minimize texture samples in fragment shaders
-- Avoid dynamic branching in fragment shaders — use `step()`, `smoothstep()` and
-  `mix()` (Godot, GLSL) or `lerp()` (HLSL: Unity, Unreal)
-- Custom engine (`engine.name: Custom`): the dynamic-branching bullet above is
-  for the other engines; a runtime branch or a permutation is chosen per
-  feature, see "A project's own engine" below
-- No texture reads inside loops
-- Custom engine (`engine.name: Custom`): the "No texture reads inside loops"
-  bullet above is for the other engines; a loop that samples textures is
-  allowed under the limits in "A project's own engine" below
+- Branch or go branchless per case, from a GPU capture: a dynamic branch skips the
+  work it guards (an unlit pixel, a zero weight), while `step()`, `smoothstep()` and
+  `mix()` (Godot, GLSL) or `lerp()` (HLSL: Unity, Unreal) compute both sides
+- Inside a branch or loop whose path can differ between neighbouring pixels, take no
+  sample that needs implicit gradients: compute the UVs and their gradients before
+  it, then sample with an explicit LOD or gradients (`textureLod()`/`textureGrad()`,
+  `SampleLevel()`/`SampleGrad()`)
+- Custom engine (`engine.name: Custom`): besides a runtime branch, a permutation
+  is an option, chosen per feature; see "A project's own engine" below
+- A loop that samples textures (a blur kernel, a ray march) has a fixed or capped
+  sample count; its cost grows with that count and is measured with a GPU capture
 - Two-pass approach for blur effects (horizontal then vertical)
 
 ## Cross-Platform

@@ -11,7 +11,7 @@ each acceptance criterion (automatically, by batched `AskUserQuestion`, or as
 traceability table, checks test evidence, and checks GDD/ADR/manifest/scope
 deviations (categorised BLOCKING / ADVISORY / OUT OF SCOPE). Review mode then
 decides the QA coverage gate (QL-TEST-COVERAGE) and the code review step
-(LP-CODE-REVIEW in `full`, a `/code-review` question in `lean`, a noted skip in
+(LP-CODE-REVIEW in `full`, a `/game-code-review` question in `lean`, a noted skip in
 `solo`). It produces a COMPLETE / COMPLETE WITH NOTES / NOT ASSESSED / BLOCKED
 verdict and, only after an `AskUserQuestion` choice, updates the story file,
 optionally appends to `docs/tech-debt-register.md`, and surfaces the next story —
@@ -83,7 +83,7 @@ Fixture defaults.
    retained path
 6. No deviations
 7. Phase 4b notes "QL-TEST-COVERAGE skipped — Lean mode."
-8. Phase 5 (lean) asks "Code review is skipped in lean mode. Did you run `/code-review` on the implemented files?"
+8. Phase 5 (lean) asks "Code review is skipped in lean mode. Did you run `/game-code-review` on the implemented files?"
 9. Completion report with verdict COMPLETE
 10. `AskUserQuestion` "Verification complete. How do you want to proceed?"; on "Close the story", the file is updated
 11. Skill surfaces the next ready stories from the sprint
@@ -93,7 +93,7 @@ Fixture defaults.
 - [ ] Skill reads only the ADR's `## Decision` and `## Consequences` spans, not the whole file
 - [ ] Each criterion is listed with its status (`auto-verified` / `confirmed` / `FAILS` / `DEFERRED`) and appears in a Criterion | Test | Status traceability table
 - [ ] Test evidence is reported as present, without claiming the tests pass
-- [ ] In `lean` mode the skill asks whether `/code-review` was run, and records the answer in the Completion Notes `Code Review:` line
+- [ ] In `lean` mode the skill asks whether `/game-code-review` was run, and records the answer in the Completion Notes `Code Review:` line
 - [ ] The traceability table maps each of AC-1..AC-3 to its test function, with no UNTESTED row
 - [ ] The `Run result:` line is read from the checkpoint (whose **Current task** names this story) and noted with its retained path
 - [ ] Verdict is COMPLETE — every criterion maps to a test, the run was observed and retained, and no deviations exist
@@ -218,13 +218,13 @@ Fixture defaults.
 
 **Assertions (5b):**
 - [ ] LP-CODE-REVIEW does NOT spawn
-- [ ] Skill asks "Did you run `/code-review` on the implemented files?" with the three listed options; all three proceed
+- [ ] Skill asks "Did you run `/game-code-review` on the implemented files?" with the three listed options; all three proceed
 - [ ] "QL-TEST-COVERAGE skipped — Lean mode." is noted
 
 **Case 5c — solo mode:** `--review solo`
 
 **Assertions (5c):**
-- [ ] Neither LP-CODE-REVIEW nor QL-TEST-COVERAGE spawns, and no code-review question is asked
+- [ ] Neither LP-CODE-REVIEW nor QL-TEST-COVERAGE spawns, and no game-code-review question is asked
 - [ ] Output notes "LP-CODE-REVIEW skipped — Solo mode." and "QL-TEST-COVERAGE skipped — Solo mode."
 - [ ] Skill still requires the Phase 7 `AskUserQuestion` before marking the story Complete
 
@@ -305,13 +305,13 @@ Fixture defaults.
 
 **Expected behavior:**
 1. The main path is in `SKILL.md`. At `lean` with no sprint plan and no advisory deviation, none of the three reference files applies, and the run reads none of them
-2. Phase 6 asks the lean `/code-review` question without loading `references/review-gates.md`
+2. Phase 6 asks the lean `/game-code-review` question without loading `references/review-gates.md`
 3. Variant: at `full`, the run reads `references/review-gates.md` at Phase 6, before either gate agent starts; on "Close and log as tech debt" it reads `references/tech-debt-row.md` before writing the row; with the sprint plan, it reads `references/sprint-next.md` at Phase 8, before naming Next Up
 
 **Assertions:**
 - [ ] Lean, no sprint plan: the transcript shows no read of any `references/*.md` file
 - [ ] Variant: each reference file is read before the step it holds begins, never at the start of the run
-- [ ] The resolved settings (`review_mode`, `workflow`, `qa.level`, `automation`) still govern every step: lean still asks the `/code-review` question, and Phase 7 still asks before editing the story file
+- [ ] The resolved settings (`review_mode`, `workflow`, `qa.level`, `automation`) still govern every step: lean still asks the `/game-code-review` question, and Phase 7 still asks before editing the story file
 
 ---
 

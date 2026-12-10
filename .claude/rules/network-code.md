@@ -12,9 +12,13 @@ paths:
 
 # Network Code Rules
 
-- Server is AUTHORITATIVE for all gameplay-critical state — never trust the client
+- Client-server: the server is AUTHORITATIVE for all gameplay-critical state — never
+  trust the client. Under deterministic lockstep or rollback no peer is the authority:
+  each peer steps the whole simulation from inputs it validates. Which model the game
+  uses is a recorded project decision
 - All network messages must be versioned for forward/backward compatibility
-- Client predicts locally, reconciles with server — implement rollback for mispredictions
+- Client-server: the client predicts locally and reconciles with the server, re-applying
+  its unacknowledged inputs over each correction
 - Handle disconnection, reconnection, and host migration gracefully
 - Rate-limit all network logging to prevent log flooding
 - All networked values must specify replication strategy: reliable/unreliable, frequency, interpolation

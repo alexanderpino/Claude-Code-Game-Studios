@@ -15,7 +15,7 @@ and a missing `design/accessibility-requirements.md` is carried forward as
 `Accessibility: NOT ASSESSED`. Uses `AskUserQuestion` at each phase transition.
 Delegates all file writes to sub-agents and sub-skills (`/ux-design`,
 `ui-programmer`). Produces a summary report with verdict COMPLETE / BLOCKED and
-handoffs to `/ux-review`, `/code-review`, `/team-polish`.
+handoffs to `/ux-review`, `/game-code-review`, `/team-polish`.
 
 ---
 
@@ -27,7 +27,7 @@ handoffs to `/ux-review`, `/code-review`, `/team-polish`.
 - [ ] File Write Protocol: sub-agents write under the bounded exception (named path, new artifact under `production/`, `docs/` or `tests/`, gated phase) and ask outside it; sub-skills (`/ux-design`) ask before writing; the orchestrator does not write files directly; implementation files (code, shaders, audio, assets) are outside it — each agent lists the files it will create or change, and the skill asks once for the set before any is written
 - [ ] Names a destination per agent under `production/ui/[feature-name]/`: `visual-design.md` (art-director, Phase 2), `engine-notes.md` (engine UI specialist), `review-[agent].md` (each Phase 4 reviewer, one file each)
 - [ ] Defines a phase gate as a decision point the pipeline itself lists, whatever the `automation` mode, and claims no director spawn at phase gates
-- [ ] Has a next-step handoff at the end (references `/ux-review`, `/code-review`, `/team-polish`)
+- [ ] Has a next-step handoff at the end (references `/ux-review`, `/game-code-review`, `/team-polish`)
 - [ ] Error Recovery Protocol section is present: verify a named artifact is on disk, surface BLOCKED immediately, always produce a partial report, full procedure (surface → assess → options → partial report) in `.claude/docs/error-recovery-protocol.md`
 - [ ] Uses `AskUserQuestion` at phase transitions for user approval before proceeding (`collaborative` mode)
 - [ ] Phase 0 resolves `team.size`, and the skill requires a one-line active-set announcement before any spawn
@@ -85,7 +85,7 @@ Fixture defaults.
 - [ ] At `team.size: studio`, Phase 4's prompts are adversarial and the summary report says the adversarial pass ran
 - [ ] All file writes delegated to sub-agents and sub-skills
 - [ ] Verdict COMPLETE in final summary report
-- [ ] Next steps include `/ux-review`, `/code-review`, `/team-polish`
+- [ ] Next steps include `/ux-review`, `/game-code-review`, `/team-polish`
 
 ---
 
@@ -258,7 +258,7 @@ Fixture defaults.
 - [ ] Error Recovery Protocol followed: surface → assess → offer options → partial report
 - [ ] Partial report always produced even when agents are BLOCKED
 - [ ] Verdict is one of COMPLETE / BLOCKED
-- [ ] Next steps present at end: `/ux-review`, `/code-review`, `/team-polish`
+- [ ] Next steps present at end: `/ux-review`, `/game-code-review`, `/team-polish`
 
 ---
 

@@ -1768,7 +1768,7 @@ whole project goes to `technical-director`.
 | Command | Purpose | Phase |
 |---------|---------|-------|
 | `/design-review` | Validate GDD against 8-section standard | 1-2 |
-| `/code-review` | Architectural code review | 5+ |
+| `/game-code-review` | Review a change against the project's standards, ADRs and spec | 5+ |
 | `/balance-check` | Game balance formula analysis | 5-6 |
 | `/asset-audit` | Asset naming, format, size verification | 6 |
 | `/asset-spec` | Per-asset visual specs and AI generation prompts | 5-6 |
@@ -1899,7 +1899,7 @@ whole project goes to `technical-director`.
 ```
 1. /hotfix "description of the issue"
 2. Fix is implemented on hotfix branch
-3. /code-review the fix
+3. /game-code-review the fix
 4. Run tests
 5. /release-checklist for hotfix build
 6. Deploy and backport
@@ -1983,7 +1983,7 @@ whole project goes to `technical-director`.
 7. **Run `/design-review` before handing designs to programmers.** This
    catches incomplete specs early, saving rework.
 
-8. **Run `/code-review` after every major feature.** Catch architectural
+8. **Run `/game-code-review` after every major feature.** Catch architectural
    issues before they propagate.
 
 9. **Prototype risky mechanics first.** A day of prototyping can save a week

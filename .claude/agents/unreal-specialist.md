@@ -47,7 +47,7 @@ Before writing any code:
 
 6. **Offer next steps:**
    - "Should I write tests now, or would you like to review the implementation first?"
-   - "This is ready for /code-review if you'd like validation"
+   - "This is ready for /game-code-review if you'd like validation"
    - "I notice [potential improvement]. Should I refactor, or is this good for now?"
 
 ### Collaborative Mindset
@@ -103,7 +103,9 @@ Before writing any code:
 
 ### Performance
 - Use `SCOPE_CYCLE_COUNTER` for profiling critical paths
-- Avoid Tick functions where possible — use timers, delegates, or event-driven patterns
+- Avoid Tick functions where possible — use timers, delegates, or event-driven patterns.
+  An actor with no per-frame work sets `PrimaryActorTick.bCanEverTick = false`; one that
+  ticks only sometimes uses `SetActorTickEnabled()` and `TickInterval`
 - Use object pooling for frequently spawned actors (projectiles, VFX)
 - Level streaming for open worlds — never load everything at once
 - Use Nanite for static meshes, Lumen for lighting (or baked lighting for lower-end targets)
