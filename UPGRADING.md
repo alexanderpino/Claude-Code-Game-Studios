@@ -250,7 +250,10 @@ keep your own engine lines. `.claude/settings.json` is not safe to overwrite: ad
 the deny rules of the Permissions row above to your own copy.
 `.claude/agent-models.yaml` is new: take it. Once you have added `overrides:`
 of your own, keep your copy when you upgrade, take a new release's `tiers:` and
-`agents:` lines, and run `bash .claude/scripts/agent-models.sh sync`.
+`agents:` lines, and run `bash .claude/scripts/agent-models.sh sync`. Or keep
+them in `project.yaml` under `agent_models:` (fix plan AM45), which an upgrade
+never overwrites, take the new table whole and run `sync`; that block also sets
+each agent's `maxTurns:` (`effects-map.md` § agent_models).
 
 ### Files: Delete
 

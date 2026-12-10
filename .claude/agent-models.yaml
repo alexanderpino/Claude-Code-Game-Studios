@@ -14,6 +14,9 @@
 #            file does and which skills and gates start it, not its name; the
 #            comment says which way a role would move and on what.
 # overrides: per-project changes, one line per agent; they win over `agents:`.
+#            A project that copies the framework over .claude/ keeps its own in
+#            project.yaml's `agent_models:` block instead, which wins over these
+#            and also sets maxTurns (fix plan AM45, effects-map.md § agent_models).
 #            `session` restores the old behaviour for one role: `model: inherit`
 #            and no `effort:` line, so it runs on the session's model and effort.
 #

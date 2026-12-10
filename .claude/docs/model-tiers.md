@@ -102,6 +102,13 @@ session's level, and nobody chose the level it got. To give one role the session
 effort again, add `<agent>: session` under `overrides:` in the table and run
 `sync`. Another tier, `fable-high` for example, works the same way.
 
+A project that copies the framework over its `.claude/` keeps its overrides in
+`project.yaml` instead, under `agent_models:` (fix plan AM45): its `overrides:`
+win over the table's, and its `max_turns:` sets each agent's `maxTurns:` (one
+value for roles that may run Bash, one for the rest, or one per role). A copy
+never overwrites `project.yaml`; run `sync` after it. `effects-map.md` §
+agent_models has the grammar.
+
 When a subagent cannot finish, the session that started it may start it again
 one tier up: `.claude/docs/escalation-ladder.md`. The tiers, in the table's
 order, are that ladder.
