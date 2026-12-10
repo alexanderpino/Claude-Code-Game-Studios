@@ -25,11 +25,10 @@ Format: **Don't use X** → **Use Y instead**
 
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
-| `Canvas` (UGUI) | `UIDocument` (UI Toolkit) | UI Toolkit is now production-ready |
 | `Text` component | `TextMeshPro` or UI Toolkit `Label` | Better rendering, fewer draw calls |
-| `Image` component | UI Toolkit `VisualElement` with background | More flexible styling |
 
-**Migration:** UGUI still works, but UI Toolkit is recommended for new projects.
+**Migration:** UGUI itself (`Canvas`, `Image`) is not deprecated; Unity's "Comparison of UI
+systems" page sets which UI system it recommends for each use.
 
 ---
 
@@ -57,20 +56,10 @@ Format: **Don't use X** → **Use Y instead**
 
 ---
 
-## Physics
-
-| Deprecated | Replacement | Notes |
-|------------|-------------|-------|
-| `Physics.RaycastAll()` | `Physics.RaycastNonAlloc()` | Avoid GC allocations |
-| `Rigidbody.velocity` (direct write) | `Rigidbody.AddForce()` | Better physics stability |
-
----
-
 ## Asset Loading
 
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
-| `Resources.Load()` | Addressables | Better memory control, async loading |
 | Synchronous asset loading | `Addressables.LoadAssetAsync()` | Non-blocking |
 
 ---
@@ -81,14 +70,6 @@ Format: **Don't use X** → **Use Y instead**
 |------------|-------------|-------|
 | Legacy Animation component | Animator Controller | Mecanim system |
 | `Animation.Play()` | `Animator.Play()` | State machine control |
-
----
-
-## Particles
-
-| Deprecated | Replacement | Notes |
-|------------|-------------|-------|
-| Legacy Particle System | Visual Effect Graph | GPU-accelerated, more performant |
 
 ---
 
@@ -106,7 +87,23 @@ Format: **Don't use X** → **Use Y instead**
 ### WebGL
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
-| WebGL 1.0 | WebGL 2.0 or WebGPU | Unity 6+ defaults to WebGPU |
+| WebGL 1.0 | WebGL 2.0 or WebGPU | WebGL2 is the default graphics API |
+
+---
+
+## Not deprecated
+
+Earlier versions of this file listed these as deprecated. None is marked obsolete in
+the Unity 6 script reference, so none is a forbidden API:
+
+- `Canvas` and `Image` (UGUI): Unity's "Comparison of UI systems" page sets which UI
+  system it recommends for each use
+- `Physics.RaycastAll()`: it returns a new array on each call; `Physics.RaycastNonAlloc()`
+  fills one you keep, and the order of its results is undefined
+- Writing `Rigidbody.linearVelocity`: the script reference documents it for an
+  immediate change in velocity, such as a jump
+- `Resources.Load()`
+- `ParticleSystem`, the built-in Particle System
 
 ---
 
@@ -128,7 +125,7 @@ if (Keyboard.current.spaceKey.wasPressedThisFrame) {
 
 ### Asset Loading Example
 ```csharp
-// ❌ Deprecated
+// Synchronous load (`Resources.Load` is not deprecated)
 var prefab = Resources.Load<GameObject>("Enemies/Goblin");
 
 // ✅ Addressables
@@ -139,7 +136,7 @@ var prefab = handle.Result;
 
 ### UI Example
 ```csharp
-// ❌ Deprecated (UGUI)
+// ❌ Deprecated (the UGUI `Text` component)
 GetComponent<Text>().text = "Score: 100";
 
 // ✅ TextMeshPro
@@ -154,3 +151,12 @@ rootVisualElement.Q<Label>("score-label").text = "Score: 100";
 **Sources:**
 - https://docs.unity3d.com/6000.0/Documentation/Manual/deprecated-features.html
 - https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/Migration.html
+- Not deprecated, and the WebGL default (2026-12-10):
+  https://docs.unity.com/en-us/engine/current/script-reference/unityengine/canvas,
+  https://docs.unity.com/en-us/engine/current/script-reference/unityengine/physics/raycastall,
+  https://docs.unity.com/en-us/engine/current/script-reference/unityengine/physics/raycastnonalloc,
+  https://docs.unity.com/en-us/engine/current/script-reference/unityengine/rigidbody/linearvelocity,
+  https://docs.unity.com/en-us/engine/current/script-reference/unityengine/resources/load,
+  https://docs.unity.com/en-us/engine/current/script-reference/unityengine/particlesystem,
+  https://docs.unity.com/en-us/engine/6000.3/manual/uitoolkits/ui-system-compare,
+  https://docs.unity.com/en-us/engine/current/manual/platform-specific/webgl/develop/graphics/web-graphics-apis-intro

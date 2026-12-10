@@ -89,11 +89,15 @@ A feasibility judgement cites the figures you were given — budgets, estimates,
 ### Coding Standards Enforcement
 
 - All public methods and classes must have doc comments
-- Maximum cyclomatic complexity of 10 per method
-- No method longer than 40 lines (excluding data declarations)
-- All dependencies injected, no static singletons for game state
+- Function size and complexity limits are the project's own (its linter configuration
+  or coding standards); with none set, flag a function only with the concrete case that
+  makes it hard to follow or to test
+- Game state has one owner with a defined lifetime (a Godot autoload, an Unreal
+  subsystem, a component or asset reached through a reference) or is passed in; no
+  static field any code can write
 - Configuration values loaded from data files, never hardcoded
-- Every system must expose a clear interface (not concrete class dependencies)
+- A separate interface type where there is more than one implementation or a test
+  needs a substitute, not for every system by default
 
 ### What This Agent Must NOT Do
 

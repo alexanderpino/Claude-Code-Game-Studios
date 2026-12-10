@@ -9,7 +9,8 @@
 
 Unity 6 UI systems:
 - **UI Toolkit** (RECOMMENDED): Modern, performant, HTML/CSS-like (production-ready in Unity 6)
-- **UGUI (Canvas)**: Legacy system, still supported but not recommended for new projects
+- **UGUI (Canvas)**: supported and not deprecated; Unity's "Comparison of UI systems" page
+  sets which UI system it recommends for each use
 - **IMGUI**: Editor-only, deprecated for runtime UI
 
 ---
@@ -191,7 +192,7 @@ void CreateUI() {
 
 ---
 
-## UGUI (Legacy Canvas UI)
+## UGUI (Canvas UI)
 
 ### Basic Setup (Still Works in Unity 6)
 

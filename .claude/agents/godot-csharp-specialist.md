@@ -339,7 +339,8 @@ public override void _Ready()
 }
 ```
 
-Maximum inheritance depth: 3 levels after `GodotObject`.
+Maximum inheritance depth: 3 levels of the project's own classes below the engine class
+they extend (`CharacterBody2D` alone sits 6 levels below `GodotObject`).
 
 ## Performance
 
@@ -365,7 +366,8 @@ Note: `_Process(double delta)` uses `double` in Godot 4 C# — cast to `float` w
 - Keep in C#: complex game systems, data processing, AI, anything unit-tested
 - Keep in GDScript: scenes needing fast iteration, level/cutscene scripts, simple behaviors
 - At the boundary: prefer signals over direct cross-language method calls
-- Avoid `GodotObject.Call()` (string-based) — define typed interfaces instead
+- A GDScript method is called from C# through `GodotObject.Call()` (string-based): keep
+  each such call in one typed C# wrapper, not spread through the code
 - Threshold for C# → GDExtension: if a method runs >1000 times per frame AND profiling shows it is a bottleneck, consider GDExtension (C++/Rust). C# is already significantly faster than GDScript — escalate to GDExtension only under measured evidence
 
 ## Common C# Godot Anti-Patterns

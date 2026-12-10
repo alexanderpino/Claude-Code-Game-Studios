@@ -100,20 +100,6 @@ Check `Physics.defaultSolverIterations` if you rely on old behavior.
 
 ## LOW RISK — Deprecations (Still Functional)
 
-### UGUI (Legacy UI)
-**Status:** Deprecated but supported
-**Replacement:** UI Toolkit
-
-UGUI still works but UI Toolkit is recommended for new projects.
-
----
-
-### Legacy Particle System
-**Status:** Deprecated
-**Replacement:** Visual Effect Graph (VFX Graph)
-
----
-
 ### Old Animation System
 **Status:** Deprecated
 **Replacement:** Animator Controller (Mecanim)

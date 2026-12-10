@@ -33,8 +33,10 @@ On any other engine, ignore this file.
   bones are processed in an order derived from stable IDs. Never iterate a hash
   map in a step, and never let a parallel reduction combine results in
   completion order — partition the work, then combine in partition order
-- Floating-point behaviour is pinned per target and recorded in an ADR: no
-  fast-math, FP contraction off per compiler (GCC/Clang `-ffp-contract=off`;
+- Where results must match across builds or machines (lockstep, replays shared
+  between targets; `ecs-math-code.md`), floating-point behaviour is pinned per
+  target and recorded in an ADR: no fast-math, FP contraction off per compiler
+  (GCC/Clang `-ffp-contract=off`;
   MSVC from VS 2022 `/fp:precise` without `/fp:contract`; clang-cl
   `/fp:precise` plus `/clang:-ffp-contract=off`, or `/fp:strict`; confirm the
   effective flags in `compile_commands.json`), the same

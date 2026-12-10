@@ -210,13 +210,16 @@ void fragment() {
 ### Shader Complexity
 - Minimize texture samples in fragment shaders — each sample is expensive on mobile
 - Use `hint_default_white` / `hint_default_black` for optional textures
-- Avoid dynamic branching in fragment shaders — use `mix()` and `step()` instead
+- Branch or use `mix()`/`step()` per case, from a GPU capture: a branch skips the work it
+  guards. Inside a branch or loop that can differ between neighbouring pixels, sample
+  with `textureLod()` or `textureGrad()`, not `texture()`
 - Pre-compute expensive operations in the vertex shader when possible
 - Use LOD materials: simplified shaders for distant objects
 
 ### Render Budgets
-- Total frame GPU budget: 16.6ms (60 FPS) or 8.3ms (120 FPS)
-- Allocation targets:
+- Total frame GPU budget: `performance.frame_budget_ms` (16.6ms at 60 FPS, 8.3ms at 120 FPS)
+- Allocation targets, an example for a 16.6ms frame (at 8.3ms their minimums alone
+  exceed the frame, so the project sets its own split):
   - Geometry rendering: 4-6ms
   - Lighting: 2-3ms
   - Shadows: 2-3ms
@@ -225,9 +228,11 @@ void fragment() {
   - UI: < 1ms
 
 ## Common Shader Anti-Patterns
-- Texture reads in a loop (exponential cost)
+- Texture reads in a loop with an uncapped or data-dependent count (cost grows linearly
+  with the count)
 - Full precision (`highp`) everywhere on mobile (use `mediump`/`lowp` where possible)
-- Dynamic branching on per-pixel data (unpredictable on GPUs)
+- `texture()` inside a branch or loop that varies per pixel (its implicit gradients are
+  undefined there; use `textureLod()` or `textureGrad()`)
 - Not using mipmaps on textures sampled at varying distances (aliasing + cache thrashing)
 - Overdraw from transparent objects without depth pre-pass
 - Post-processing effects that sample the screen texture multiple times (blur should use two-pass)

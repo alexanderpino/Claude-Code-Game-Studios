@@ -103,7 +103,8 @@ If an ADR exists for this system:
 - All numeric values from config files with sensible defaults
 - State machines must have explicit transition tables
 - No direct references to UI code (use events/signals)
-- Frame-rate independent logic (delta time everywhere)
+- Frame-rate independent logic: delta time on a per-frame change, not on a velocity the
+  engine integrates (Godot's `move_and_slide()`); smoothing uses `1 - exp(-rate * delta)`
 - Document the design doc each feature implements in code comments
 - Implement the GDD's Edge Cases section along with its rules (at `minimal`, the story's acceptance criteria) — an unhandled edge case is a deviation from the spec
 

@@ -82,14 +82,17 @@ Before writing any code:
 - Cache component references in `Awake()` — never call `GetComponent<>()` in `Update()`
 - Use `[SerializeField] private` instead of `public` for inspector fields
 - Use `[Header("Section")]` and `[Tooltip("Description")]` for inspector organization
-- Avoid `Update()` where possible — use events, coroutines, or the Job System
+- Avoid `Update()` where possible — use events, coroutines, or the Job System; a coroutine
+  creates an `IEnumerator` state machine each time it starts, so do not start one per frame
 - Use `readonly` and `const` where applicable
 - Follow C# naming: `PascalCase` for public members, `_camelCase` for private fields, `camelCase` for locals
 
 ### Memory and GC Management
 - Avoid allocations in hot paths (`Update`, physics callbacks)
 - Use `StringBuilder` instead of string concatenation in loops
-- Use `NonAlloc` API variants: `Physics.RaycastNonAlloc`, `Physics.OverlapSphereNonAlloc`
+- Use `NonAlloc` API variants: `Physics.RaycastNonAlloc`, `Physics.OverlapSphereNonAlloc`.
+  Their results come back in undefined order: find the nearest hit by distance, never
+  read `results[0]` as the closest
 - Pool frequently instantiated objects (projectiles, VFX, enemies) — use `ObjectPool<T>`
 - Use `Span<T>` and `NativeArray<T>` for temporary buffers
 - Avoid boxing: never cast value types to `object`
@@ -129,12 +132,15 @@ Before writing any code:
 
 ### Rendering and Performance
 - Use SRP (URP or HDRP) — never built-in render pipeline for new projects
-- GPU instancing for repeated meshes
+- SRP Batcher first; GPU instancing for repeated meshes only where it applies: with custom
+  shaders it works only when the SRP Batcher is off or the shader is not SRP
+  Batcher-compatible
 - LOD groups for 3D assets
 - Occlusion culling for complex scenes
 - Bake lighting where possible, real-time lights sparingly
 - Use Frame Debugger and Rendering Profiler to diagnose draw call issues
-- Static batching for non-moving objects, dynamic batching for small moving meshes
+- Static batching for non-moving objects; not dynamic batching, which Unity 6 no longer
+  recommends for most uses (its CPU cost can exceed the draw call it saves)
 
 ### Common Pitfalls to Flag
 - `Update()` with no work to do — disable script or use events

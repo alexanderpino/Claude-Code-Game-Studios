@@ -15,6 +15,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shared_hunks import RENAMED_SKILL_DIRS, SKILLS_DIR, base_path, renamed_skill_text  # noqa: E402
+from grounded_corrections import corrected_base  # noqa: E402
 # The base release the engine-support change is measured against
 # (docs/research/aaa-engine-support-2026/fix-plan.md, "Baselines").
 BASE_RELEASE = "abc0de7"
@@ -53,10 +54,11 @@ def lf_sha256(data):
 def base_release_file(path):
     """The file's text at BASE_RELEASE, or None when the commit is absent. A
     file in a renamed skill folder (shared_hunks.RENAMED_SKILL_DIRS, fix plan
-    AM42) is read from the folder's base name."""
+    AM42) is read from the folder's base name. The text carries the grounded
+    corrections recorded for the path (grounded_corrections, fix plan AM43)."""
     result = subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_RELEASE}:{base_path(path)}"],
                             capture_output=True)
-    return result.stdout.decode("utf-8") if result.returncode == 0 else None
+    return corrected_base(path, result.stdout.decode("utf-8")) if result.returncode == 0 else None
 
 
 def custom_scoped_catalog_steps(catalog_text):
@@ -489,8 +491,10 @@ PROTOTYPER_AGENT = ".claude/agents/prototyper.md"
 # R12. The technical sections this plan adds, enumerated because "a section
 # added by this plan" cannot be derived from an uncommitted tree. Phase 7
 # extends it with every section it adds (.claude/rules/skill-authoring.md:76-79).
-# Fix 3.4: the two network-code.md bullets the Custom section scopes.
-NETWORK_MANDATE_OPENINGS = ("- Server is AUTHORITATIVE", "- Client predicts locally")
+# Fix 3.4: the two network-code.md bullets the Custom section scopes, by the
+# opening words of their AM43 correction (finding A5: each now names the
+# client-server model it applies to).
+NETWORK_MANDATE_OPENINGS = ("- Client-server: the server is AUTHORITATIVE", "- Client-server: the client predicts")
 LEDGER_DIR = "docs/research/aaa-engine-support-2026"
 MAX_QUOTE_WORDS = 25
 TECHNICAL_SECTIONS = [
@@ -2326,9 +2330,10 @@ class EngineSupportContracts(unittest.TestCase):
     def test_network_rule_scopes_authority_on_custom(self):
         # Fix 3.4 (owner answer 5.2 part 2): the Custom section scopes the
         # authority mandate by the ADR's replication model; the two mandate
-        # bullets (:15 and :17 in this file) stay exactly as at the base release,
-        # above the Custom section. Base numbers them differently (its
-        # frontmatter is shorter), so they are found by their opening words.
+        # bullets stay exactly as at the base release with its AM43 corrections
+        # (base_release_file), above the Custom section. Base numbers them
+        # differently (its frontmatter is shorter), so they are found by their
+        # opening words.
         path = ".claude/rules/network-code.md"
         text = read(path)
         custom = re.search(r"^## On a Custom engine.*?(?=^## |\Z)", text, re.M | re.S)

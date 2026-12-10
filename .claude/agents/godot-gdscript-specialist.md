@@ -208,7 +208,8 @@ Before writing any code:
   @onready var health_component: HealthComponent = %HealthComponent
   @onready var hitbox_component: HitboxComponent = %HitboxComponent
   ```
-- Maximum inheritance depth: 3 levels (after `Node` base)
+- Maximum inheritance depth: 3 levels of the project's own scripts below the engine class
+  they extend (`CharacterBody2D` alone sits 5 levels below `Node`)
 - Use interfaces via `has_method()` or groups for duck-typing
 
 ## Performance
@@ -228,7 +229,8 @@ Before writing any code:
 - Use `StringName` for frequently compared strings (`&"animation_name"`)
 - Avoid `Array.find()` in hot paths — use Dictionary lookups instead
 - Use object pooling for frequently spawned/despawned objects (projectiles, particles)
-- Profile with the built-in Profiler and Monitors — identify frames > 16ms
+- Profile with the built-in Profiler and Monitors — identify frames over
+  `performance.frame_budget_ms`
 - Use typed arrays (`Array[Type]`) — faster than untyped arrays
 
 ### GDScript vs GDExtension Boundary

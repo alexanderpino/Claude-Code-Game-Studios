@@ -47,8 +47,6 @@ Notes column says otherwise.
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
 | Legacy material nodes | Substrate material nodes | Substrate is production-ready in 5.7 and on by default for new projects |
-| Forward shading (default) | Deferred + Lumen | Lumen is default in UE5 |
-| Old lighting workflow | Lumen Global Illumination | Real-time GI |
 
 ---
 
@@ -74,7 +72,6 @@ Notes column says otherwise.
 
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
-| `UGameplayStatics::LoadStreamLevel()` | World Partition streaming | Use Data Layers |
 | Hardcoded input bindings | Enhanced Input system | Rebindable, modular input |
 
 ---
@@ -105,20 +102,26 @@ Notes column says otherwise.
 
 ---
 
-## Networking
-
-| Deprecated | Replacement | Notes |
-|------------|-------------|-------|
-| `DOREPLIFETIME()` (basic) | `DOREPLIFETIME_CONDITION()` | Conditional replication for optimization |
-
----
-
 ## C++ Scripting
 
 | Deprecated | Replacement | Notes |
 |------------|-------------|-------|
 | `TSharedPtr<T>` for UObjects | `TObjectPtr<T>` | UE5 type-safe pointers |
 | Manual RTTI checks | `Cast<T>()` / `IsA<T>()` | Type-safe casting |
+
+---
+
+## Not deprecated
+
+Earlier versions of this file listed these as deprecated:
+
+- Forward shading: Lumen does not support it, and Epic's XR performance guidance uses the
+  forward renderer
+- Static lighting and lightmaps: the lighting a project uses where Lumen does not apply,
+  as under Forward Shading
+- `UGameplayStatics::LoadStreamLevel()`: a current function of the UE 5 API
+- `DOREPLIFETIME()`: the basic pattern in Epic's "Replicate Actor Properties";
+  `DOREPLIFETIME_CONDITION()` adds a condition where one is needed
 
 ---
 
@@ -188,7 +191,6 @@ UNiagaraComponent* NiagaraComp = CreateDefaultSubobject<UNiagaraComponent>(TEXT(
 |---------|------------------|----------------------|
 | **Input** | Enhanced Input | Legacy Input Bindings |
 | **Materials** | Substrate | Legacy Material System |
-| **Lighting** | Lumen + MegaLights | Lightmaps + Limited Lights |
 | **Particles** | Niagara | Cascade |
 | **Audio** | MetaSounds | Sound Cue (for logic) |
 | **World Streaming** | World Partition | World Composition |
@@ -204,3 +206,8 @@ UNiagaraComponent* NiagaraComp = CreateDefaultSubobject<UNiagaraComponent>(TEXT(
 - 5.8 engine headers, read from a UE 5.8.1 install on 2026-10-17: `Engine/Source/Runtime/Core/Public/Logging/LogMacros.h` (`UE_LOGF`); `Engine/Source/Runtime/Core/Public/HAL/Platform.h` (`UE_PLATFORM_*`); `Engine/Source/Programs/UnrealBuildTool/System/CppCompileEnvironment.cs`; `Engine/Plugins/Experimental/RawInput/RawInput.uplugin` and `Engine/Plugins/GameInputWindows/GameInputWindows.uplugin`; `Engine/Plugins/Runtime/GameplayAbilities/Source/GameplayAbilities/Public/ActiveGameplayEffectHandle.h` and `.../Public/Abilities/GameplayAbility.h`; `Engine/Source/Runtime/Engine/Classes/Animation/SmartName.h`
 - https://docs.unrealengine.com/5.7/en-US/deprecated-and-removed-features/
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
+- Not deprecated (2026-12-10):
+  https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine,
+  https://dev.epicgames.com/documentation/en-us/unreal-engine/xr-performance-features-in-unreal-engine,
+  https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UGameplayStatics,
+  https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine

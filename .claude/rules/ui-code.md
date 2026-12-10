@@ -12,11 +12,13 @@ paths:
 
 - UI must NEVER own or directly modify game state — display only, use commands/events to request changes
 - All UI text must go through the localization system — no hardcoded user-facing strings
-- Support both keyboard/mouse AND gamepad input for all interactive elements
+- Support every input method the project targets (Input & Platform in
+  `technical-preferences.md`: keyboard/mouse, gamepad, touch) for all interactive elements
 - All animations must be skippable and respect user motion/accessibility preferences
 - UI sounds trigger through the audio event system, not directly
 - UI must never block the game thread
-- Scalable text and colorblind modes are mandatory, not optional
+- Scalable text and colorblind modes are mandatory, not optional, and no information is
+  conveyed by color alone: pair it with a shape, an icon or text (WCAG 2.2 SC 1.4.1)
 - Test all screens at minimum and maximum supported resolutions
 
 ## On a Custom engine (`engine/ui/`, `game/src/ui/`)

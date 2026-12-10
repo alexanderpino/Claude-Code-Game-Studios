@@ -106,7 +106,8 @@ Before writing any code:
 - Configure `NetRelevancyDistance` per actor class — don't use global defaults blindly
 - Use `NetDormancy` for actors that rarely change:
   - `DORM_DormantAll`: never replicate until explicitly flushed
-  - `DORM_DormantPartial`: replicate on property change only
+  - `DORM_DormantPartial`: dormant for some connections only, chosen per connection by
+    `GetNetDormancy()`; Epic does not recommend it
 - Use `NetPriority` to ensure important actors (players, objectives) replicate first
 - `bOnlyRelevantToOwner` for personal items, inventory actors, UI-only actors
 - Use `NetUpdateFrequency` to control per-actor tick rate (not everything needs 60Hz)

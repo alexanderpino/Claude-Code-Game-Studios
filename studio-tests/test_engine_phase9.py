@@ -20,6 +20,7 @@ from test_engine_support import (  # noqa: E402
     BASE_RELEASE, CUSTOM_ROOTS, FRONTMATTER, RELEASE_NOTE_SECTIONS, ROOT, base_release_file,
     base_release_names, custom_only_glob_root, custom_only_rules, expand, frontmatter, ledger, read)
 from shared_hunks import RENAMED_SKILL_DIRS, SKILLS_DIR, base_path, renamed_skill_text  # noqa: E402
+from grounded_corrections import CORRECTIONS, corrected_base  # noqa: E402
 from test_engine_phase8 import (  # noqa: E402
     SETUP_CUSTOM, SHADER_CUSTOM_SECTION, SHADER_RULE, bullets, custom_agents, section_text)
 from test_engine_scope import (  # noqa: E402
@@ -45,8 +46,11 @@ RECORD_CALLBACK_DEFAULT_REF = re.compile(r"\[&\s*(?:,[^\]]*)?\]\s*\(\s*(?:comman
 CORRECT_LABEL = re.compile(r"^\*\*Correct\b")
 # Item 3: the Rust loader example checks what the rule's checksum bullet asks.
 RUST_LOADER_TOKENS = ("payload_size", "checksum")
-# Item 5: the Custom carve-out for the texture-loop bullet.
-TEXTURE_LOOP_BULLET = "- No texture reads inside loops"
+# Item 5, as corrected by fix plan AM43 (finding A3): the texture-loop bullet
+# caps and measures a sampling loop on every engine, so it needs no Custom
+# carve-out.
+TEXTURE_LOOP_BULLET = next(c.new for c in CORRECTIONS
+                           if c.path == ".claude/rules/shader-code.md" and c.old == "- No texture reads inside loops")
 
 # Ledgered sections of fixes 9.2 (items 1 and 4) and 9.4: each has a claim
 # record whose file and heading name it (fix plan Q9b, step 2). Enumerated
@@ -83,7 +87,13 @@ SPEC_TIER_PREFIX = "- [ ] Model tier is "
 
 
 def base_release_text(path):
-    """A file's text at the base release, read as UTF-8 (the agents hold em dashes)."""
+    """A file's text at the base release, read as UTF-8 (the agents hold em dashes),
+    with the grounded corrections recorded for it (fix plan AM43)."""
+    return corrected_base(path, raw_base_release_text(path))
+
+
+def raw_base_release_text(path):
+    """A file's text at the base release, without the AM43 corrections."""
     return subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_RELEASE}:{path}"], capture_output=True,
                           encoding="utf-8").stdout
 
@@ -464,15 +474,17 @@ class Phase9(unittest.TestCase):
                     self.fail("hard-coded cache-line size in an example")
         self.assertTrue(seen, "no padded example found: the forms are out of date")
 
-    def test_texture_loop_bullet_has_a_custom_carve_out(self):
-        # Fix 9.2 item 5: like the branching bullet, the other engines'
-        # texture-loop bullet does not bind a Custom engine; base bullets stay
-        # unchanged (test_shader_rule_keeps_the_other_engines_bullets).
+    def test_texture_loop_bullet_binds_every_engine(self):
+        # Fix 9.2 item 5, corrected by AM43 (A3): the base texture-loop bullet
+        # is the grounded rule (a fixed or capped count, measured), which binds
+        # Custom too, so no line exempts Custom from it any more; the Custom
+        # section still states its own loop limits.
         body = FRONTMATTER.sub("", read(SHADER_RULE), count=1).split(SHADER_CUSTOM_SECTION)
         items = bullets(body[0])
-        self.assertIn(TEXTURE_LOOP_BULLET, items)
-        self.assertTrue(any(item.startswith("- Custom engine") and "texture reads inside loops" in item
-                            for item in items), "no Custom line for the texture-loop bullet")
+        self.assertIn(" ".join(TEXTURE_LOOP_BULLET.split()), [" ".join(item.split()) for item in items])
+        self.assertFalse([item for item in items if item.startswith("- Custom engine")
+                          and "texture reads inside loops" in item.lower()],
+                         "a Custom line still exempts Custom from the texture-loop bullet")
         custom = " ".join(body[1].split()) if len(body) > 1 else ""
         self.assertRegex(custom, r"loop[^.]*sampl|sampl[^.]*loop", "the Custom section states no loop rule")
 

@@ -83,7 +83,8 @@ Before writing any code:
 
 ### Networking Principles
 
-- Server is authoritative for all gameplay state
+- Client-server: the server is authoritative for all gameplay state; under lockstep or
+  rollback (below) each peer steps the simulation from inputs it validates
 - Client predicts locally, reconciles with server — re-applying its unacknowledged inputs on top of each server correction
 - All network messages must be versioned for forward compatibility
 - Network code must handle disconnection, reconnection, and migration gracefully

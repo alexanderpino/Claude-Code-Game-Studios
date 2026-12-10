@@ -306,6 +306,11 @@
    "class": "departure",
    "ref": "AM42",
    "text": "AM42, the game code review rename on every engine: the skill folder `.claude/skills/code-review/` is `.claude/skills/game-code-review/` (recorded in RENAMED_SKILL_DIRS, so its base files are pinned under the new folder), its name and title follow, and every skill and agent that named `/code-review` names `/game-code-review`, including the handoff line 'ready for /code-review' of every programmer, engine and specialist agent. No shim keeps the old name: a personal skill named `code-review` takes precedence over a project skill, which is why the toolkit's review could not be reached. A re-pinned hunk of the renamed skill whose text the rename did not change keeps its earlier reason. CHANGELOG 'Also on every engine' and UPGRADING 'Renamed skill' and 'Files: Delete' disclose it."
+  },
+  "grounded-practice-am43": {
+   "class": "departure",
+   "ref": "AM43",
+   "text": "AM43, grounded practice corrections on every engine: each hunk replaces guidance that an official source or the repo's own text contradicts, recorded with its finding and source in studio-tests/grounded_corrections.py. Agents: lead-programmer (the project's own size and complexity limits, an interface only where it earns one, engine-owned state), gameplay-programmer and game-designer (delta time on per-frame changes only; the engine's data location), ai-programmer, godot-shader-specialist, unity-shader-specialist and godot-gdscript-specialist (budgets from performance.frame_budget_ms), performance-analyst (P50/P95/P99, NOT ASSESSED without a capture), network-programmer (authority by netcode model), ue-replication-specialist (DORM_DormantPartial), ue-umg-specialist (push on change, not bindings), unity-specialist and unity-shader-specialist (SRP Batcher before instancing, no dynamic batching, NonAlloc result order, coroutine cost), unreal-specialist (tick controls), godot-shader-specialist (branching, loop cost, gradients), godot-gdscript-specialist and godot-csharp-specialist (the project's own inheritance depth; GodotObject.Call() behind one wrapper). Skill: /quick-design names the engine's data location."
   }
  },
  "files": {
@@ -412,6 +417,21 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "5a8444cd7da5f8ed",
+     "base": [
+      84,
+      85
+     ],
+     "old": [
+      "- Performance budget: AI update must complete within 2ms per frame"
+     ],
+     "new": [
+      "- Performance budget: AI update fits its slice of `performance.frame_budget_ms`, set in",
+      "  config and measured with the profiler"
+     ],
+     "reason": "grounded-practice-am43"
     },
     {
      "id": "1671b11069170106",
@@ -948,6 +968,24 @@
      "reason": "agent-model-effort-am38"
     },
     {
+     "id": "3bd5e06d0440c64d",
+     "base": [
+      181,
+      183
+     ],
+     "old": [
+      "All tuning knobs must live in external data files (`assets/data/`), never",
+      "hardcoded. Document the intended range and the reasoning for the current value."
+     ],
+     "new": [
+      "All tuning knobs must live in external data files, never hardcoded, in the",
+      "engine's data location (`.claude/rules/data-files.md`; on Unreal a Data Asset",
+      "or DataTable under `Content/`, since a loose file outside it is not packaged).",
+      "Document the intended range and the reasoning for the current value."
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
      "id": "ef9d54d9f351d40c",
      "base": [
       239,
@@ -994,13 +1032,29 @@
      "reason": "game-code-review-rename-am42"
     },
     {
-     "id": "94c76c957a901b85",
+     "id": "45d354cd53348f1c",
      "base": [
-      116,
-      116
+      104,
+      105
+     ],
+     "old": [
+      "- Frame-rate independent logic (delta time everywhere)"
+     ],
+     "new": [
+      "- Frame-rate independent logic: delta time on a per-frame change, not on a velocity the",
+      "  engine integrates (Godot's `move_and_slide()`); smoothing uses `1 - exp(-rate * delta)`"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "4133a0e581a4fba3",
+     "base": [
+      115,
+      115
      ],
      "old": [],
      "new": [
+      "",
       "### On a Custom Engine Project",
       "",
       "Applies only when `engine.name` is `Custom` in `project.yaml` (the project builds its own engine); on any other engine, ignore this section.",
@@ -1012,8 +1066,7 @@
       "- A missing or unclear engine API is a request to the module's owner through",
       "  its lead, both resolved from `.claude/docs/custom-engine-layout.md`, never a",
       "  reach into `engine/` internals. Integration glue between the game and the",
-      "  engine stays with `engine-programmer` (through `lead-programmer`).",
-      ""
+      "  engine stays with `engine-programmer` (through `lead-programmer`)."
      ],
      "reason": "custom-block-wording"
     }
@@ -1046,6 +1099,36 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "c3e21fb0177d1481",
+     "base": [
+      340,
+      341
+     ],
+     "old": [
+      "Maximum inheritance depth: 3 levels after `GodotObject`."
+     ],
+     "new": [
+      "Maximum inheritance depth: 3 levels of the project's own classes below the engine class",
+      "they extend (`CharacterBody2D` alone sits 6 levels below `GodotObject`)."
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "9334a1443b081540",
+     "base": [
+      366,
+      367
+     ],
+     "old": [
+      "- Avoid `GodotObject.Call()` (string-based) — define typed interfaces instead"
+     ],
+     "new": [
+      "- A GDScript method is called from C# through `GodotObject.Call()` (string-based): keep",
+      "  each such call in one typed C# wrapper, not spread through the code"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -1109,6 +1192,36 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "18e50c272f3891f5",
+     "base": [
+      209,
+      210
+     ],
+     "old": [
+      "- Maximum inheritance depth: 3 levels (after `Node` base)"
+     ],
+     "new": [
+      "- Maximum inheritance depth: 3 levels of the project's own scripts below the engine class",
+      "  they extend (`CharacterBody2D` alone sits 5 levels below `Node`)"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "bc9377f0477ddd14",
+     "base": [
+      229,
+      230
+     ],
+     "old": [
+      "- Profile with the built-in Profiler and Monitors — identify frames > 16ms"
+     ],
+     "new": [
+      "- Profile with the built-in Profiler and Monitors — identify frames over",
+      "  `performance.frame_budget_ms`"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -1139,6 +1252,69 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "fbba810cd65cdcd4",
+     "base": [
+      211,
+      212
+     ],
+     "old": [
+      "- Avoid dynamic branching in fragment shaders — use `mix()` and `step()` instead"
+     ],
+     "new": [
+      "- Branch or use `mix()`/`step()` per case, from a GPU capture: a branch skips the work it",
+      "  guards. Inside a branch or loop that can differ between neighbouring pixels, sample",
+      "  with `textureLod()` or `textureGrad()`, not `texture()`"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "0b227ba821b66584",
+     "base": [
+      216,
+      218
+     ],
+     "old": [
+      "- Total frame GPU budget: 16.6ms (60 FPS) or 8.3ms (120 FPS)",
+      "- Allocation targets:"
+     ],
+     "new": [
+      "- Total frame GPU budget: `performance.frame_budget_ms` (16.6ms at 60 FPS, 8.3ms at 120 FPS)",
+      "- Allocation targets, an example for a 16.6ms frame (at 8.3ms their minimums alone",
+      "  exceed the frame, so the project sets its own split):"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "b5e346112f468be1",
+     "base": [
+      226,
+      227
+     ],
+     "old": [
+      "- Texture reads in a loop (exponential cost)"
+     ],
+     "new": [
+      "- Texture reads in a loop with an uncapped or data-dependent count (cost grows linearly",
+      "  with the count)"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "c03e350f24a3c70f",
+     "base": [
+      228,
+      229
+     ],
+     "old": [
+      "- Dynamic branching on per-pixel data (unpredictable on GPUs)"
+     ],
+     "new": [
+      "- `texture()` inside a branch or loop that varies per pixel (its implicit gradients are",
+      "  undefined there; use `textureLod()` or `textureGrad()`)"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -1207,13 +1383,50 @@
      "reason": "game-code-review-rename-am42"
     },
     {
-     "id": "a87222092eeb4581",
+     "id": "98f78e622ac3fd10",
      "base": [
-      105,
-      105
+      90,
+      93
+     ],
+     "old": [
+      "- Maximum cyclomatic complexity of 10 per method",
+      "- No method longer than 40 lines (excluding data declarations)",
+      "- All dependencies injected, no static singletons for game state"
+     ],
+     "new": [
+      "- Function size and complexity limits are the project's own (its linter configuration",
+      "  or coding standards); with none set, flag a function only with the concrete case that",
+      "  makes it hard to follow or to test",
+      "- Game state has one owner with a defined lifetime (a Godot autoload, an Unreal",
+      "  subsystem, a component or asset reached through a reference) or is passed in; no",
+      "  static field any code can write"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "8a2a200be096e48c",
+     "base": [
+      94,
+      95
+     ],
+     "old": [
+      "- Every system must expose a clear interface (not concrete class dependencies)"
+     ],
+     "new": [
+      "- A separate interface type where there is more than one implementation or a test",
+      "  needs a substitute, not for every system by default"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "f2ea175199847a96",
+     "base": [
+      104,
+      104
      ],
      "old": [],
      "new": [
+      "",
       "### On a Custom Engine Project",
       "",
       "Applies only when `engine.name` is `Custom` in `project.yaml` (the project builds its own engine); on any other engine, ignore this section.",
@@ -1227,8 +1440,7 @@
       "- Review routing: a change goes to the Lead of each path it touches, from the",
       "  layout (the Owner where the Lead is `none`), under `game/` as under",
       "  `engine/`; you review the paths you lead. A change that crosses leads is",
-      "  reviewed by each of them.",
-      ""
+      "  reviewed by each of them."
      ],
      "reason": "custom-addition"
     }
@@ -1382,6 +1594,21 @@
      "reason": "game-code-review-rename-am42"
     },
     {
+     "id": "45bca1f0a9b37426",
+     "base": [
+      84,
+      85
+     ],
+     "old": [
+      "- Server is authoritative for all gameplay state"
+     ],
+     "new": [
+      "- Client-server: the server is authoritative for all gameplay state; under lockstep or",
+      "  rollback (below) each peer steps the simulation from inputs it validates"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
      "id": "584cd62d2c8560f7",
      "base": [
       104,
@@ -1495,6 +1722,34 @@
       "effort: high"
      ],
      "reason": "agent-model-effort-am38"
+    },
+    {
+     "id": "0273f1087dc26dbd",
+     "base": [
+      81,
+      88
+     ],
+     "old": [
+      "| Category | Budget | Actual | Status |",
+      "|----------|--------|--------|--------|",
+      "| Gameplay Logic | Xms | Xms | OK/OVER |",
+      "| Rendering | Xms | Xms | OK/OVER |",
+      "| Physics | Xms | Xms | OK/OVER |",
+      "| AI | Xms | Xms | OK/OVER |",
+      "| Audio | Xms | Xms | OK/OVER |"
+     ],
+     "new": [
+      "| Category | Budget | P50 / P95 / P99 (capture) | Status |",
+      "|----------|--------|---------------------------|--------|",
+      "| Gameplay Logic | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |",
+      "| Rendering | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |",
+      "| Physics | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |",
+      "| AI | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |",
+      "| Audio | Xms | X / X / Xms | OK/OVER/NOT ASSESSED |",
+      "",
+      "A category with no capture is NOT ASSESSED; an average alone hides hitches."
+     ],
+     "reason": "grounded-practice-am43"
     },
     {
      "id": "c882b375c7b6a9d1",
@@ -2593,6 +2848,21 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "daaca6f89b026030",
+     "base": [
+      107,
+      108
+     ],
+     "old": [
+      "  - `DORM_DormantPartial`: replicate on property change only"
+     ],
+     "new": [
+      "  - `DORM_DormantPartial`: dormant for some connections only, chosen per connection by",
+      "    `GetNetDormancy()`; Epic does not recommend it"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -2623,6 +2893,21 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "3aff734a36648d33",
+     "base": [
+      95,
+      96
+     ],
+     "old": [
+      "- Use `PropertyBinding` or manual `NativeTick`-based refresh for live data"
+     ],
+     "new": [
+      "- Push live data on change (delegates, Gameplay Tag events or a UMG Viewmodel), not",
+      "  through property bindings or a `NativeTick` refresh, which poll every frame"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -2803,6 +3088,40 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "25bd60436a8767ad",
+     "base": [
+      147,
+      149
+     ],
+     "old": [
+      "- Use GPU Instancing for repeated objects (foliage, props)",
+      "- Static and dynamic batching as fallback for non-instanced objects"
+     ],
+     "new": [
+      "- GPU Instancing for repeated objects (foliage, props) only where the SRP Batcher does not",
+      "  apply: with custom shaders, instancing works only when the SRP Batcher is off or the",
+      "  shader is not SRP Batcher-compatible",
+      "- Static batching for non-moving objects; not dynamic batching, which Unity 6 no longer",
+      "  recommends for most uses"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "e13788fcd56a3f4c",
+     "base": [
+      156,
+      157
+     ],
+     "old": [
+      "- Target frame budget allocation:"
+     ],
+     "new": [
+      "- Target frame budget allocation, an example for a 16.6ms (60 FPS) GPU frame; the",
+      "  project's own split of `performance.frame_budget_ms` replaces it:"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -2836,6 +3155,68 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "f0dc38a3903004af",
+     "base": [
+      83,
+      84
+     ],
+     "old": [
+      "- Avoid `Update()` where possible — use events, coroutines, or the Job System"
+     ],
+     "new": [
+      "- Avoid `Update()` where possible — use events, coroutines, or the Job System; a coroutine",
+      "  creates an `IEnumerator` state machine each time it starts, so do not start one per frame"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "8504bed652b50ae3",
+     "base": [
+      90,
+      91
+     ],
+     "old": [
+      "- Use `NonAlloc` API variants: `Physics.RaycastNonAlloc`, `Physics.OverlapSphereNonAlloc`"
+     ],
+     "new": [
+      "- Use `NonAlloc` API variants: `Physics.RaycastNonAlloc`, `Physics.OverlapSphereNonAlloc`.",
+      "  Their results come back in undefined order: find the nearest hit by distance, never",
+      "  read `results[0]` as the closest"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "e9cf46640d349deb",
+     "base": [
+      130,
+      131
+     ],
+     "old": [
+      "- GPU instancing for repeated meshes"
+     ],
+     "new": [
+      "- SRP Batcher first; GPU instancing for repeated meshes only where it applies: with custom",
+      "  shaders it works only when the SRP Batcher is off or the shader is not SRP",
+      "  Batcher-compatible"
+     ],
+     "reason": "grounded-practice-am43"
+    },
+    {
+     "id": "d808576330c9df3f",
+     "base": [
+      135,
+      136
+     ],
+     "old": [
+      "- Static batching for non-moving objects, dynamic batching for small moving meshes"
+     ],
+     "new": [
+      "- Static batching for non-moving objects; not dynamic batching, which Unity 6 no longer",
+      "  recommends for most uses (its CPU cost can exceed the draw call it saves)"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -2899,6 +3280,22 @@
       "   - \"This is ready for /game-code-review if you'd like validation\""
      ],
      "reason": "game-code-review-rename-am42"
+    },
+    {
+     "id": "29aa5475c066c884",
+     "base": [
+      104,
+      105
+     ],
+     "old": [
+      "- Avoid Tick functions where possible — use timers, delegates, or event-driven patterns"
+     ],
+     "new": [
+      "- Avoid Tick functions where possible — use timers, delegates, or event-driven patterns.",
+      "  An actor with no per-frame work sets `PrimaryActorTick.bCanEverTick = false`; one that",
+      "  ticks only sometimes uses `SetActorTickEnabled()` and `TickInterval`"
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
@@ -6512,6 +6909,27 @@
       "  - \"Also back-fill test case specs into each story file's ## QA Test Cases section (Recommended — enables /dev-story and /game-code-review traceability)\""
      ],
      "reason": "game-code-review-rename-am42"
+    }
+   ]
+  },
+  ".claude/skills/quick-design/SKILL.md": {
+   "hunks": [
+    {
+     "id": "5058ea7c161e96f5",
+     "base": [
+      222,
+      223
+     ],
+     "old": [
+      "All values must live in `assets/data/[appropriate-file].json`, not hardcoded."
+     ],
+     "new": [
+      "All values must live in the engine's data files, not hardcoded: the location",
+      "`.claude/rules/data-files.md` gives for the engine (`assets/data/[appropriate-file].json`",
+      "on Godot; on Unreal a Data Asset or DataTable under `Content/`, since a loose file outside",
+      "it is not packaged)."
+     ],
+     "reason": "grounded-practice-am43"
     }
    ]
   },
