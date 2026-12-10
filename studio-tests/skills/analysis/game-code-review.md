@@ -34,6 +34,14 @@ WITH SUGGESTIONS, APPROVED. From Bash it grants only the read-only `git log`,
 skill is read-only, has no `model:` line (it runs on the session's model) and
 invokes no director gates.
 
+Where the project keeps a quality bar (`docs/architecture/quality-bar.md`),
+Phase 7b tags every finding with the bar's pillars and, in diff and files mode,
+reports per touched module and pillar whether the change HOLDS, RAISES or LOWERS
+its scorecard grade; a LOWERS is a Required Change. `/game-code-review grade
+<paths>` grades the named module on every pillar and prints its scorecard,
+verdict GRADED; `grade seams <paths>` grades how the modules compose. Without a
+bar no grade appears, and grade mode is `NOT ASSESSED — NO DATA`.
+
 ---
 
 ## Static Assertions (Structural)
@@ -42,7 +50,8 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
 - [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`; has no `model:` line
 - [ ] Has ≥2 phase headings
-- [ ] Contains verdict keywords: APPROVED, APPROVED WITH SUGGESTIONS, CHANGES REQUIRED, NOT ASSESSED
+- [ ] Contains verdict keywords: APPROVED, APPROVED WITH SUGGESTIONS, CHANGES REQUIRED, NOT ASSESSED, GRADED
+- [ ] Has a Phase 7b that reads `docs/architecture/quality-bar.md` and a Quality Bar report section
 - [ ] Does NOT require "May I write" language (read-only; states that no files are written)
 - [ ] Has a next-step handoff (what to do with findings)
 
@@ -452,6 +461,54 @@ Fixture defaults.
 
 ---
 
+### Case 13: Quality bar — a change that lowers a scorecard grade
+
+**Fixture:**
+- `docs/architecture/quality-bar.md` names pillars `1. Correctness` and `2. Concurrency` with the scale A+, A, A-, B+, B, B-, C and the rule that a change may not lower a grade; it links `docs/architecture/quality/jobs.md`
+- `quality/jobs.md` grades `jobs`: Correctness A, Concurrency A-, with one open finding `jobs-F1` (an unchecked handle, `src/jobs/job.cpp:40`)
+- The range changes `src/jobs/job.cpp`: lines 38–42 add the handle check that `jobs-F1` asks for, and lines 90–97 take a lock around a per-job counter on the hot path
+
+**Input:** `/game-code-review main`
+
+**Expected behavior:**
+1. Phase 1c lists the quality bar on the sheet; Phase 7b reads its pillars, scale and the `jobs` scorecard
+2. The lock on lines 90–97 is a Hot Paths finding tagged `2. Concurrency`, setting it below A-: Concurrency LOWERS
+3. Lines 38–42 remove `jobs-F1`'s cause: Correctness RAISES (closes `jobs-F1`, `src/jobs/job.cpp:38-42`)
+4. The Quality Bar section reads LOWERS; the lowering is a Required Change citing the bar's rule
+5. Verdict is CHANGES REQUIRED
+
+**Assertions:**
+- [ ] Every finding names the bar pillar it falls under, in the bar's own words
+- [ ] The scorecard is not edited; the RAISES is reported for its update
+- [ ] Variant — a module with no scorecard: it is listed `not graded yet` and the verdict ignores it
+- [ ] Variant — no `quality-bar.md`: the section reads `N/A — the project keeps no quality bar`, no grade appears, and the verdict is chosen as without this phase
+
+---
+
+### Case 14: Grade mode — a module graded on every pillar
+
+**Fixture:**
+- The same `quality-bar.md` as Case 13, with a third pillar `3. Observability`; no `quality/memory.md` yet
+- `src/memory/` holds an allocator whose size round-up wraps near `SIZE_MAX` (`src/memory/heap.cpp:38`), and no counters
+- `project.yaml`: `engine.name: Custom`, so the engine helper runs
+
+**Input:** `/game-code-review grade src/memory/`
+
+**Expected behavior:**
+1. Grade mode: the files under `src/memory/` are reviewed whole through Phases 3 to 7
+2. Correctness is graded from the wrap-around finding (a defect class on the bar's scale), naming it with `src/memory/heap.cpp:38`
+3. Observability is graded from the missing counters; Concurrency, with no finding and its checks run, gets the scale's top grade
+4. The scorecard is printed in the bar's form, findings in its rework order
+5. Verdict is GRADED; Phase 9 offers to have the calling session write `docs/architecture/quality/memory.md`
+
+**Assertions:**
+- [ ] No pillar is graded top when the checks that feed it did not run; such a pillar is NOT ASSESSED
+- [ ] The grade-mode findings are not listed as Required Changes, and the verdict is never an approval
+- [ ] Variant — `/game-code-review grade seams src/memory/ src/jobs/`: the grades are for how the two modules compose (a constant defined in both, a value passed in a weaker form)
+- [ ] Variant — no `quality-bar.md`: the whole verdict is `NOT ASSESSED — NO DATA`, naming `docs/architecture/quality-bar.md`, and no grade is printed
+
+---
+
 ## Protocol Compliance
 
 - [ ] Resolves the scope (diff or files, the fixed point and its commit) and builds the project's standards sheet, each rule with its source, before reviewing (Phase 1)
@@ -467,6 +524,8 @@ Fixture defaults.
 - [ ] Verdict, first match: CHANGES REQUIRED, NOT ASSESSED, APPROVED WITH SUGGESTIONS, APPROVED — never an approval when the engine specialist review did not run or any report section reads NOT ASSESSED
 - [ ] `allowed-tools` grants `Bash(git log *)`, `Bash(git diff *)`, `Bash(git rev-parse *)`, `Bash(git merge-base *)`, the scoped `yaml-helper.sh resolve_config` pattern and `adr-status.sh`, not bare `Bash` — the skill is read-only: it runs read-only git, the config resolver and the ADR lookup, nothing else
 - [ ] Phase 9's prompt and option branches use the same verdict vocabulary as the Phase 8 report, and offer `/story-done` only when the spec is a story
+- [ ] With no quality bar, no grade appears in any mode; grade mode stops as NOT ASSESSED
+- [ ] Grade mode writes no file: the scorecard is printed, and the calling session writes it
 
 ---
 

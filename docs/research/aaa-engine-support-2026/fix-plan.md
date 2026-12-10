@@ -715,7 +715,7 @@ The framework found ADRs only as `docs/architecture/adr-*.md`. A project that ke
 - **(e) Status line.** An unusable setting shows `Stage NOT ASSESSED (<key>)` below Production instead of an earlier stage.
 - **Ceiling.** The hunks this amendment adds or re-pins in skill files, all under one reason that cites AM40.
 
-## 17. Game code review (amendments AM41 and AM42, outside the phases)
+## 17. Game code review (amendments AM41, AM42 and AM44, outside the phases)
 
 The code-review skill assumed one architecture style and reviewed only whole files. Its SOLID checklist fits engine and game code poorly, above all on hot paths, where per-element cost matters more than class shape; its Phase 4–5 thresholds (40-line methods, cyclomatic complexity under 10, dependency injection, interfaces, events, data-file configuration) overrode a project that sets its own; it could not review a diff; its testability check needed a story with `## QA Test Cases`; and it pinned `model: sonnet`.
 
@@ -735,6 +735,14 @@ The code-review skill assumed one architecture style and reviewed only whole fil
 - **(c) The Must-not agents** (fix 9.3(b), AM38(e)). The Godot, Unity and Unreal agents' handoff line "ready for /code-review" names `/game-code-review`. `must_not_problems` reads each base line with exactly that substitution, and `test_must_not_exception_covers_only_model_and_effort` shows that the old name, another skill or any other edit on that line still fails.
 - **(d) Reason class.** These hunks rename a skill on every engine, so they are pinned as a `departure` whose reference is AM42. A hunk of the renamed skill whose text the rename did not change keeps the reason it had under the old folder.
 - **Ceiling.** One hunk per agent that names the skill (the handoff line), the hunks in the skill files that name it, and the renamed skill's re-pinned hunks, all under one reason that cites AM42 except those kept under their earlier reason by (d).
+
+**The quality-bar grading, amendment AM44 (2026-12-10) — the review reads the project's quality bar and can grade code against it (owner request: "should game-code-review be able to grade code?", answered yes, with the bar kept as a repo document the skill reads).**
+- **(a) Where the bar lives.** The bar is the project's own `docs/architecture/quality-bar.md`: its pillars, grade scale, weights, rework order and the scorecards it links. The skill sets no pillar, grade or weight of its own and uses the bar's names. Phase 1c adds the file to the standards sheet when it exists. A project without it sees no change: the report's Quality Bar section reads `N/A — the project keeps no quality bar` and no grade appears.
+- **(b) Diff and files mode.** A new Phase 7b tags every finding with its pillars and, per module the change touches, reports each pillar as HOLDS, RAISES (naming the scorecard finding it closes and the line that closed it) or LOWERS. A LOWERS is a Required Change citing the bar; a module without a scorecard is `not graded yet` and does not affect the verdict. The skill never edits a scorecard.
+- **(c) Grade mode.** `grade <paths>` reviews the named files whole and grades each pillar on the bar's scale from the findings alone, each grade naming the findings that set it; a pillar whose feeding checks did not run is `NOT ASSESSED`, never the top grade. `grade seams` grades how the named modules compose. Grade mode without the bar is `NOT ASSESSED — NO DATA`. The verdict is `GRADED`, which is not an approval; Phase 9 offers to have the calling session write the scorecard.
+- **(d) Unchanged.** Every verdict rule of diff and files mode other than the LOWERS Required Change, the phases before 7b, the engine helper and the read-only contract.
+- **(e) Reason class.** These hunks change the review on every engine that keeps a quality bar, so they are pinned as a `departure` whose reference is AM44.
+- **Ceiling.** The hunks in `game-code-review/SKILL.md` that this amendment adds, under one reason that cites AM44, and the spec's new assertions and cases in `studio-tests/skills/analysis/game-code-review.md`.
 
 ## 18. Grounded practice corrections (amendment AM43, outside the phases)
 

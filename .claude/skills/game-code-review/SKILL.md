@@ -1,7 +1,7 @@
 ---
 name: game-code-review
-description: "Review a change since a fixed point, or named files, against the project's own standards, its ADRs, the spec it implements and game hot-path cost."
-argument-hint: "[fixed-point] [path ...] [spec-path]"
+description: "Review a change since a fixed point, or named files, against the project's own standards, its ADRs, the spec it implements and game hot-path cost; where the project keeps a quality bar, grade the change's effect on its scorecards, or grade a module."
+argument-hint: "[grade [seams]] [fixed-point] [path ...] [spec-path]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash(git log *), Agent, AskUserQuestion, Bash(bash "*/.claude/skills/game-code-review/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/adr-status.sh *), Bash(git diff *), Bash(git rev-parse *), Bash(git merge-base *)
 ---
@@ -45,7 +45,10 @@ the two happened — a reader cannot tell from a green result.
 
 For this skill the source input is the change: an empty range (no file changed
 between the fixed point and `HEAD`), or paths that do not exist, is
-`NOT ASSESSED — NO DATA`, naming the range or the paths.
+`NOT ASSESSED — NO DATA`, naming the range or the paths. Grade mode also needs
+the quality bar, `docs/architecture/quality-bar.md`: without it the whole
+verdict is `NOT ASSESSED — NO DATA`, naming that file. A grade is never
+estimated with no bar to grade against.
 
 ---
 
@@ -60,6 +63,9 @@ Sort the arguments, in any order:
   folder). At most one: with two, ask which one the change implements. Markdown
   files to be reviewed rather than read as the spec are reached through the diff.
 - **Paths** — files or folders that exist on disk.
+- **`grade`** — the literal word, first: grade the named paths against the
+  quality bar (grade mode below). `grade seams` grades how the named modules
+  compose instead of each module. `grade` without a path asks which module.
 - **A fixed point** — any other argument that `git rev-parse --verify --quiet
   <arg>^{commit}` resolves: a commit, branch or tag. An argument that is neither
   a path nor a commit is named as not found; stop if nothing else is left to review.
@@ -71,6 +77,7 @@ Then pick the mode:
 | no fixed point, no paths | **diff** against the default fixed point: `git merge-base HEAD <base>`, `<base>` the first of `main`, `origin/main`, `master`, `origin/master` that resolves (when none does, ask for a fixed point) | `git diff <fixed-point>...HEAD` |
 | a fixed point | **diff** | `git diff <fixed-point>...HEAD`, limited to the paths when some are given (`-- <paths>`) |
 | paths only | **files** | the named files, whole |
+| `grade` and paths | **grade** | the named files, whole, graded on every pillar of the quality bar (Phase 7b) |
 
 In **diff** mode the review covers the changed lines. List the change with
 `git diff --name-status <fixed-point>...HEAD`, read the hunks with `git diff
@@ -118,7 +125,10 @@ source as `file:line`. Read, by heading where a file is long:
   Budgets, Forbidden Patterns, Allowed Libraries / Addons and Testing;
 - `project.yaml`: the `naming` and `performance` blocks;
 - `docs/architecture/control-manifest.md` when it exists (Required, Forbidden,
-  Guardrails).
+  Guardrails);
+- `docs/architecture/quality-bar.md` when it exists: the project's quality bar,
+  with its pillars, grade scale, weights and the scorecards it links. Phase 7b
+  applies it; its rules also count on this sheet.
 
 A value still reading `[TO BE CONFIGURED]` is not a rule. Where two sources set
 the same topic differently, the more specific wins (a nested file over the root
@@ -322,6 +332,53 @@ step, is the state the manual checker needs to reach actually reachable, and how
 
 ---
 
+## Phase 7b: Quality Bar
+
+Runs only when the sheet found `docs/architecture/quality-bar.md`. Without it,
+the report's Quality Bar section reads `N/A — the project keeps no quality bar`,
+no grade appears anywhere in the report, and grade mode has already stopped
+(Insufficient input).
+
+Read from the bar its pillars and what each asks, its grade scale, its weights
+and rework order, and where its scorecards are. Use the bar's own names
+throughout: this skill sets no pillar, grade or weight of its own.
+
+1. **Tag the findings.** Give every finding of Phases 3 to 7 the pillar or
+   pillars it falls under. A finding under no pillar keeps its place in the report
+   and sets no grade.
+2. **Diff and files mode: the change against the scorecards.** For each module the
+   reviewed files belong to, as the scorecards name them:
+   - with no scorecard, the module is `not graded yet`, which does not affect the
+     verdict;
+   - per pillar, **LOWERS** when a finding of this change would set the pillar
+     below its scorecard grade on the bar's scale; **RAISES** when the change
+     removes the cause of an open scorecard finding, naming its ID and the line
+     that removed it; **HOLDS** otherwise.
+
+   A LOWERS is a Required Change citing the bar, and the sheet rule that forbids
+   lowering a grade when the project has one. A RAISES is reported so the
+   scorecard can be updated; this skill does not edit it. The section reads
+   LOWERS when any pillar lowers, else RAISES when any raises, else HOLDS.
+3. **Grade mode.** Review the named files whole, as in files mode, through Phases
+   3 to 7, then grade each pillar on the bar's scale from the tagged findings
+   alone.
+   - Each grade names the findings that set it.
+   - A pillar with no finding gets the scale's top grade only when the checks
+     that feed it ran. A pillar whose checks did not run is `NOT ASSESSED`, never
+     top.
+   - `grade seams` grades how the named modules compose instead: a mechanism or
+     constant defined in more than one module, a value passed between modules in
+     a weaker form than its owner defines, a hand-off across modules (threads,
+     allocators, lifetimes), conventions that differ between modules.
+   - Print the scorecard in the form of the module's existing scorecard, or of
+     the bar's own description when there is none. Put the findings in the bar's
+     rework order, each with `file:line`, its concrete case, its fix and its
+     pillars.
+   - When the bar asks for a reviewer who did not write the code, the report says
+     so; this skill cannot check who wrote it.
+
+---
+
 ## Phase 8: Output Review
 
 ```
@@ -360,6 +417,10 @@ Spec: [<path> (story / OpenSpec change / issue) | none given]
 [Each finding: the game-code.md item, file:line, evidence]
 [Determinism: checked against <source> / N/A — the project states no determinism requirement]
 
+### Quality Bar: [N/A — the project keeps no quality bar / NOT ASSESSED / HOLDS / RAISES / LOWERS / GRADED]
+[Diff and files mode: per touched module, each pillar HOLDS, RAISES (closes <finding ID>, file:line) or LOWERS (the finding, file:line, the grade it would set), or `not graded yet`]
+[Grade mode: the scorecard — a table of pillar, weight and grade, each grade naming the findings that set it, then the findings in the bar's rework order]
+
 ### Positive Observations
 [What is done well -- always include this section]
 
@@ -372,10 +433,14 @@ Spec: [<path> (story / OpenSpec change / issue) | none given]
 ### Outside the Change
 [Diff mode: problems seen in unchanged code the change does not affect; not part of the verdict]
 
-### Verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED]
+### Verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED / GRADED]
 ```
 
-Choose the verdict, first match wins:
+In grade mode the verdict is **GRADED**, or **NOT ASSESSED** when the bar is
+missing or nothing could be reviewed: a grade is not an approval, and the
+findings are the scorecard's open findings, not Required Changes.
+
+In diff and files mode, choose the verdict, first match wins:
 - **CHANGES REQUIRED** — anything under Required Changes
 - **NOT ASSESSED** — nothing to review (the no-data path above), the engine
   specialist review did not run — no engine configured, or an engine helper
@@ -401,7 +466,7 @@ This skill is read-only — no files are written.
 
 Offer `/story-done` only when the spec is a story: it closes stories, and
 nothing else. Ask:
-- Prompt: "Game code review complete — verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED]. How would you like to proceed?" (the Phase 8 verdict, word for word)
+- Prompt: "Game code review complete — verdict: [NOT ASSESSED / APPROVED / APPROVED WITH SUGGESTIONS / CHANGES REQUIRED / GRADED]. How would you like to proceed?" (the Phase 8 verdict, word for word)
 - Options (adjust based on verdict and spec):
   - If APPROVED, with a story: `[A] Run /story-done to mark the story complete` · `[B] Stop here`.
     Without a story there is nothing to choose: print the verdict and stop, without asking.
@@ -411,6 +476,7 @@ nothing else. Ask:
   - If CHANGES REQUIRED:
     - with a story: `[A] Fix the issues and re-run /game-code-review` · `[B] Run /story-done anyway with noted exceptions` · `[C] Stop here`
     - without: `[A] Fix the issues and re-run /game-code-review` · `[B] Stop here`
+  - If GRADED: `[A] Write this scorecard to <the scorecard's path> (this skill is read-only: the session that called it writes the file)` · `[B] Stop here`
   - If NOT ASSESSED:
     - `[A] Fix what stopped the review (point me at the code or a fixed point, run /setup-engine, or fix the unreadable ADR or spec reference), then re-run /game-code-review`
     - `[B] Stop here`
